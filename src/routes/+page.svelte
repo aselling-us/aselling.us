@@ -9,7 +9,8 @@
   import { formatDate } from "#lib/date-helper.ts";
 
   let { data }: { data: PageData } = $props();
-  const posts = $derived(data.posts.filter((post) => !post.draft));
+  // const posts = $derived(data.posts.filter((post) => !post.draft));
+  const posts = $derived(data.posts);
   const latestPost = $derived(posts[0]);
   const reading = $derived(data.reading);
   const films = $derived(data.recentFilms);

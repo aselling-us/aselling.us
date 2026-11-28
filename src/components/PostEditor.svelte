@@ -255,6 +255,16 @@
             name="originalDraft"
             value={String(editingPost.draft)}
           />
+          {#if !editingPost || editingPost.draft}
+            <label>
+              Notify subscribers when published
+              <input
+                type="checkbox"
+                name="notify"
+                checked={editingPost?.notify !== false}
+              />
+            </label>
+          {/if}
           <input
             type="hidden"
             name="existingCover"

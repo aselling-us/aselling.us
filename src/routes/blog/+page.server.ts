@@ -6,8 +6,20 @@ import type { Actions, PageServerLoad } from "./$types";
 import { getPosts, COVER_EXTENSIONS } from "#lib/server/posts";
 import { dev } from "$app/env";
 import { slugify } from "#lib/slugify.ts";
+import matter from "gray-matter";
 import type { Post } from "#lib/types.ts";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
+const execFileAsync = promisify(execFile);
+
+async function recountDrafts() {
+  try {
+    await execFileAsync("npm", ["run", "drafts:count"]);
+  } catch (err) {
+    console.error("Post saved, but draft recount failed:", err);
+  }
+}
 export const prerender = !dev;
 
 export const load: PageServerLoad = async (): Promise<{ posts: Post[] }> => {
@@ -183,6 +195,7 @@ async function saveBodyImage(formData: FormData, targetDir: string) {
 function buildMarkdown(data: {
   title: string;
   draft: boolean;
+  notify: boolean;
   date: string;
   coverCaption: string;
   description: string;
@@ -192,6 +205,7 @@ function buildMarkdown(data: {
   return `---
 title: ${JSON.stringify(data.title)}
 draft: ${data.draft}
+notify: ${data.notify}
 date: ${data.date}
 coverCaption: ${JSON.stringify(data.coverCaption)}
 description: ${JSON.stringify(data.description)}
@@ -251,6 +265,7 @@ export const actions: Actions | undefined = dev
         const coverCaption = String(formData.get("covercaption") || "");
         const body = String(formData.get("body") || "");
         const draft = formData.get("draft") === "on";
+        const notify = formData.get("notify") === "on";
         const slug = slugify(title);
 
         const targetDir = draft
@@ -265,6 +280,7 @@ export const actions: Actions | undefined = dev
             buildMarkdown({
               title,
               draft,
+              notify,
               date,
               coverCaption,
               description,
@@ -273,6 +289,7 @@ export const actions: Actions | undefined = dev
             }),
             "utf8",
           );
+          await recountDrafts();
           return { success: true, message: `Saved ${slug}.md successfully.` };
         } catch (err) {
           console.error("Error writing post:", err);
@@ -315,6 +332,11 @@ export const actions: Actions | undefined = dev
         const oldPath = `${oldDir}/${originalSlug}.md`;
 
         try {
+          const oldPost = matter(await readFile(oldPath, "utf8"));
+
+          const notify = originalDraft
+            ? formData.get("notify") === "on"
+            : oldPost.data.notify !== false && oldPost.data.email !== false;
           await saveBodyImage(formData, targetDir);
           const oldImagePaths = await prepareBodyImageMove(
             body,
@@ -337,6 +359,7 @@ export const actions: Actions | undefined = dev
             buildMarkdown({
               title,
               draft,
+              notify,
               date,
               coverCaption,
               description,
@@ -357,7 +380,7 @@ export const actions: Actions | undefined = dev
               }
             }
           }
-
+          await recountDrafts();
           return { success: true, message: `Updated ${slug}.md successfully.` };
         } catch (err) {
           console.error("Error updating post:", err);
@@ -417,7 +440,7 @@ export const actions: Actions | undefined = dev
               }
             }
           }
-
+          await recountDrafts();
           return { success: true, message: `Deleted ${targetFile}` };
         } catch (err) {
           console.error("Error deleting post:", err);

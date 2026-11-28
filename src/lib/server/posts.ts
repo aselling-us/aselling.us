@@ -12,6 +12,8 @@ export interface PostFrontmatter {
   tags?: string[];
   draft?: boolean;
   coverCaption?: string;
+  notify?: boolean;
+  email?: boolean;
 }
 
 export interface Post extends Omit<PostFrontmatter, "date"> {

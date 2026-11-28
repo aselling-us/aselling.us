@@ -9,4 +9,5 @@ export interface Post {
   tags?: string[];
   cover?: string;
   coverCaption?: string;
+  notify?: boolean;
 }

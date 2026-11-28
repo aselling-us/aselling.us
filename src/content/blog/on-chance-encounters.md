@@ -1,11 +1,12 @@
 ---
 title: "On Chance Encounters"
+draft: false
 date: 2026-08-23
-description: "The book was left half-finished, and in some sense, I have no regrets. Read more for thoughts on conversing with strangers."
-tags: ["life"]
 coverCaption: "August 23, 2026"
-cover: ./on-chance-encounters-cover.jpg
+description: "The book was left half-finished, and in some sense, I have no regrets. Read more for thoughts on conversing with strangers."
+tags: ["life", "humanity-and-the-world-around-us"]
 ---
+
 
 Today was quite a beautiful Sunday in San Luis Obispo. I had a coffee (Lion's Mane Mocha from the *Tiny Cafe*) and journal in hand ready to work on some individual reflection. Out of spontaneity, I chose to go do a "reading push" on Cal Newport's *A World Without Email* downtown. In hopes to complete it by the end of August, I located a nice seated spot with bustling people around near some flowing water and a pleasant park.
 
@@ -22,3 +23,4 @@ I believe strongly that
 2. been on my phone instead of reading while outside surrounded by people,
 
 these chance encounters would never have happened. This is why reading outside seems to be such an integral part of life — the joys of new experiences, even if distracting you from the book at hand, are often the most special. While the sticky note marking my page moved less than I would've hoped, I regret nothing. I think it is the impulsive conversations with those around us that can often spark the most joy. Next time you take a walk or sit down to read, consider sparking up a conversation with someone — we all need it these days.
+
