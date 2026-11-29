@@ -3,6 +3,7 @@
   import { marked } from "marked";
   import { renderInlineMarkdown } from "#lib/inline-markdown.mjs";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
+  import { slugify } from "#lib/slugify.ts";
   let { data }: { data: PageData } = $props();
   const post = $derived(data.post);
   const related = $derived(data.related.slice(0, 2)); // first two
@@ -19,7 +20,6 @@
   {/if}
 </svelte:head>
 
-
 <article class="post">
   <span
     >{post.date.toLocaleDateString("en-US", {
@@ -30,7 +30,15 @@
     {post.minutes}</span
   >
   <h1 class="h1writing">{@html marked.parseInline(post.title)}</h1>
-
+  {#if post.tags?.length}
+    <ul class="tag-list">
+      {#each post.tags as tag}
+        <li class="tag mono-label">
+          <a href={`/topics/${slugify(tag)}`}>{tag}</a>
+        </li>
+      {/each}
+    </ul>
+  {/if}
   {#if post.cover}
     <figure>
       <img
