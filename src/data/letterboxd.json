@@ -1,7 +1,20 @@
 {
-  "fetchedAt": "10:05:36 PM",
+  "fetchedAt": "6:30:59 PM",
   "username": "aselling",
   "films": [
+    {
+      "title": "Bitter Christmas",
+      "year": 2026,
+      "link": "https://letterboxd.com/aselling/film/bitter-christmas/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/9/8/1/4/3/7/p/tVGFQvPsjymxjPn3lU90XUhIEAW-0-600-0-900-crop.jpg?v=154aaafdc7",
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-11-28",
+      "id": 1088548,
+      "directors": [
+        "Pedro Almodóvar"
+      ]
+    },
     {
       "title": "The Hunger Games: Sunrise on the Reaping",
       "year": 2026,
@@ -640,19 +653,6 @@
       "id": 437586,
       "directors": [
         "Jonah Hill"
-      ]
-    },
-    {
-      "title": "Tenet",
-      "year": 2020,
-      "link": "https://letterboxd.com/aselling/film/tenet/1/",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/5/0/6/0/3/2/p/d2LpeXs2XyPm2B7AxyIsHlE2ySc-0-600-0-900-crop.jpg?v=6d0ffb75e3",
-      "liked": true,
-      "rewatch": true,
-      "watchedDate": "2026-08-16",
-      "id": 577922,
-      "directors": [
-        "Christopher Nolan"
       ]
     }
   ],

@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
 import {
   SITE_DOMAIN,
   stripMarkdown,
@@ -13,19 +13,19 @@ import {
   buildUnsubscribeUrl,
   buildBlogPostMailOptions,
   logoDataUri,
-} from './lib/mail-theme.mjs';
+} from "./lib/mail-theme.mjs";
 
-const BLOG_DIR = 'src/content/blog';
+const BLOG_DIR = "src/content/blog";
 const DEFAULT_SITE_URL = `https://${SITE_DOMAIN}`;
 const ZERO_SHA = /^0+$/;
 
 const args = process.argv.slice(2);
-const dryRun = takeFlag('--dry-run');
-const all = takeFlag('--all');
-const previewMode = takeFlag('--preview');
-const since = takeOption('--since');
-const head = takeOption('--head') ?? 'HEAD';
-const explicitFiles = args.filter((arg) => !arg.startsWith('-'));
+const dryRun = takeFlag("--dry-run");
+const all = takeFlag("--all");
+const previewMode = takeFlag("--preview");
+const since = takeOption("--since");
+const head = takeOption("--head") ?? "HEAD";
+const explicitFiles = args.filter((arg) => !arg.startsWith("-"));
 
 function takeFlag(name) {
   const idx = args.indexOf(name);
@@ -44,12 +44,12 @@ function takeOption(name) {
 
 function git(argsForGit, { allowFailure = false } = {}) {
   try {
-    return execFileSync('git', argsForGit, {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', allowFailure ? 'ignore' : 'pipe'],
+    return execFileSync("git", argsForGit, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", allowFailure ? "ignore" : "pipe"],
     });
   } catch (err) {
-    if (allowFailure) return '';
+    if (allowFailure) return "";
     throw err;
   }
 }
@@ -58,18 +58,26 @@ function changedBlogFiles(baseRef, headRef) {
   if (!baseRef || ZERO_SHA.test(baseRef)) return [];
 
   const output = git(
-    ['diff', '--name-status', '--find-renames', baseRef, headRef, '--', BLOG_DIR],
-    { allowFailure: true }
+    [
+      "diff",
+      "--name-status",
+      "--find-renames",
+      baseRef,
+      headRef,
+      "--",
+      BLOG_DIR,
+    ],
+    { allowFailure: true },
   ).trim();
   if (!output) return [];
 
   return output
     .split(/\r?\n/)
-    .map((line) => line.split('\t'))
+    .map((line) => line.split("\t"))
     .flatMap(([status, firstPath, secondPath]) => {
       const currentPath = secondPath ?? firstPath;
       const previousPath = secondPath ? firstPath : firstPath;
-      if (status?.startsWith('D') || !currentPath?.endsWith('.md')) return [];
+      if (status?.startsWith("D") || !currentPath?.endsWith(".md")) return [];
       return [{ status, previousPath, currentPath }];
     });
 }
@@ -78,19 +86,19 @@ function allBlogFiles() {
   if (!fs.existsSync(BLOG_DIR)) return [];
   return fs
     .readdirSync(BLOG_DIR)
-    .filter((name) => name.endsWith('.md'))
-    .map((name) => ({ status: 'A', currentPath: path.join(BLOG_DIR, name) }));
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => ({ status: "A", currentPath: path.join(BLOG_DIR, name) }));
 }
 
 function explicitBlogFiles(files) {
   return files
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => ({ status: 'A', currentPath: file }));
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => ({ status: "A", currentPath: file }));
 }
 
 function readCurrent(file) {
   try {
-    return fs.readFileSync(file, 'utf8');
+    return fs.readFileSync(file, "utf8");
   } catch {
     return undefined;
   }
@@ -98,19 +106,19 @@ function readCurrent(file) {
 
 function readAtRef(ref, file) {
   if (!ref || !file) return undefined;
-  return git(['show', `${ref}:${file}`], { allowFailure: true }) || undefined;
+  return git(["show", `${ref}:${file}`], { allowFailure: true }) || undefined;
 }
 
 function parseValue(value) {
   const trimmed = value.trim();
-  if (!trimmed) return '';
-  if (trimmed === 'true') return true;
-  if (trimmed === 'false') return false;
-  if (trimmed === 'null') return null;
+  if (!trimmed) return "";
+  if (trimmed === "true") return true;
+  if (trimmed === "false") return false;
+  if (trimmed === "null") return null;
   if (
     (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith('[') && trimmed.endsWith(']')) ||
-    (trimmed.startsWith('{') && trimmed.endsWith('}'))
+    (trimmed.startsWith("[") && trimmed.endsWith("]")) ||
+    (trimmed.startsWith("{") && trimmed.endsWith("}"))
   ) {
     try {
       return JSON.parse(trimmed);
@@ -131,8 +139,9 @@ function parseFrontmatter(raw) {
 
   const data = {};
   for (const line of match[1].split(/\r?\n/)) {
-    if (!line.trim() || line.trimStart().startsWith('#') || /^\s/.test(line)) continue;
-    const separator = line.indexOf(':');
+    if (!line.trim() || line.trimStart().startsWith("#") || /^\s/.test(line))
+      continue;
+    const separator = line.indexOf(":");
     if (separator === -1) continue;
     const key = line.slice(0, separator).trim();
     const value = line.slice(separator + 1);
@@ -149,18 +158,34 @@ function isPublishable(post) {
   return true;
 }
 
+function findCover(file) {
+  const dir = path.dirname(file);
+  const slug = path.basename(file, ".md");
+  const extensions = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif"]);
+
+  const filename = fs.readdirSync(dir).find((name) => {
+    const ext = path.extname(name);
+    return (
+      extensions.has(ext.toLowerCase()) &&
+      name.slice(0, -ext.length) === `${slug}-cover`
+    );
+  });
+
+  return filename ? `./${filename}` : "";
+}
+
 function toPost(file, data) {
-  const slug = path.basename(file, '.md');
-  const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '');
+  const slug = path.basename(file, ".md");
+  const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
   return {
     file,
     slug,
-    url: `${siteUrl}/blog/${slug}/`,
+    url: `${siteUrl}/blog/${slug}`,
     title: String(data.title),
-    description: data.description ? String(data.description) : '',
-    date: data.date ? String(data.date) : '',
-    cover: data.cover ? String(data.cover) : '',
-    coverCaption: data.coverCaption ? String(data.coverCaption) : '',
+    description: data.description ? String(data.description) : "",
+    date: data.date ? String(data.date) : "",
+    cover: data.cover ? String(data.cover) : findCover(file),
+    coverCaption: data.coverCaption ? String(data.coverCaption) : "",
   };
 }
 
@@ -181,7 +206,7 @@ function postFromChange(change) {
 }
 
 function splitRecipients(value) {
-  return String(value ?? '')
+  return String(value ?? "")
     .split(/[,;\n]/)
     .map((entry) => entry.trim())
     .filter(Boolean);
@@ -197,23 +222,29 @@ async function fetchWorkerSubscribers() {
   if (!workerUrl || !syncSecret) return [];
 
   try {
-    const res = await fetch(new URL('/subscribers', workerUrl), {
+    const res = await fetch(new URL("/subscribers", workerUrl), {
       headers: { Authorization: `Bearer ${syncSecret}` },
     });
     if (!res.ok) {
-      console.error(`Worker /subscribers returned ${res.status}; continuing with MAIL_SUBSCRIBERS only.`);
+      console.error(
+        `Worker /subscribers returned ${res.status}; continuing with MAIL_SUBSCRIBERS only.`,
+      );
       return [];
     }
     const data = await res.json();
     return Array.isArray(data.subscribers) ? data.subscribers : [];
   } catch (err) {
-    console.error(`Could not reach Worker /subscribers (${err.message}); continuing with MAIL_SUBSCRIBERS only.`);
+    console.error(
+      `Could not reach Worker /subscribers (${err.message}); continuing with MAIL_SUBSCRIBERS only.`,
+    );
     return [];
   }
 }
 
 function coverAlt(post) {
-  return post.coverCaption ? stripMarkdown(post.coverCaption) : `Cover art for ${stripMarkdown(post.title)}`;
+  return post.coverCaption
+    ? stripMarkdown(post.coverCaption)
+    : `Cover art for ${stripMarkdown(post.title)}`;
 }
 
 function renderPostEmailHtml(post, preview, unsubscribe, coverUrl, logoSrc) {
@@ -236,7 +267,8 @@ function renderPostEmailHtml(post, preview, unsubscribe, coverUrl, logoSrc) {
 // buildBlogPostMailOptions so the two can't drift apart.
 function mailForPost(post, recipient) {
   const unsubscribe = buildUnsubscribeUrl(recipient);
-  const preview = post.description || `A new post is live on ${new URL(post.url).hostname}.`;
+  const preview =
+    post.description || `A new post is live on ${new URL(post.url).hostname}.`;
   const coverUrl = coverRawUrl(post.file, post.cover);
 
   return buildBlogPostMailOptions({
@@ -255,11 +287,13 @@ function mailForPost(post, recipient) {
 
 if (previewMode) {
   if (explicitFiles.length === 0) {
-    console.error('Usage: npm run notify:blog -- --preview <file.md> [file...]');
+    console.error(
+      "Usage: npm run notify:blog -- --preview <file.md> [file...]",
+    );
     process.exit(1);
   }
 
-  const outDir = '.cache';
+  const outDir = ".cache";
   fs.mkdirSync(outDir, { recursive: true });
 
   for (const file of explicitFiles) {
@@ -271,17 +305,27 @@ if (previewMode) {
 
     // Deliberately skips isPublishable() — previewing a draft is the point.
     const post = toPost(file, parsed.data);
-    const unsubscribe = buildUnsubscribeUrl('preview@example.com');
-    const preview = post.description || `A new post is live on ${new URL(post.url).hostname}.`;
+    const unsubscribe = buildUnsubscribeUrl("preview@example.com");
+    const preview =
+      post.description ||
+      `A new post is live on ${new URL(post.url).hostname}.`;
     const coverUrl = coverDataUri(post.file, post.cover);
-    const html = renderPostEmailHtml(post, preview, unsubscribe, coverUrl, logoDataUri());
-    const doc = wrapEmailPreviewDocument(html, { title: `Email preview: ${stripMarkdown(post.title)}` });
+    const html = renderPostEmailHtml(
+      post,
+      preview,
+      unsubscribe,
+      coverUrl,
+      logoDataUri(),
+    );
+    const doc = wrapEmailPreviewDocument(html, {
+      title: `Email preview: ${stripMarkdown(post.title)}`,
+    });
 
     const outFile = path.join(outDir, `email-preview-${post.slug}.html`);
     fs.writeFileSync(outFile, doc);
     console.log(`Wrote preview: ${outFile}`);
     try {
-      execFileSync('open', [outFile]);
+      execFileSync("open", [outFile]);
     } catch {
       console.log(`(Could not auto-open; open ${outFile} manually.)`);
     }
@@ -299,7 +343,7 @@ const changes =
 const posts = changes.map(postFromChange).filter(Boolean);
 
 if (posts.length === 0) {
-  console.log('No newly published blog posts to email.');
+  console.log("No newly published blog posts to email.");
   process.exit(0);
 }
 
@@ -313,8 +357,8 @@ const workerSubscribers = await fetchWorkerSubscribers();
 const subscribers = [...new Set([...manualSubscribers, ...workerSubscribers])];
 
 console.log(
-  `Subscribers (${subscribers.length}): ${subscribers.length ? subscribers.map(maskEmail).join(', ') : '(none)'} ` +
-    `[${manualSubscribers.length} manual via MAIL_SUBSCRIBERS, ${workerSubscribers.length} self-serve via Worker]`
+  `Subscribers (${subscribers.length}): ${subscribers.length ? subscribers.map(maskEmail).join(", ") : "(none)"} ` +
+    `[${manualSubscribers.length} manual via MAIL_SUBSCRIBERS, ${workerSubscribers.length} self-serve via Worker]`,
 );
 
 if (dryRun) {
@@ -323,7 +367,9 @@ if (dryRun) {
 }
 
 if (subscribers.length === 0) {
-  console.log('No subscribers (MAIL_SUBSCRIBERS and the Worker subscriber list are both empty), so no email will be sent.');
+  console.log(
+    "No subscribers (MAIL_SUBSCRIBERS and the Worker subscriber list are both empty), so no email will be sent.",
+  );
   process.exit(0);
 }
 
@@ -353,38 +399,52 @@ async function sendPostToRecipients(post, recipients) {
         else accepted.push(recipient);
       } catch (err) {
         failed.push(recipient);
-        console.error(`Failed to send ${post.slug} to ${maskEmail(recipient)}: ${err.message}`);
+        console.error(
+          `Failed to send ${post.slug} to ${maskEmail(recipient)}: ${err.message}`,
+        );
       }
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(SEND_CONCURRENCY, recipients.length) }, worker));
+  await Promise.all(
+    Array.from(
+      { length: Math.min(SEND_CONCURRENCY, recipients.length) },
+      worker,
+    ),
+  );
   return { accepted, rejected, failed };
 }
 
 let anyRejected = false;
 
 for (const post of posts) {
-  const { accepted, rejected, failed } = await sendPostToRecipients(post, subscribers);
+  const { accepted, rejected, failed } = await sendPostToRecipients(
+    post,
+    subscribers,
+  );
 
   console.log(
-    `Sent email for ${post.slug}: ${accepted.length} accepted (${accepted.map(maskEmail).join(', ')}), ${rejected.length} rejected, ${failed.length} failed to send.`
+    `Sent email for ${post.slug}: ${accepted.length} accepted (${accepted.map(maskEmail).join(", ")}), ${rejected.length} rejected, ${failed.length} failed to send.`,
   );
 
   if (rejected.length > 0 || failed.length > 0) {
     anyRejected = true;
     if (rejected.length > 0) {
-      console.error(`SMTP server rejected these address(es) for ${post.slug}: ${rejected.map(maskEmail).join(', ')}`);
+      console.error(
+        `SMTP server rejected these address(es) for ${post.slug}: ${rejected.map(maskEmail).join(", ")}`,
+      );
     }
     if (failed.length > 0) {
-      console.error(`Sending failed outright for these address(es) for ${post.slug}: ${failed.map(maskEmail).join(', ')}`);
+      console.error(
+        `Sending failed outright for these address(es) for ${post.slug}: ${failed.map(maskEmail).join(", ")}`,
+      );
     }
   }
 }
 
 if (anyRejected) {
   console.error(
-    'One or more subscriber addresses were rejected or failed to send. The job succeeded for at least one recipient, so this did not fail the workflow on its own — check the addresses above.'
+    "One or more subscriber addresses were rejected or failed to send. The job succeeded for at least one recipient, so this did not fail the workflow on its own — check the addresses above.",
   );
   process.exit(1);
 }
