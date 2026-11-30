@@ -42,9 +42,9 @@
 <main class="book-list">
   <!-- indexed by book id -->
   {#each data.books as book (book.id)}
-    <div class="book-card-box">
-      <BookCard {book} />
-    </div>
+    <!-- <div class="book-card-box"> -->
+    <BookCard {book} />
+    <!-- </div> -->
   {/each}
 
   <h2 class="mono-label section-label">
@@ -240,7 +240,7 @@
     border-radius: 4px;
     padding: 0.25rem 0.6rem;
     font-size: 0.8rem;
-    color: #666;
+    color: var(--color-text-dim);
     cursor: pointer;
   }
   .year-tabs {
@@ -269,5 +269,10 @@
     border-color: #f9b923;
     color: #111;
     font-weight: 500;
+  }
+
+  .year-tab:hover,
+  .year-tab.active {
+    color: var(--color-text);
   }
 </style>

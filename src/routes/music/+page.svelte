@@ -110,10 +110,10 @@
 
         {#if song.isPlaying}
           <span class="disc-icon spinning-disc">
-            <Disc3 size={20} color="#2589C8" strokeWidth={1.25} />
+            <Disc3 size={20} color="var(--color-accent-bright)" strokeWidth={1.25} />
           </span>
         {:else}
-          <Disc size={20} color="#2589C8" strokeWidth={1.25} />
+          <Disc size={20} color="var(--color-accent-bright)" strokeWidth={1.25} />
         {/if}
       </span>
 
@@ -164,7 +164,7 @@
 <!-- <h2 class="artists-heading">Top artists of past month <ChartNoAxesColumn /></h2> -->
 <h2 class="artists-heading">
   Who soundtracks my day?
-  <Earbuds size={28} color="#2589C8" strokeWidth={1.25} />
+  <Earbuds size={28} color="var(--color-accent-bright)" strokeWidth={1.25} />
 </h2>
 <p class="mono-label played-at fetched">
   fetched at {artistFetch}

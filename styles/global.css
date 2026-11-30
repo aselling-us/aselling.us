@@ -76,7 +76,7 @@
    now a named theme. Toggled via data-theme on <html> (slider in
    Nav).
 =========================================================== */
-[data-theme='caravaggio'] {
+html[data-theme='caravaggio']  {
   /* -- color: ground -- */
   --color-bg: #120d0c;
   --color-bg-elevated: #1a1312;

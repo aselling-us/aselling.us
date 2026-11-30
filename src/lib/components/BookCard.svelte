@@ -105,7 +105,7 @@
     display: flex;
     gap: 1rem;
     padding: 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-hairline-bright);
     border-radius: 8px;
     max-width: 500px;
   }

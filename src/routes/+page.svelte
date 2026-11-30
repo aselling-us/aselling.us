@@ -6,7 +6,7 @@
   import { marked } from "marked";
   import BookCard from "#lib/components/BookCard.svelte";
   import { Heart } from "@lucide/svelte";
-  import { formatDate } from "#lib/date-helper.ts";
+  // import { formatDate } from "#lib/date-helper.ts";
 
   let { data }: { data: PageData } = $props();
   // const posts = $derived(data.posts.filter((post) => !post.draft));
@@ -58,6 +58,7 @@
 
 <!-- currently section  -->
 <hr />
+<br />
 <!-- make sure SOMETHING was fetched -->
 {#if latestPost}
   <section class="home-section">
@@ -98,9 +99,14 @@
   </section>
 {/if}
 <br />
+<hr />
+<br />
+
 <div class="currently-grid">
   <section class="home-section">
     <h2 class="mono-label section-label">currently / reading</h2>
+    <br />
+
     <div class="book-list">
       {#each reading as book (book.hardcoverId)}
         <BookCard
@@ -114,7 +120,8 @@
   </section>
 
   <section class="home-section">
-    <h2 class="mono-label section-label">recently / watching</h2>
+    <h2 class="mono-label section-label">currently / watching</h2>
+    <br />
 
     <ul class="minimal-list" role="list">
       {#each films as film (film.link + film.watchedDate)}
@@ -148,14 +155,14 @@
             <span class="film-title">{film.title}</span>
 
             {#if film.year}
-              <span class="film-release-year">released {film.year}</span>
+              <span class="film-release-year">({film.year})</span>
             {/if}
 
             <!-- {#if film.watchedDate}
               <span class="film-log">
                 watched {formatDate(film.watchedDate)}
-              </span>
-            {/if} -->
+              </span> -->
+            <!-- {/if} -->
           </div>
         </li>
       {/each}
@@ -164,6 +171,7 @@
 
   <section class="home-section">
     <h2 class="mono-label section-label">currently / listening</h2>
+    <br />
 
     <ul class="artist-list">
       {#each artists.slice(0, 5) as artist (artist.id)}
@@ -179,6 +187,7 @@
 
   <section class="home-section">
     <h2 class="mono-label section-label">currently / working</h2>
+    <br />
 
     <div class="role-list">
       {#each roles as role (role.slug)}
@@ -432,7 +441,7 @@
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-hairline-bright);
     border-radius: 8px;
   }
 

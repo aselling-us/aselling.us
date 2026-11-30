@@ -5,18 +5,50 @@
   const year = new Date().getFullYear();
   const shortMonth = new Date().toLocaleString("en-US", { month: "short" });
   let { data, children } = $props();
-  import { House } from "@lucide/svelte";
+  import { House, Moon, Icon } from "@lucide/svelte";
+  import { flowerLotus } from "@lucide/lab";
+  import Iconify from "@iconify/svelte";
+
+  let dark = $state(false);
+
+  function toggleTheme() {
+    dark = !dark;
+
+    if (dark) {
+      document.documentElement.dataset.theme = "caravaggio";
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    console.log(
+      document.documentElement.dataset.theme,
+      getComputedStyle(document.documentElement).getPropertyValue("--color-bg"),
+    );
+  }
 </script>
+
 <svelte:head>
   <title>aselling.us</title>
 </svelte:head>
 
-
 <header class="site-header">
   <div class="header-row">
     <a href="/" class="nav-link house" aria-label="Home">
-      <House size={28} strokeWidth={2.25} color="#2589C8" />
+      <House size={28} strokeWidth={2.25} color="var(--color-accent-bright)" />
     </a>
+
+    <button
+      type="button"
+      class="theme-switch"
+      class:dark
+      role="switch"
+      aria-checked={dark}
+      aria-label="Dark mode"
+      onclick={toggleTheme}
+    >
+      <Icon iconNode={flowerLotus} size={16} />
+      <Iconify icon="game-icons:lightning-branches" width="16" />
+      <span class="switch-thumb"></span>
+    </button>
     <nav aria-label="Primary">
       <!-- fetches routes for header from nav-items.ts -->
       <ul>
@@ -113,5 +145,34 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+  }
+  .theme-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 64px;
+    height: 32px;
+    padding: 0 4px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 999px;
+    background: var(--color-bg-inset);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .switch-thumb {
+    position: absolute;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-accent-bright);
+    pointer-events: none;
+    transition: transform 0.2s;
+  }
+
+  .theme-switch.dark .switch-thumb {
+    transform: translateX(33px);
   }
 </style>

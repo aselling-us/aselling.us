@@ -34,6 +34,8 @@
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@hardcover/sdk": "^0.1.1",
+    "@iconify/svelte": "^5.2.4",
+    "@lucide/lab": "^0.19.0",
     "@lucide/svelte": "^1.77.0",
     "buffer": "^6.0.3",
     "cheerio": "^1.2.0",

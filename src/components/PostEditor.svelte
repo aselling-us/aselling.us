@@ -327,7 +327,7 @@
                 aria-pressed={removeCover}
                 onclick={() => (removeCover = !removeCover)}
               >
-                <FileXCorner size={28} color="#2589C8" strokeWidth={1.25} />
+                <FileXCorner size={28} color="var(--color-accent-bright)" strokeWidth={1.25} />
               </button>
 
               {#if removeCover}
@@ -369,20 +369,20 @@
 
         <div class="toolkit-row">
           <button type="button" onclick={makeBold} aria-label="Bold">
-            <LetterB size={24} color="#2589C8" strokeWidth={2} />
+            <LetterB size={24} color="var(--color-accent-bright)" strokeWidth={2} />
           </button>
           <button type="button" onclick={makeItalics} aria-label="Italics">
-            <Italic size={24} color="#2589C8" strokeWidth={2} />
+            <Italic size={24} color="var(--color-accent-bright)" strokeWidth={2} />
           </button>
           <button type="button" onclick={makeQuoted} aria-label="Quote">
-            <Quote size={24} color="#2589C8" strokeWidth={2} />
+            <Quote size={24} color="var(--color-accent-bright)" strokeWidth={2} />
           </button>
           <button
             type="button"
             aria-label="Insert image"
             onclick={() => imageInput.click()}
           >
-            <FileImage size={24} color="#2589C8" strokeWidth={2} />
+            <FileImage size={24} color="var(--color-accent-bright)" strokeWidth={2} />
           </button>
 
           <input
@@ -484,17 +484,16 @@
     width: min(650px, 92vw);
     max-height: 90vh;
     padding: 1.5rem;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-hairline);
     border-radius: 8px;
-    background: #ffffff;
-    color: #111;
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
   }
 
-  /* Dim the background when the popover is open */
-  .editor-popover::backdrop {
+  .editor-popover::backdrop,
+  dialog::backdrop {
     background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
   }
 
   .popover-header {
@@ -523,7 +522,6 @@
 
   label {
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.9rem;
@@ -533,16 +531,22 @@
   input[type="text"],
   input[type="date"],
   textarea {
-    flex: 1; /* Stretches the input to fill remaining space in the label */
-    min-width: 0; /* Prevents inputs from overflowing grid columns */
+    flex: 1;
+    min-width: 0;
     padding: 0.55rem;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-hairline);
     border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-text);
     font-family: inherit;
     font-size: 0.95rem;
   }
 
-  /* Monospace font makes plain-text markdown easier to write */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-dim);
+  }
+
   textarea {
     font-family:
       ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -559,38 +563,55 @@
 
   button {
     padding: 0.5rem 1rem;
+    border: 1px solid var(--color-hairline);
     border-radius: 4px;
-    border: 1px solid #ccc;
-    background: #f5f5f5;
+    background: var(--color-bg-inset);
+    color: var(--color-text);
     cursor: pointer;
   }
 
-  button.primary {
-    background: #111;
-    color: #fff;
-    border-color: #111;
+  button:hover {
+    border-color: var(--color-accent-bright);
   }
+
+  button.primary {
+    background: var(--color-accent-bright);
+    color: var(--color-bg);
+    border-color: var(--color-accent-bright);
+  }
+
   .required-label::before {
     content: " *";
-    color: rgb(185, 23, 23);
-    display: inline;
+    color: var(--color-highlight-bright);
   }
+
   .form-body {
+    width: 100%;
+    min-height: 150px;
     padding: 1rem;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-hairline);
     border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    width: 100%; /* Fills the width of its parent container */
-    min-height: 150px; /* Sets a taller starting height while still allowing expansion */
   }
+
   dialog {
     width: min(1000px, 95vw);
     max-height: 85vh;
     overflow: auto;
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
   }
 
-  dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
+  /* diff2html supplies its own light backgrounds. */
+  dialog :global(.d2h-wrapper) {
+    color: #24292f;
+    color-scheme: light;
+  }
+
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

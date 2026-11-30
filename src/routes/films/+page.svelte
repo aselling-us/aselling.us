@@ -236,18 +236,18 @@
     border-radius: 4px;
     padding: 0.25rem 0.6rem;
     font-size: 0.85rem;
-    color: #666;
+    color: var(--color-text);
     cursor: pointer;
   }
 
   .month-tab:hover {
     border-color: #888;
-    color: #111;
+    color: var(--color-text);
   }
 
   .month-tab.active {
     border-color: #f9b923;
-    color: #111;
+    color: var(--color-text);
     font-weight: 500;
   }
 
