@@ -1,6 +1,7 @@
 <script lang="ts">
   import { renderInlineMarkdown } from "#lib/inline-markdown.mjs";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
+  import { slugify } from "#lib/slugify.js";
   import type { Post } from "#lib/types.ts";
   import { dev } from "$app/env";
   import { marked } from "marked";
@@ -54,7 +55,15 @@
       edit
     </button>
   {/if}
-
+  {#if post.tags?.length}
+    <ul class="tag-list">
+      {#each post.tags as tag}
+        <li class="tag mono-label">
+          <a href={`/topics/${slugify(tag)}`}>{tag}</a>
+        </li>
+      {/each}
+    </ul>
+  {/if}
   {#if post.cover}
     <figure class="post-cover">
       <img
@@ -193,7 +202,7 @@
   .h1writing {
     font-family: var(--font-writing);
   }
-  /*
+  
   .tag-list {
     list-style: none;
     display: flex;
@@ -211,12 +220,12 @@
     transition:
       color 0.15s ease,
       border-color 0.15s ease;
-  } */
-  /* .tag a:hover {
+  } 
+.tag a:hover {
     color: var(--color-highlight-bright);
     border-color: var(--color-highlight);
-  } */
-
+  }
+ 
   .related-post {
     margin-top: var(--space-4);
     padding-top: var(--space-2);

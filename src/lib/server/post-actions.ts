@@ -188,6 +188,7 @@ export function buildMarkdown(data: {
   tags: string[];
   body: string;
 }) {
+  const body = data.body.replace(/^(?:\r?\n)+|(?:\r?\n)+$/g, "");
   return `---
 title: ${JSON.stringify(data.title)}
 draft: ${data.draft}
@@ -198,7 +199,7 @@ description: ${JSON.stringify(data.description)}
 tags: [${data.tags.map((t) => JSON.stringify(t)).join(", ")}]
 ---
 
-${data.body}
+${body}
 `;
 }
 export function getBodyImageNames(markdown: string): Set<string> {

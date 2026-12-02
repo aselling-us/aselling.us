@@ -8,6 +8,7 @@
   import Iconify from "@iconify/svelte";
   import { flowerLotus } from "@lucide/lab";
   import { House, Icon } from "@lucide/svelte";
+  import { onMount } from "svelte";
 
   let dark = $state(false);
 
@@ -19,11 +20,13 @@
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    console.log(
-      document.documentElement.dataset.theme,
-      getComputedStyle(document.documentElement).getPropertyValue("--color-bg"),
-    );
+
+    document.cookie = `theme=${dark ? "caravaggio" : "monet"}; Path=/; Max-Age=31536000; SameSite=Lax`;
   }
+
+  onMount(() => {
+    dark = document.documentElement.dataset.theme === "caravaggio";
+  });
 </script>
 
 <svelte:head>
@@ -83,9 +86,10 @@
 </main>
 
 <footer class="wrap-wide site-footer tn">
-  <span class="mono-label"
-    >{shortMonth} {year} — {data.version} built with Svelte</span
-  >
+  <span class="mono-label">
+    {shortMonth}
+    {year} — {data.version} built with Svelte
+  </span>
   <a class="mono-label footer-link" href="/rss.xml">rss</a>
 </footer>
 
@@ -174,5 +178,51 @@
 
   .theme-switch.dark .switch-thumb {
     transform: translateX(33px);
+  }
+  @media (max-width: 700px) {
+    .site-header {
+      padding: var(--space-2);
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 0.75rem;
+    }
+
+    nav {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .site-header ul {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .nav-link {
+      gap: 0.25rem;
+    }
+
+    .theme-switch {
+      grid-column: 3;
+      grid-row: 1;
+      flex-direction: column;
+      width: 32px;
+      height: 64px;
+      padding: 4px 0;
+    }
+
+    .switch-thumb {
+      top: 2px;
+      left: 3px;
+    }
+
+    .theme-switch.dark .switch-thumb {
+      transform: translateY(33px);
+    }
   }
 </style>
