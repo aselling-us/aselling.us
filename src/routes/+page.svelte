@@ -2,10 +2,10 @@
 <script lang="ts">
   import Quote from "#lib/Quote.svelte";
   import me from "#lib/assets/me.jpg";
-  import type { PageData } from "./$types";
-  import { marked } from "marked";
   import BookCard from "#lib/components/BookCard.svelte";
   import { Heart } from "@lucide/svelte";
+  import { marked } from "marked";
+  import type { PageData } from "./$types";
   // import { formatDate } from "#lib/date-helper.ts";
 
   let { data }: { data: PageData } = $props();
@@ -491,12 +491,6 @@
     line-height: 1.3;
   }
 
-  .film-dir {
-    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-    font-size: 0.875rem;
-    color: #444;
-    font-style: italic;
-  }
 
   .film-release-year {
     font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
@@ -505,33 +499,6 @@
     font-style: italic;
   }
 
-  .film-log {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    width: fit-content;
-    margin-top: 0.25rem;
-    padding: 0.15rem 0.45rem;
-    border-left: 2px solid #f9b923;
-    background: #fafafa;
-    font-family: var(
-      --font-mono,
-      ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace
-    );
-    font-size: 0.72rem;
-    color: #333;
-    letter-spacing: 0.02em;
-  }
-
-  .log-label {
-    text-transform: uppercase;
-    font-size: 0.65rem;
-    color: #888;
-    letter-spacing: 0.06em;
-  }
   .book-list {
     display: flex;
     flex-direction: column;
@@ -623,8 +590,8 @@
       background-color 0.15s ease,
       color 0.15s ease;
   }
-  .tag a:hover {
+  /* .tag a:hover {
     background: var(--color-highlight-bright);
     color: var(--color-bg);
-  }
+  } */
 </style>

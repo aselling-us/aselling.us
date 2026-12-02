@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Book } from "#lib/server/hardcover";
   import { type ReadingBookItem } from "#lib/server/hardcover.ts";
   let {
     book,

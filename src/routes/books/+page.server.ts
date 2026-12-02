@@ -1,4 +1,5 @@
-import { dataReading, pastReadsByYear } from "#lib/server/hardcover";
+import type { YearBucket } from "#lib/server/hardcover.js";
+import { dataReading, pastReadsByYear } from "#lib/server/hardcover.js";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async () => {
@@ -15,7 +16,7 @@ export const load: PageServerLoad = async () => {
     link: `https://hardcover.app/${book.slug}`,
   }));
 
-  const pastBooksByYear = pastBuckets.map((bucket) => ({
+  const pastBooksByYear = pastBuckets.map((bucket: YearBucket) => ({
     year: bucket.year,
     books: bucket.books.map((book) => ({
       ...book,

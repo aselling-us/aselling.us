@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { PageData } from "./$types";
-  let { data }: { data: PageData } = $props();
-  import { marked } from "marked";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
+  import { marked } from "marked";
+  import type { PageData } from "./$types";
+
+  let { data }: { data: PageData } = $props();
 </script>
 
 <h1 class="h1writing">Posts on {data.slug}</h1>
@@ -120,15 +121,7 @@
       height: 180px;
     }
   }
-  .draft-badge {
-    color: var(--color-highlight-bright);
-    border: 1px dashed var(--color-highlight-bright);
-    padding: 0.1rem 0.4rem;
-    margin-left: 0.5rem;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
-  }
+
   .post-main {
     flex: 1;
     min-width: 0;
@@ -154,13 +147,7 @@
   }
 
 
-  button {
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    background: #f5f5f5;
-    cursor: pointer;
-  }
+  
   .tag-list {
     list-style: none;
     display: flex;

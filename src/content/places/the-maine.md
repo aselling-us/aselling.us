@@ -7,6 +7,7 @@ detail: "Alameda County Fair, Pleasanton, California"
 ---
 
 Played some of my favorite songs:
+
 - Sticky
 - Loved You A Little
 - thoughts while i'm lying in my bed

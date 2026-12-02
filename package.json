@@ -7,6 +7,9 @@
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
   },
+  "lint-staged": {
+    "*.{js,mjs,ts,tsx,svelte,astro,css,json,md}": "prettier --write"
+  },
   "scripts": {
     "dev": "npm run drafts:count && node ./node_modules/vite/bin/vite.js dev",
     "prepare": "husky && (svelte-kit sync || echo '')",
@@ -72,8 +75,9 @@
     "@types/nodemailer": "^8.0.2",
     "cspell": "^10.0.1",
     "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "playwright-core": "^1.61.1",
-    "prettier": "^3.9.4",
+    "prettier": "^3.10.1",
     "svelte": "^5.57.2",
     "svelte-check": "^4.6.0",
     "tsx": "^4.23.15",

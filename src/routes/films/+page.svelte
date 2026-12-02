@@ -1,9 +1,9 @@
 <script lang="ts">
+  import { formatDate } from "#lib/date-helper.ts";
   import Quote from "#lib/Quote.svelte";
-  import type { LetterboxdData } from "#lib/server/letterboxd";
+  import type { LetterboxdData } from "#lib/server/letterboxd.ts";
+  import { Heart, Popcorn, Repeat } from "@lucide/svelte";
   import type { PageData } from "./$types";
-  import { Repeat, Popcorn, Heart } from "@lucide/svelte";
-  import { formatDate } from "#lib/date-helper";
 
   const profileUrl = "https://letterboxd.com/aselling/diary";
 

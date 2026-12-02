@@ -1,19 +1,20 @@
 <script lang="ts">
   import Quote from "#lib/Quote.svelte";
   import type { PageData } from "./$types";
-  // import { unlink } from "node:fs/promises";
+// import { unlink } from "node:fs/promises";
 
+  import { readingTimeLabel } from "#lib/reading-time.mjs";
+  import type { Post } from "#lib/types.ts";
   import { marked } from "marked";
   import markedFootnote from "marked-footnote";
   import PostEditor from "../../components/PostEditor.svelte";
-  import { readingTimeLabel } from "#lib/reading-time.mjs";
-  import type { Post } from "#lib/types.ts"; // or '#lib/types' if using your #lib alias
-  import drafts from "../../data/drafts.json";
-  import SubscribeForm from "../../components/SubscribeForm.svelte";
+// or '#lib/types' if using your #lib alias
   import { dev } from "$app/env";
+  import SubscribeForm from "../../components/SubscribeForm.svelte";
+  import drafts from "../../data/drafts.json";
 
   import { slugify } from "#lib/slugify.ts";
-  marked.use(markedFootnote());
+  marked.use(markedFootnote(), { gfm: true, breaks: true });
   let { data }: { data: PageData } = $props();
 
   // $derived is to stay in sync with data
@@ -167,7 +168,7 @@
           {/if}
         </a>
         {#if post.description}
-          <p class="post-desc">{@html marked.parse(post.description)}</p>
+          <p class="post-desc">{@html marked.parseInline(post.description)}</p>
         {/if}
       </div>
 
@@ -321,10 +322,10 @@
       background-color 0.15s ease,
       color 0.15s ease;
   }
-  .tag a:hover {
+  /* .tag a:hover {
     background: var(--color-highlight-bright);
     color: var(--color-bg);
-  }
+  } */
   .drafts-note,
   .topics-note {
     margin-left: auto;

@@ -1,6 +1,9 @@
-# keep the public draft count in sync with the (gitignored) local drafts folder
+# Keep the public draft count in sync
 node scripts/count-drafts.mjs
 git add src/data/drafts.json
+
+# Format staged files
+npx lint-staged || exit 1
 
 staged=$(git diff --cached --name-only --diff-filter=ACM -- '*.md' '*.astro' '*.ts' '*.tsx' '*.js' '*.mjs' | grep -v '^src/data/' || true)
 

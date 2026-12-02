@@ -117,7 +117,7 @@ async function fetchSong(): Promise<Song | null> {
     await checkResponse(currentResponse, "Spotify playback request");
     const current = await currentResponse.json();
 
-        if (
+    if (
       current.is_playing &&
       (current.item?.type === "track" || current.item?.type === "episode")
     ) {

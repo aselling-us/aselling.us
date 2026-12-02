@@ -40,7 +40,7 @@ export function wireDragReorder(
   root: ParentNode,
   containerSelector: string,
   itemSelector: string,
-  onReorder: (container: HTMLElement, keys: string[]) => void
+  onReorder: (container: HTMLElement, keys: string[]) => void,
 ): void {
   let press: PressState | null = null;
 
@@ -49,24 +49,24 @@ export function wireDragReorder(
 
   function beginDrag(clientX: number, clientY: number) {
     if (!press) return;
-    const { item, container } = press;
+    const { item } = press;
     const rect = item.getBoundingClientRect();
 
-    const placeholder = document.createElement('div');
-    placeholder.className = 'drag-reorder-placeholder';
+    const placeholder = document.createElement("div");
+    placeholder.className = "drag-reorder-placeholder";
     placeholder.style.width = `${rect.width}px`;
     placeholder.style.height = `${rect.height}px`;
     item.after(placeholder);
 
-    item.classList.add('is-dragging');
+    item.classList.add("is-dragging");
     Object.assign(item.style, {
-      position: 'fixed',
+      position: "fixed",
       left: `${rect.left}px`,
       top: `${rect.top}px`,
       width: `${rect.width}px`,
       height: `${rect.height}px`,
-      zIndex: '1000',
-      pointerEvents: 'none',
+      zIndex: "1000",
+      pointerEvents: "none",
     });
 
     press.placeholder = placeholder;
@@ -77,14 +77,14 @@ export function wireDragReorder(
   }
 
   function resetItemStyle(item: HTMLElement) {
-    item.classList.remove('is-dragging');
-    item.style.position = '';
-    item.style.left = '';
-    item.style.top = '';
-    item.style.width = '';
-    item.style.height = '';
-    item.style.zIndex = '';
-    item.style.pointerEvents = '';
+    item.classList.remove("is-dragging");
+    item.style.position = "";
+    item.style.left = "";
+    item.style.top = "";
+    item.style.width = "";
+    item.style.height = "";
+    item.style.zIndex = "";
+    item.style.pointerEvents = "";
   }
 
   function endDrag() {
@@ -94,13 +94,13 @@ export function wireDragReorder(
     if (!placeholder) return; // never crossed the threshold — treat as a plain click
     placeholder.replaceWith(item);
     resetItemStyle(item);
-    const keys = Array.from(container.querySelectorAll<HTMLElement>(itemSelector)).map(
-      (el) => el.dataset.key ?? ''
-    );
+    const keys = Array.from(
+      container.querySelectorAll<HTMLElement>(itemSelector),
+    ).map((el) => el.dataset.key ?? "");
     onReorder(container, keys);
   }
 
-  root.addEventListener('pointerdown', (e) => {
+  root.addEventListener("pointerdown", (e) => {
     const ev = e as PointerEvent;
     if (ev.button !== 0) return;
     const item = closestEl(ev.target, itemSelector);
@@ -119,34 +119,39 @@ export function wireDragReorder(
     item.setPointerCapture(ev.pointerId);
   });
 
-  root.addEventListener('pointermove', (e) => {
+  root.addEventListener("pointermove", (e) => {
     if (!press || press.pointerId !== (e as PointerEvent).pointerId) return;
     const ev = e as PointerEvent;
 
     if (!press.placeholder) {
-      const moved = Math.hypot(ev.clientX - press.startX, ev.clientY - press.startY);
+      const moved = Math.hypot(
+        ev.clientX - press.startX,
+        ev.clientY - press.startY,
+      );
       if (moved < DRAG_THRESHOLD_PX) return;
       beginDrag(ev.clientX, ev.clientY);
     }
 
     ev.preventDefault();
-    const { item, container, placeholder, originX, originY, startX, startY } = press;
+    const { item, container, placeholder, originX, originY, startX, startY } =
+      press;
     item.style.left = `${originX + (ev.clientX - startX)}px`;
     item.style.top = `${originY + (ev.clientY - startY)}px`;
 
     const under = document.elementFromPoint(ev.clientX, ev.clientY);
     const target = closestEl(under, itemSelector);
-    if (!target || target === item || target.parentElement !== container) return;
+    if (!target || target === item || target.parentElement !== container)
+      return;
     const rect = target.getBoundingClientRect();
     const before = ev.clientX < rect.left + rect.width / 2;
     container.insertBefore(placeholder!, before ? target : target.nextSibling);
   });
 
-  root.addEventListener('pointerup', (e) => {
+  root.addEventListener("pointerup", (e) => {
     if (!press || press.pointerId !== (e as PointerEvent).pointerId) return;
     endDrag();
   });
-  root.addEventListener('pointercancel', (e) => {
+  root.addEventListener("pointercancel", (e) => {
     if (!press || press.pointerId !== (e as PointerEvent).pointerId) return;
     endDrag();
   });

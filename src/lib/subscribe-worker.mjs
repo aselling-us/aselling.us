@@ -3,4 +3,5 @@
 // bundle already. Shared so SubscribeForm.astro and the dev-only test-email
 // endpoints (scripts/dev-add-place.mjs) can't drift apart on a Worker
 // redeploy under a different subdomain.
-export const WORKER_URL = 'https://aselling-blog-subscribe.aselling.workers.dev';
+export const WORKER_URL =
+  "https://aselling-blog-subscribe.aselling.workers.dev";

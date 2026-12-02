@@ -1,10 +1,11 @@
 <script lang="ts">
   import Quote from "#lib/Quote.svelte";
-  import type { PageData } from "./$types";
   import { WORKER_URL } from "#lib/subscribe-worker.mjs";
-  let { data }: { data: PageData } = $props();
-  import { enhance } from "$app/forms";
   import { dev } from "$app/env";
+  import { enhance } from "$app/forms";
+  import type { PageData } from "./$types";
+
+  let { data }: { data: PageData } = $props();
 
   let popover = $state<HTMLElement | null>(null);
   const fmt = (d: Date) =>
@@ -417,14 +418,6 @@
     border-bottom: none;
     padding-bottom: 0;
     margin: 0;
-  }
-
-  code {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    background: var(--color-bg-inset);
-    padding: 0.1rem 0.3rem;
-    border-radius: 2px;
   }
 
   /* résumé + about, side by side */

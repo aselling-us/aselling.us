@@ -1,16 +1,28 @@
 const MONTHS: Record<string, number> = {
-  jan: 0, january: 0,
-  feb: 1, february: 1,
-  mar: 2, march: 2,
-  apr: 3, april: 3,
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
   may: 4,
-  jun: 5, june: 5,
-  jul: 6, july: 6,
-  aug: 7, august: 7,
-  sep: 8, sept: 8, september: 8,
-  oct: 9, october: 9,
-  nov: 10, november: 10,
-  dec: 11, december: 11,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
 };
 
 // `date` is a free-form display string (single day, month-only, or a range —
@@ -54,7 +66,11 @@ export function parsePlaceDate(raw: string): number | null {
   const year = s.match(/\d{4}/)?.[0];
   if (!year) return null;
   const month = s.match(/[A-Za-z]+/)?.[0];
-  return Date.UTC(Number(year), month ? (MONTHS[month.toLowerCase()] ?? 0) : 0, 1);
+  return Date.UTC(
+    Number(year),
+    month ? (MONTHS[month.toLowerCase()] ?? 0) : 0,
+    1,
+  );
 }
 
 // `parsePlaceDate` anchors to 00:00 UTC of the day; events actually count down

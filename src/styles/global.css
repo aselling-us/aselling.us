@@ -12,7 +12,7 @@
    directly in :root.
 =========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo+Black&family=Gentium+Book+Plus&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo+Black&family=Gentium+Book+Plus&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap");
 
 :root {
   /* -- color: ground -- */
@@ -47,14 +47,14 @@
   --color-dot-event: #398fa0;
 
   /* -- type -- */
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: "Fraunces", Georgia, serif;
   /* h1 only -- h2/h3 and everything else styled off --font-display stay Fraunces */
-  --font-h1: 'Archivo Black', 'Inter', sans-serif;
-  --font-body: 'Inter', -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-h1: "Archivo Black", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   /* the .mono-label utility (nav, index markers, section labels, badges,
      quote attributions, etc.) and other small annotation text */
-  --font-label: 'Gentium Book Plus', Georgia, serif;
+  --font-label: "Gentium Book Plus", Georgia, serif;
 
   /* -- layout -- */
   --content-width: 780px;
@@ -72,7 +72,7 @@
    purple takes the accent role, coral takes the highlight role.
    Toggled via data-theme on <html> (slider in Nav).
 =========================================================== */
-[data-theme='sunset'] {
+[data-theme="sunset"] {
   /* -- color: ground -- */
   --color-bg: #f9ece4;
   --color-bg-elevated: #fdf5ef;
@@ -110,7 +110,7 @@
    metal coin-gold). The original default, now a named theme. Toggled
    via data-theme on <html> (slider in Nav).
 =========================================================== */
-[data-theme='odyssey'] {
+[data-theme="odyssey"] {
   /* -- color: ground -- */
   --color-bg: #0a1119;
   --color-bg-elevated: #101b26;
@@ -150,7 +150,7 @@
    now a named theme. Toggled via data-theme on <html> (slider in
    Nav).
 =========================================================== */
-[data-theme='caravaggio'] {
+[data-theme="caravaggio"] {
   /* -- color: ground -- */
   --color-bg: #120d0c;
   --color-bg-elevated: #1a1312;
@@ -189,8 +189,8 @@ html {
   background: var(--color-bg);
   color-scheme: light;
 }
-html[data-theme='caravaggio'],
-html[data-theme='odyssey'] {
+html[data-theme="caravaggio"],
+html[data-theme="odyssey"] {
   color-scheme: dark;
 }
 
@@ -204,14 +204,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 500;
   line-height: 1.15;
   color: var(--color-text);
   margin: 0 0 var(--space-2);
 }
 
-h2, h3 { font-family: var(--font-display); }
+h2,
+h3 {
+  font-family: var(--font-display);
+}
 
 h1 {
   font-family: var(--font-h1);
@@ -219,16 +224,24 @@ h1 {
   letter-spacing: -0.01em;
   font-size: clamp(1.6rem, 3vw, 2.25rem);
 }
-h2 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
-h3 { font-size: 1.1rem; }
+h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+}
+h3 {
+  font-size: 1.1rem;
+}
 
-p { margin: 0 0 var(--space-2); }
+p {
+  margin: 0 0 var(--space-2);
+}
 
 a {
   color: var(--color-accent-bright);
   text-decoration: none;
 }
-a:hover { color: var(--color-highlight-bright); }
+a:hover {
+  color: var(--color-highlight-bright);
+}
 
 /* markdown tables (the only <table>s on the site, rendered on several pages
    with their own per-page .prose rules — so styled once here). The border is
@@ -281,7 +294,9 @@ button:focus-visible {
    !important is deliberate -- this must always win over a component's own
    `display` rule (e.g. a flex list item), regardless of selector specificity
    or Astro's per-component scope class raising that specificity further. */
-.is-hidden { display: none !important; }
+.is-hidden {
+  display: none !important;
+}
 
 /* utility: dev-only drop-slot marker inserted by wireDragReorder
    (src/lib/dev-drag-reorder.ts) while a thumbnail is being dragged */
@@ -327,5 +342,8 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

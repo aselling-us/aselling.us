@@ -11,7 +11,7 @@
    Nav); the default has no data-theme attribute and lives
    directly in :root.
 =========================================================== */
-@import url('https://googleapis.com');
+@import url("https://googleapis.com");
 
 :root {
   /* -- color: ground -- */
@@ -27,7 +27,7 @@
   --color-accent: #6f9bb0;
   --color-accent-bright: #3f6a86;
   --color-highlight: #2ea582;
-  --color-highlight-bright: #3E644D;
+  --color-highlight-bright: #3e644d;
 
   /* -- color: text -- */
   --color-text: #3d4d4c;
@@ -46,15 +46,15 @@
   --color-dot-event: #398fa0;
 
   /* -- type -- */
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: "Fraunces", Georgia, serif;
   /* h1 only -- h2/h3 and everything else styled off --font-display stay Fraunces */
-  --font-h1: 'Archivo Black', 'Inter', sans-serif;
-  --font-body: 'Inter', -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-h1: "Archivo Black", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   /* the .mono-label utility (nav, index markers, section labels, badges,
      quote attributions, etc.) and other small annotation text */
-  --font-label: 'Gentium Book Plus', Georgia, serif;
-  --font-footer: 'BBH Bogle', sans-serif;
+  --font-label: "Gentium Book Plus", Georgia, serif;
+  --font-footer: "BBH Bogle", sans-serif;
   --font-writing: "Sacramento", cursive;
   /* keep lowercase styling local to handwritten text only */
   /* -- layout -- */
@@ -65,6 +65,13 @@
   --space-3: 1.5rem;
   --space-4: 2.5rem;
   --space-5: 4rem;
+  mark {
+    background: linear-gradient(to right, #b9e0e5, #8f9ddd);
+    color: inherit;
+    padding: 0.05em 0.4em;
+    border-radius: 0.6em;
+    box-decoration-break: slice;
+  }
 }
 
 /* ===========================================================
@@ -76,7 +83,7 @@
    now a named theme. Toggled via data-theme on <html> (slider in
    Nav).
 =========================================================== */
-html[data-theme='caravaggio']  {
+html[data-theme="caravaggio"] {
   /* -- color: ground -- */
   --color-bg: #120d0c;
   --color-bg-elevated: #1a1312;
@@ -97,6 +104,10 @@ html[data-theme='caravaggio']  {
   --color-text-dim: #a18b91;
   --color-text-faint: #6d5661;
 
+  mark {
+    background: linear-gradient(to right, #749296, #445abe);
+  }
+
   /* -- color: ornaments (vines, chains) -- */
   --color-vine: #3f8f5f;
   --color-chain: #946b38;
@@ -115,8 +126,8 @@ html {
   background: var(--color-bg);
   color-scheme: light;
 }
-html[data-theme='caravaggio'],
-html[data-theme='odyssey'] {
+html[data-theme="caravaggio"],
+html[data-theme="odyssey"] {
   color-scheme: dark;
 }
 
@@ -130,14 +141,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 500;
   line-height: 1.15;
   color: var(--color-text);
   margin: 0 0 var(--space-2);
 }
 
-h2, h3 { font-family: var(--font-display); }
+h2,
+h3 {
+  font-family: var(--font-display);
+}
 
 h1 {
   font-family: var(--font-h1);
@@ -145,16 +161,24 @@ h1 {
   letter-spacing: -0.01em;
   font-size: clamp(1.6rem, 3vw, 2.25rem);
 }
-h2 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
-h3 { font-size: 1.1rem; }
+h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+}
+h3 {
+  font-size: 1.1rem;
+}
 
-p { margin: 0 0 var(--space-2); }
+p {
+  margin: 0 0 var(--space-2);
+}
 
 a {
   color: var(--color-accent-bright);
   text-decoration: none;
 }
-a:hover { color: var(--color-highlight-bright); }
+a:hover {
+  color: var(--color-highlight-bright);
+}
 
 /* markdown tables (the only <table>s on the site, rendered on several pages
    with their own per-page .prose rules — so styled once here). The border is
@@ -207,7 +231,9 @@ button:focus-visible {
    !important is deliberate -- this must always win over a component's own
    `display` rule (e.g. a flex list item), regardless of selector specificity
    or Astro's per-component scope class raising that specificity further. */
-.is-hidden { display: none !important; }
+.is-hidden {
+  display: none !important;
+}
 
 /* utility: dev-only drop-slot marker inserted by wireDragReorder
    (src/lib/dev-drag-reorder.ts) while a thumbnail is being dragged */
@@ -253,5 +279,14 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@font-face {
+  font-family: "Cloister Old Style";
+  src: url("/fonts/Cloister Oldstyle Roman.otf") format("opentype");
+  font-display: swap;
 }

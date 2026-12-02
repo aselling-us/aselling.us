@@ -1,13 +1,13 @@
 <script lang="ts">
-  import "../../styles/global.css";
   import { navItems } from "#lib/nav-items.ts";
   import { page } from "$app/state";
+  import "../../styles/global.css";
   const year = new Date().getFullYear();
   const shortMonth = new Date().toLocaleString("en-US", { month: "short" });
   let { data, children } = $props();
-  import { House, Moon, Icon } from "@lucide/svelte";
-  import { flowerLotus } from "@lucide/lab";
   import Iconify from "@iconify/svelte";
+  import { flowerLotus } from "@lucide/lab";
+  import { House, Icon } from "@lucide/svelte";
 
   let dark = $state(false);
 

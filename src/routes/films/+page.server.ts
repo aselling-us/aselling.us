@@ -1,9 +1,9 @@
-import letterboxd from "../../data/letterboxd.json";
 import {
   getMonthLabel,
   type DiaryFilm,
   type LetterboxdData,
-} from "#lib/server/letterboxd";
+} from "#lib/server/letterboxd.js";
+import letterboxd from "../../data/letterboxd.json";
 import type { PageServerLoad } from "./$types";
 // /**
 //  * transforms the month number to Month short

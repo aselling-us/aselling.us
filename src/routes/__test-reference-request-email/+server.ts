@@ -16,8 +16,7 @@ export const POST: RequestHandler = async () => {
 
   const to = MAIL_REPLY_TO; // || MAIL_FROM;
 
-
-//   use nodemailer to create a virtual email sender
+  //   use nodemailer to create a virtual email sender
   try {
     const transporter = nodemailer.createTransport({
       host: SMTP_HOST,

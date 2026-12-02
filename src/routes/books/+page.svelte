@@ -1,19 +1,20 @@
 <script lang="ts">
   import BookCard from "#lib/components/BookCard.svelte";
+  import { formatDate } from "#lib/date-helper.ts";
   import Quote from "#lib/Quote.svelte";
+  import type { YearBucket } from "#lib/server/hardcover.ts";
   import type { PageData } from "./$types";
-  import { formatDate } from "#lib/date-helper";
 
   let { data }: { data: PageData } = $props();
   let totalPastCount = $derived(
-    data.pastBooksByYear.reduce((sum, b) => sum + b.books.length, 0),
+    data.pastBooksByYear.reduce((sum: number, b: YearBucket) => sum + b.books.length, 0),
   );
   let selectedYear = $state("");
   $effect(() => {
     selectedYear = data.pastBooksByYear[0]?.year ?? "";
   });
   let currentBucket = $derived(
-    data.pastBooksByYear.find((b) => b.year === selectedYear) ?? {
+    data.pastBooksByYear.find((b: YearBucket) => b.year === selectedYear) ?? {
       year: "",
       books: [],
     },
@@ -116,9 +117,6 @@
   .book-list {
     display: grid;
     gap: 1rem;
-  }
-  .book-card-box {
-    border: 0.5px solid #f9b923;
   }
   ul.minimal-list {
     list-style: none;

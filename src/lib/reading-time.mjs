@@ -1,6 +1,5 @@
-// AI Generated function to convert a markdown body into an "x minute read" label 
+// AI Generated function to convert a markdown body into an "x minute read" label
 const WORDS_PER_MINUTE = 200;
-
 
 /**
  * Converts a markdown body into an "x minute read" label.
@@ -9,8 +8,8 @@ const WORDS_PER_MINUTE = 200;
  * @returns {string}
  */
 export function readingTimeLabel(markdown, wordsPerMinute = WORDS_PER_MINUTE) {
-  const words = String(markdown ?? '')
-    .replace(/```[\s\S]*?```/g, ' ')
+  const words = String(markdown ?? "")
+    .replace(/```[\s\S]*?```/g, " ")
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;

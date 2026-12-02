@@ -1,7 +1,7 @@
+import * as cheerio from "cheerio";
 import { XMLParser } from "fast-xml-parser";
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as cheerio from "cheerio";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
@@ -332,14 +332,28 @@ export async function writeLetterboxdJson() {
   // Sequential on purpose: parallel browsers on letterboxd.com trigger Cloudflare.
   const films = await fetchDiary(previous);
 
-  let favorites: FavoriteFilm[] = [];
-  try {
-    favorites = await fetchFavorites();
-  } catch (e) {
-    console.warn(
-      "fetchFavorites failed, keeping previous:",
-      (e as Error).message,
-    );
+  let favorites = previous?.favorites ?? [];
+
+  const needsFavorites =
+    favorites.length === 0 ||
+    favorites.some((film) => !film.posterUrl) ||
+    process.env.REFRESH_FAVORITES === "1";
+
+  if (needsFavorites) {
+    try {
+      const fetched = await fetchFavorites();
+
+      if (fetched.length > 0) {
+        favorites = fetched;
+      }
+    } catch (e) {
+      console.warn(
+        "fetchFavorites failed, keeping previous:",
+        (e as Error).message,
+      );
+    }
+  } else {
+    console.log("Using cached favorites.");
   }
 
   let posters = new Map<string, string>();

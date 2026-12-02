@@ -1,8 +1,8 @@
-import { marked } from "marked";
+import { dataReading, pastReadsByYear } from "#lib/server/hardcover.ts";
+import { getPosts } from "#lib/server/posts.ts";
 import { EMAIL } from "$app/env/private";
 import { DOMAIN_ROOT } from "$app/env/public";
-import { getPosts } from "#lib/server/posts";
-import { dataReading, pastReadsByYear } from "#lib/server/hardcover.ts";
+import { marked } from "marked";
 
 import letterboxd from "../../data/letterboxd.json";
 // @ts-ignore: plain .mjs shared with the GitHub Actions scripts
@@ -44,7 +44,8 @@ export const GET: RequestHandler = async () => {
   // replaces getCollection("blog") + render() + AstroContainer
 
   // formats data to feed directly into
-  const day = (v: unknown) => (typeof v === "string" ? v.slice(0, 10) : undefined);
+  const day = (v: unknown) =>
+    typeof v === "string" ? v.slice(0, 10) : undefined;
   const link = (b: any) => `https://hardcover.app/books/${b.slug}`;
 
   let bookData = { current: [] as any[], read: [] as any[] };

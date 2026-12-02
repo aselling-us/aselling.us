@@ -1,8 +1,12 @@
-import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
-import nodemailer from 'nodemailer';
-import { renderInlineMarkdown, stripMarkdown } from '../../src/lib/inline-markdown.mjs';
+// @ts-nocheck
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import nodemailer from "nodemailer";
+import {
+  renderInlineMarkdown,
+  stripMarkdown,
+} from "../../src/lib/inline-markdown.mjs";
 
 export { stripMarkdown };
 
@@ -18,8 +22,8 @@ export const SITE_DOMAIN = `${process.env.DOMAIN_ROOT}`;
 // but wrong for anything sent before this file has been pushed/deployed, so
 // dev-only senders override logoSrc; see logoAttachment()/logoDataUri() below.
 export const LOGO_URL = `https://${SITE_DOMAIN}/email-logo.png`;
-const LOGO_FILE = path.resolve('public/email-logo.png');
-export const LOGO_CID = 'site-logo';
+const LOGO_FILE = path.resolve("public/email-logo.png");
+export const LOGO_CID = "site-logo";
 
 // A cid: attachment for contexts where LOGO_URL isn't reachable yet — mainly
 // the dev-only test-email buttons, which send real mail before anything's
@@ -29,14 +33,14 @@ export const LOGO_CID = 'site-logo';
 // uses for post covers (same deploy-lag problem as the live site: it only
 // serves what's been pushed to main).
 export function logoAttachment() {
-  return { filename: 'email-logo.png', path: LOGO_FILE, cid: LOGO_CID };
+  return { filename: "email-logo.png", path: LOGO_FILE, cid: LOGO_CID };
 }
 
 // Inline data: URI for the browser-only preview (`notify:blog --preview`,
 // opened directly as a .html file with no MIME envelope to hang a cid:
 // attachment off of).
 export function logoDataUri() {
-  return `data:image/png;base64,${fs.readFileSync(LOGO_FILE).toString('base64')}`;
+  return `data:image/png;base64,${fs.readFileSync(LOGO_FILE).toString("base64")}`;
 }
 
 // Blog post covers live in src/content/blog/ and are only reachable through
@@ -44,22 +48,23 @@ export function logoDataUri() {
 // scripts here run outside that pipeline and can't predict the hash. The
 // repo is public, so raw.githubusercontent.com serves the original file
 // directly and needs no build step.
-const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/aselling-us/aselling.us/main';
+const GITHUB_RAW_BASE =
+  "https://raw.githubusercontent.com/aselling-us/aselling.us/main";
 
 const IMAGE_MIME_TYPES = {
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.gif': 'image/gif',
-  '.avif': 'image/avif',
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".avif": "image/avif",
 };
 
 // Resolves a post's `cover: ./foo.jpg` frontmatter value (relative to the
 // markdown file) to a public URL real subscribers' email clients can fetch.
 export function coverRawUrl(mdFile, coverValue) {
   if (!coverValue) return undefined;
-  const dir = path.posix.dirname(mdFile.split(path.sep).join('/'));
+  const dir = path.posix.dirname(mdFile.split(path.sep).join("/"));
   const repoPath = path.posix.normalize(path.posix.join(dir, coverValue));
   return `${GITHUB_RAW_BASE}/${repoPath}`;
 }
@@ -74,7 +79,7 @@ export function coverDataUri(mdFile, coverValue) {
   const absPath = path.join(dir, coverValue);
   const mime = IMAGE_MIME_TYPES[path.extname(absPath).toLowerCase()];
   if (!mime || !fs.existsSync(absPath)) return undefined;
-  return `data:${mime};base64,${fs.readFileSync(absPath).toString('base64')}`;
+  return `data:${mime};base64,${fs.readFileSync(absPath).toString("base64")}`;
 }
 
 // Mirrors the site's "caravaggio" theme (the [data-theme='caravaggio'] block in
@@ -82,60 +87,60 @@ export function coverDataUri(mdFile, coverValue) {
 // Email clients don't load the site's web fonts or CSS custom properties, so
 // colors are hardcoded and fonts fall back to system serif/sans/mono stacks.
 export const EMAIL_THEME = {
-  bg: '#120d0c',
-  card: '#1a1312',
-  line: '#7e6a44',
-  gold: '#8a170f',
-  goldBright: '#e74438',
-  blueBright: '#45b2ba',
-  text: '#ece0dd',
-  textDim: '#a18b91',
-  textFaint: '#6d5661',
+  bg: "#120d0c",
+  card: "#1a1312",
+  line: "#7e6a44",
+  gold: "#8a170f",
+  goldBright: "#e74438",
+  blueBright: "#45b2ba",
+  text: "#ece0dd",
+  textDim: "#a18b91",
+  textFaint: "#6d5661",
   fontDisplay: "Georgia, 'Times New Roman', serif",
   fontBody: "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
   fontMono: "'Courier New', Courier, monospace",
 };
 
 export function stripTags(value) {
-  return value.replace(/<[^>]*>/g, '').trim();
+  return value.replace(/<[^>]*>/g, "").trim();
 }
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => {
     const entities = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;',
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
     };
     return entities[char];
   });
 }
 
 export function createTransporter() {
-  const required = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'MAIL_FROM'];
+  const required = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS", "MAIL_FROM"];
   const missing = required.filter((name) => !process.env[name]);
   if (missing.length > 0) {
-    throw new Error(`Missing required mail env var(s): ${missing.join(', ')}`);
+    throw new Error(`Missing required mail env var(s): ${missing.join(", ")}`);
   }
 
   const host = process.env.SMTP_HOST.trim();
   if (!/^[a-z0-9.-]+$/i.test(host)) {
     throw new Error(
-      'SMTP_HOST should be only a hostname like "smtp.gmail.com". Do not include "SMTP_HOST=", quotes, spaces, slashes, or backslashes in the GitHub secret value.'
+      'SMTP_HOST should be only a hostname like "smtp.gmail.com". Do not include "SMTP_HOST=", quotes, spaces, slashes, or backslashes in the GitHub secret value.',
     );
   }
 
   const port = Number(process.env.SMTP_PORT ?? 587);
   if (!Number.isInteger(port) || port <= 0) {
-    throw new Error('SMTP_PORT should be a number like 587 or 465.');
+    throw new Error("SMTP_PORT should be a number like 587 or 465.");
   }
 
   return nodemailer.createTransport({
     host,
     port,
-    secure: process.env.SMTP_SECURE === 'true',
+    secure: process.env.SMTP_SECURE === "true",
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
@@ -145,15 +150,18 @@ export function createTransporter() {
 
 export function maskEmail(value) {
   const address = addressFromFormatted(value);
-  const [user, domain] = address.split('@');
+  const [user, domain] = address.split("@");
   if (!domain) return `${address.slice(0, 2)}***`;
-  const maskedUser = user.length <= 2 ? `${user[0] ?? ''}*` : `${user.slice(0, 2)}${'*'.repeat(user.length - 2)}`;
+  const maskedUser =
+    user.length <= 2
+      ? `${user[0] ?? ""}*`
+      : `${user.slice(0, 2)}${"*".repeat(user.length - 2)}`;
   return `${maskedUser}@${domain}`;
 }
 
 export function addressFromFormatted(value) {
-  const match = String(value ?? '').match(/<([^>]+)>/);
-  return (match?.[1] ?? value ?? '').trim();
+  const match = String(value ?? "").match(/<([^>]+)>/);
+  return (match?.[1] ?? value ?? "").trim();
 }
 
 // HMAC-SHA256 over a domain-separated "unsubscribe:<email>" payload, hex
@@ -163,7 +171,10 @@ export function addressFromFormatted(value) {
 // an already-normalized (trimmed, lowercased) email on both the signing and
 // verifying side, or tokens won't match.
 export function unsubscribeToken(email, secret) {
-  return crypto.createHmac('sha256', secret).update(`unsubscribe:${email}`).digest('hex');
+  return crypto
+    .createHmac("sha256", secret)
+    .update(`unsubscribe:${email}`)
+    .digest("hex");
 }
 
 // Builds a per-recipient one-click unsubscribe link against the Worker
@@ -180,13 +191,15 @@ export function unsubscribeToken(email, secret) {
 // normalized address, and the Worker always lowercases the `email` query
 // param before verifying, so an un-normalized token here would never verify.
 export function buildUnsubscribeUrl(email) {
-  const normalized = String(email ?? '').trim().toLowerCase();
+  const normalized = String(email ?? "")
+    .trim()
+    .toLowerCase();
   const workerUrl = process.env.WORKER_URL;
   const secret = process.env.UNSUBSCRIBE_SECRET;
   if (workerUrl && secret) {
-    const url = new URL('/unsubscribe', workerUrl);
-    url.searchParams.set('email', normalized);
-    url.searchParams.set('token', unsubscribeToken(normalized, secret));
+    const url = new URL("/unsubscribe", workerUrl);
+    url.searchParams.set("email", normalized);
+    url.searchParams.set("token", unsubscribeToken(normalized, secret));
     return url.toString();
   }
   return (
@@ -219,20 +232,20 @@ export function renderEmailCard({
 
   const coverRow = coverUrl
     ? `<tr><td style="padding:0 40px 24px;">
-<img data-role="cover" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(coverAlt ?? '')}" width="480" style="display:block;width:100%;max-width:480px;height:auto;border:1px solid ${t.line};" />
-${coverCaptionHtml ? `<p data-role="cover-caption" style="margin:6px 0 0;font-family:${t.fontMono};font-size:11px;letter-spacing:0.04em;color:${t.textFaint};">${coverCaptionHtml}</p>` : ''}
+<img data-role="cover" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(coverAlt ?? "")}" width="480" style="display:block;width:100%;max-width:480px;height:auto;border:1px solid ${t.line};" />
+${coverCaptionHtml ? `<p data-role="cover-caption" style="margin:6px 0 0;font-family:${t.fontMono};font-size:11px;letter-spacing:0.04em;color:${t.textFaint};">${coverCaptionHtml}</p>` : ""}
 </td></tr>`
-    : '';
+    : "";
 
   const bodyRow = bodyHtml
     ? `<tr><td style="padding:0 40px 28px;">${bodyHtml}</td></tr>`
-    : '';
+    : "";
 
   const ctaRow = cta
     ? `<tr><td style="padding:0 40px 36px;">
 <a href="${escapeHtml(cta.href)}" style="display:inline-block;padding:12px 24px;border:1px solid ${t.gold};font-family:${t.fontBody};font-size:14px;font-weight:600;letter-spacing:0.02em;color:${t.goldBright};text-decoration:none;">${escapeHtml(cta.label)}</a>
 </td></tr>`
-    : '';
+    : "";
 
   return [
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${t.bg};padding:40px 16px;">`,
@@ -261,25 +274,35 @@ ${coverCaptionHtml ? `<p data-role="cover-caption" style="margin:6px 0 0;font-fa
     `</table>`,
   ]
     .filter(Boolean)
-    .join('\n');
+    .join("\n");
 }
 
 // The "new post" notification email — shared by the real send
 // (scripts/notify-blog-subscribers.mjs) and the dev-only editor preview
 // (scripts/dev-edit-blog.mjs) so the preview can't drift from what
 // subscribers actually get.
-export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+export function renderBlogPostEmail({
+  title,
+  url,
+  preview,
+  unsubscribe,
+  coverUrl,
+  coverAlt,
+  coverCaption,
+  logoSrc,
+}) {
   const linkStyle = `color:${EMAIL_THEME.textDim};`;
   return renderEmailCard({
-    eyebrow: '03 / writing · new post',
+    eyebrow: "03 / writing · new post",
     titleHtml: renderInlineMarkdown(title),
     coverUrl,
     coverAlt,
-    coverCaptionHtml: coverUrl && coverCaption ? renderInlineMarkdown(coverCaption) : undefined,
+    coverCaptionHtml:
+      coverUrl && coverCaption ? renderInlineMarkdown(coverCaption) : undefined,
     bodyHtml: preview
       ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};">${renderInlineMarkdown(stripTags(preview))}</p>`
-      : '',
-    cta: { href: url, label: 'Read the post →' },
+      : "",
+    cta: { href: url, label: "Read the post →" },
     footerHtml: `sent to subscribers of ${SITE_DOMAIN} &middot; <a href="${escapeHtml(rssFeedUrl(url))}" style="${linkStyle}">rss</a> &middot; <a href="${escapeHtml(unsubscribe)}" style="${linkStyle}">unsubscribe</a>`,
     logoSrc,
   });
@@ -289,7 +312,7 @@ export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl
 // from the post's own URL rather than threading another site-URL setting
 // through every caller.
 export function rssFeedUrl(postUrl) {
-  return new URL('/rss.xml', postUrl).href;
+  return new URL("/rss.xml", postUrl).href;
 }
 
 // Builds the full nodemailer message (subject, html via renderBlogPostEmail,
@@ -310,7 +333,7 @@ export function buildBlogPostMailOptions({
   to,
   from,
   replyTo,
-  subjectPrefix = '',
+  subjectPrefix = "",
   attachments,
   logoSrc,
 }) {
@@ -321,18 +344,27 @@ export function buildBlogPostMailOptions({
     subject: `${subjectPrefix}New post: ${stripMarkdown(title)}`,
     text: [
       stripMarkdown(title),
-      '',
+      "",
       stripMarkdown(stripTags(preview)),
-      '',
+      "",
       `Read it here: ${url}`,
-      '',
+      "",
       `RSS: ${rssFeedUrl(url)}`,
       `Unsubscribe: ${unsubscribe}`,
-    ].join('\n'),
-    html: renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }),
+    ].join("\n"),
+    html: renderBlogPostEmail({
+      title,
+      url,
+      preview,
+      unsubscribe,
+      coverUrl,
+      coverAlt,
+      coverCaption,
+      logoSrc,
+    }),
     attachments,
     list: { unsubscribe },
-    headers: { 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    headers: { "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   };
 }
 
@@ -342,7 +374,9 @@ export function buildBlogPostMailOptions({
 // address rather than MAIL_FROM's no-reply-style sending address), else
 // MAIL_FROM's own address.
 export function ownerEmail() {
-  return process.env.MAIL_REPLY_TO || addressFromFormatted(process.env.MAIL_FROM);
+  return (
+    process.env.MAIL_REPLY_TO || addressFromFormatted(process.env.MAIL_FROM)
+  );
 }
 
 // The "reference request" notification — sent to the site owner (not the
@@ -351,20 +385,25 @@ export function ownerEmail() {
 // (scripts/send-reference-requests.mjs) and the dev-only test button
 // (scripts/dev-add-place.mjs) so the test can't drift from what a real
 // request looks like.
-export function renderReferenceRequestEmail({ name, email, message, logoSrc = LOGO_URL }) {
+export function renderReferenceRequestEmail({
+  name,
+  email,
+  message,
+  logoSrc = LOGO_URL,
+}) {
   const who = name ? `${name} <${email}>` : email;
   return renderEmailCard({
-    eyebrow: '01 / working · reference request',
-    title: 'New reference request',
+    eyebrow: "01 / working · reference request",
+    title: "New reference request",
     bodyHtml: [
       `<p style="margin:0 0 12px;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.text};">${escapeHtml(who)} asked for your professional references from the career page.</p>`,
       message
         ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};white-space:pre-wrap;">${escapeHtml(message)}</p>`
-        : '',
+        : "",
     ]
       .filter(Boolean)
-      .join('\n'),
-    cta: { href: `mailto:${email}`, label: 'Reply to them →' },
+      .join("\n"),
+    cta: { href: `mailto:${email}`, label: "Reply to them →" },
     footerHtml: `sent from the "request professional references" form on ${SITE_DOMAIN}/working`,
     logoSrc,
   });
@@ -378,7 +417,16 @@ export function renderReferenceRequestEmail({ name, email, message, logoSrc = LO
 // /__test-reference-request-email endpoint the same way
 // buildBlogPostMailOptions is shared between the real send and its test
 // button.
-export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+export function buildReferenceRequestMailOptions({
+  name,
+  email,
+  message,
+  to,
+  from,
+  subjectPrefix = "",
+  attachments,
+  logoSrc,
+}) {
   const who = name ? `${name} (${email})` : email;
   return {
     from,
@@ -387,11 +435,11 @@ export function buildReferenceRequestMailOptions({ name, email, message, to, fro
     subject: `${subjectPrefix}New reference request from ${who}`,
     text: [
       `${who} asked for your professional references from the career page.`,
-      '',
-      message || '(no message)',
-      '',
+      "",
+      message || "(no message)",
+      "",
       `Reply directly to ${email}.`,
-    ].join('\n'),
+    ].join("\n"),
     html: renderReferenceRequestEmail({ name, email, message, logoSrc }),
     attachments,
   };
@@ -404,7 +452,10 @@ export function buildReferenceRequestMailOptions({ name, email, message, to, fro
 // guesses wrong for non-ASCII characters (em dashes, curly quotes, accents),
 // garbling them. Real sent mail doesn't need this: nodemailer sets the
 // charset in the MIME headers itself. This is preview-only.
-export function wrapEmailPreviewDocument(bodyHtml, { title = 'Email preview' } = {}) {
+export function wrapEmailPreviewDocument(
+  bodyHtml,
+  { title = "Email preview" } = {},
+) {
   return `<!doctype html>
 <html lang="en">
 <head>

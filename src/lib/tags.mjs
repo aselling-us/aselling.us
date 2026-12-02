@@ -7,15 +7,15 @@
 // the blog index already does for its tag filter pills.
 // Plain .mjs so it can be imported the same way from .astro files, matching
 // inline-markdown.mjs / reading-time.mjs.
-import { stripMarkdown } from './inline-markdown.mjs';
+import { stripMarkdown } from "./inline-markdown.mjs";
 
 /** @param {string} tag */
 export function tagSlug(tag) {
   return stripMarkdown(tag)
     .toLowerCase()
     .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 // Groups posts by tag slug, keeping the first-seen display label (casing,
@@ -39,6 +39,6 @@ export function collectTags(posts) {
     }
   }
   return [...bySlug.values()].sort(
-    (a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label)
+    (a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label),
   );
 }

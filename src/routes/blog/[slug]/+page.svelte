@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { PageData } from "./$types";
-  import { marked } from "marked";
   import { renderInlineMarkdown } from "#lib/inline-markdown.mjs";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
   import { slugify } from "#lib/slugify.ts";
+  import { marked } from "marked";
+  import type { PageData } from "./$types";
   let { data }: { data: PageData } = $props();
   const post = $derived(data.post);
-  const related = $derived(data.related.slice(0, 2)); // first two
+  const related = $derived(data.related?.slice(0, 2)); // first two
 
   const plainTitle = $derived(
-    marked.parseInline(post.title).replace(/<[^>]*>/g, ""),
+    marked.parseInline(post.title, { async: false }).replace(/<[^>]*>/g, ""),
   );
 </script>
 
@@ -21,14 +21,14 @@
 </svelte:head>
 
 <article class="post">
-  <span
-    >{post.date.toLocaleDateString("en-US", {
+  <span>
+    {post.date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
     })}{" · "}
-    {post.minutes}</span
-  >
+    {post.minutes}
+  </span>
   <h1 class="h1writing">{@html marked.parseInline(post.title)}</h1>
   {#if post.tags?.length}
     <ul class="tag-list">
@@ -40,7 +40,7 @@
     </ul>
   {/if}
   {#if post.cover}
-    <figure>
+    <figure class="post-cover">
       <img
         src={post.cover}
         alt={post.coverCaption ?? `Cover art for ${post.title}`}
@@ -63,7 +63,7 @@
         <span class="related-title">
           {@html renderInlineMarkdown(post.title)}
           <span class="mono-label reading-time">
-            · {readingTimeLabel(post.content)}
+            · {readingTimeLabel(post.body)}
           </span>
         </span>
         <span class="mono-label related-date">
@@ -101,6 +101,8 @@
 
   .prose {
     margin-top: var(--space-3);
+    font-family: "Cloister Old Style", Georgia, serif;
+    font-size: 1.2rem;
   }
   .prose :global(p) {
     color: var(--color-text);
@@ -129,12 +131,12 @@
   }
   /* `==highlight==` markdown (remark-flexible-markers, see astro.config.mjs)
      — gold, not blue, since blue is already the link color */
-  .prose :global(mark) {
+  /* .prose :global(mark) {
     background: var(--color-highlight-bright);
     color: var(--color-bg);
     padding: 0.05em 0.2em;
     border-radius: 2px;
-  }
+  } */
   .prose :global(blockquote) {
     position: relative;
     margin: var(--space-3) 0;

@@ -1,25 +1,27 @@
 <script lang="ts">
-  import { enhance } from "$app/forms";
-  import { refreshAll } from "$app/navigation";
-  import {
-    Trash,
-    FileImage,
-    LetterB,
-    Italic,
-    Quote,
-    FileXCorner,
-  } from "@lucide/svelte";
   import type { Post } from "#lib/types.ts";
   import { dev } from "$app/env";
+  import { enhance } from "$app/forms";
+  import { goto, refreshAll } from "$app/navigation";
+  import {
+    FileImage,
+    FileXCorner,
+    Italic,
+    LetterB,
+    Quote,
+    Trash,
+  } from "@lucide/svelte";
   import { tick } from "svelte";
 
-  import { createTwoFilesPatch } from "diff";
   import { slugify } from "#lib/slugify.ts";
+  import { createTwoFilesPatch } from "diff";
   import { html } from "diff2html";
   import "diff2html/bundles/css/diff2html.min.css";
 
-  let postForm!: HTMLFormElement;
-  let diffDialog!: HTMLDialogElement;
+  let postForm = $state<HTMLFormElement>(undefined!);
+  let diffDialog = $state<HTMLDialogElement>(undefined!);
+  let bodyInput = $state<HTMLTextAreaElement>(undefined!);
+  let imageInput = $state<HTMLInputElement>(undefined!);
   let diffHtml = $state("");
   let filenameChange = $state("");
   let metadataChanges = $state<
@@ -121,8 +123,6 @@
     content = editingPost?.body ?? "";
   });
 
-  let bodyInput!: HTMLTextAreaElement;
-
   async function makeBold() {
     const start = bodyInput.selectionStart;
     const end = bodyInput.selectionEnd;
@@ -184,9 +184,7 @@
       await makeItalics();
     }
   }
-
-  let imageInput!: HTMLInputElement;
-
+  
   async function insertImage() {
     const file = imageInput.files?.[0];
     if (!file) return;
@@ -221,15 +219,30 @@
         method="POST"
         action={editingPost ? "?/updatePost" : "?/createPost"}
         enctype="multipart/form-data"
-        use:enhance={() => {
+        use:enhance={({ formData, submitter }) => {
+          // Capture these before editingPost is cleared.
+          const wasDraft = editingPost?.draft === true;
+          const originalSlug = editingPost?.slug;
+          const newSlug = slugify(String(formData.get("title") ?? ""));
+          const remainsDraft = formData.get("draft") === "on";
+          const isDelete =
+            submitter?.getAttribute("formaction") === "?/deletePost";
+
           return async ({ result, update }) => {
             if (result.type === "success") {
               popover?.hidePopover();
               editingPost = null;
-              await update();
-              await refreshAll();
+
+              if (
+                wasDraft &&
+                (isDelete || !remainsDraft || newSlug !== originalSlug)
+              ) {
+                await goto("/blog");
+              } else {
+                await update();
+                await refreshAll();
+              }
             } else {
-              // Catches validation errors (result.type === 'failure') or 500s ('error')
               console.error("Action result:", result);
               await update();
             }
@@ -243,8 +256,10 @@
           <button
             type="button"
             onclick={() => popover?.hidePopover()}
-            aria-label="Close">✕</button
+            aria-label="Close"
           >
+            ✕
+          </button>
         </div>
 
         <!-- Pass the original slug when updating so the server knows which file to edit -->
@@ -327,7 +342,11 @@
                 aria-pressed={removeCover}
                 onclick={() => (removeCover = !removeCover)}
               >
-                <FileXCorner size={28} color="var(--color-accent-bright)" strokeWidth={1.25} />
+                <FileXCorner
+                  size={28}
+                  color="var(--color-accent-bright)"
+                  strokeWidth={1.25}
+                />
               </button>
 
               {#if removeCover}
@@ -369,20 +388,36 @@
 
         <div class="toolkit-row">
           <button type="button" onclick={makeBold} aria-label="Bold">
-            <LetterB size={24} color="var(--color-accent-bright)" strokeWidth={2} />
+            <LetterB
+              size={24}
+              color="var(--color-accent-bright)"
+              strokeWidth={2}
+            />
           </button>
           <button type="button" onclick={makeItalics} aria-label="Italics">
-            <Italic size={24} color="var(--color-accent-bright)" strokeWidth={2} />
+            <Italic
+              size={24}
+              color="var(--color-accent-bright)"
+              strokeWidth={2}
+            />
           </button>
           <button type="button" onclick={makeQuoted} aria-label="Quote">
-            <Quote size={24} color="var(--color-accent-bright)" strokeWidth={2} />
+            <Quote
+              size={24}
+              color="var(--color-accent-bright)"
+              strokeWidth={2}
+            />
           </button>
           <button
             type="button"
             aria-label="Insert image"
             onclick={() => imageInput.click()}
           >
-            <FileImage size={24} color="var(--color-accent-bright)" strokeWidth={2} />
+            <FileImage
+              size={24}
+              color="var(--color-accent-bright)"
+              strokeWidth={2}
+            />
           </button>
 
           <input

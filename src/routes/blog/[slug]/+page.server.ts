@@ -2,21 +2,21 @@
 
 // export const load: PageLoad = async () => ({ posts: getPosts() });
 
+import { highlightExtension } from "#lib/highlight-helper.ts";
 import { error } from "@sveltejs/kit";
 import { marked } from "marked";
 import markedFootnote from "marked-footnote";
 
-import { getPosts } from "#lib/server/posts";
-import type { PageServerLoad } from "./$types";
 import { readingTimeLabel } from "#lib/reading-time.mjs";
-import { slugify } from "#lib/slugify.ts";
+import { getPosts } from "#lib/server/posts.ts";
 import { dev } from "$app/env";
+import type { PageServerLoad } from "./$types";
 const blogImages = import.meta.glob<string>(
   "/src/content/blog/*.{jpg,jpeg,png,webp,gif,svg}",
   { eager: true, query: "?url", import: "default" },
 );
 
-marked.use(markedFootnote());
+marked.use(markedFootnote(), { extensions: [highlightExtension] });
 marked.use({
   renderer: {
     image({ href, title, text }) {
@@ -40,6 +40,8 @@ marked.use({
       return `<img src="${src}" alt="${text}" />`;
     },
   },
+  gfm: true,
+  breaks: true,
 });
 
 // goal: convert current slug to current tags, and then get all posts with same / similar tags. if none match / repeated, pick at random
@@ -53,7 +55,7 @@ function getRelatedPosts(currentSlug: string) {
 
   const relatedPosts = getPosts().filter(
     (post) =>
-      // avoid current post 
+      // avoid current post
       post.slug !== currentSlug &&
       // no drafts
       (dev || !post.draft) &&
@@ -61,7 +63,7 @@ function getRelatedPosts(currentSlug: string) {
       post.tags?.some((t) => possibleKeys.includes(t)),
   );
 
-  return relatedPosts
+  return relatedPosts;
 }
 
 export const load: PageServerLoad = ({ params }) => {

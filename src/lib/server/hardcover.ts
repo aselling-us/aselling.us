@@ -45,26 +45,30 @@ export interface YearBucket {
   year: string;
   books: BasicBookItem[];
 }
-
 async function getAllReadBooks() {
   const hc = await getHardcoverClient();
   const items: Awaited<ReturnType<typeof hc.library.list>>["items"] = [];
-  let cursor: string | undefined;
+  const limit = 100;
+  let offset = 0;
 
-  do {
+  while (true) {
     const page = await hc.library.list({
       status: UserBookStatus.Read,
-      limit: 100,
-      cursor,
+      limit,
+      offset,
     });
 
     items.push(...page.items);
-    cursor = page.nextCursor;
-  } while (cursor);
+
+    if (page.items.length < limit) {
+      break;
+    }
+
+    offset += page.items.length;
+  }
 
   return items;
 }
-
 export async function dataReading(): Promise<ReadingBookItem[]> {
   const hc = await getHardcoverClient();
   const reading = await hc.library.list({
@@ -74,28 +78,28 @@ export async function dataReading(): Promise<ReadingBookItem[]> {
   return reading.items.map((item) => {
     const book = item.book;
     const edition = item.edition;
-    const reads = item.userBookReads ?? item.reads ?? [];
+    const reads = item.userBookReads ?? [];
     const currentRead = reads.at(-1);
 
-    const releaseDate = edition?.releaseDate ?? book?.releaseDate;
-    const parsedYear = releaseDate ? new Date(releaseDate).getFullYear() : NaN;
+    const parsedEditionYear = edition?.releaseDate
+      ? new Date(edition.releaseDate).getFullYear()
+      : NaN;
+    const year = !Number.isNaN(parsedEditionYear)
+      ? parsedEditionYear
+      : (book?.releaseYear ?? null);
 
     return {
       image: edition?.cachedImage?.url ?? book?.cachedImage?.url ?? null,
       slug: book?.slug ?? "",
       hardcoverId: item.bookId,
       title: edition?.title ?? book?.title ?? "Untitled",
-      author:
-        book?.contributions?.[0]?.author?.name ??
-        book?.cachedContributors?.[0]?.author?.name ??
-        "Unknown Author",
-      year: Number.isNaN(parsedYear) ? null : parsedYear,
+      author: book?.cachedContributors?.[0]?.author?.name ?? "Unknown Author",
+      year,
       elapsedPages: currentRead?.progressPages ?? 0,
       totalPages: edition?.pages ?? book?.pages ?? null,
     };
   });
 }
-
 export async function pastReads(): Promise<BasicBookItem[]> {
   const pastItems = await getAllReadBooks();
   const data: BasicBookItem[] = [];
@@ -103,17 +107,19 @@ export async function pastReads(): Promise<BasicBookItem[]> {
   for (const item of pastItems) {
     const book = item.book;
     const edition = item.edition;
-    const reads = item.userBookReads ?? item.reads ?? [];
+    const reads = item.userBookReads ?? [];
 
     const readLog = reads
       .map((read) => read.finishedAt)
       .filter((date): date is string => Boolean(date))
       .sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
 
-    const releaseDate = edition?.releaseDate ?? book?.releaseDate;
-    const publicationYear = releaseDate
-      ? new Date(releaseDate).getFullYear()
-      : null;
+    const parsedEditionYear = edition?.releaseDate
+      ? new Date(edition.releaseDate).getFullYear()
+      : NaN;
+    const publicationYear = !Number.isNaN(parsedEditionYear)
+      ? parsedEditionYear
+      : (book?.releaseYear ?? null);
 
     const sortDate = readLog[0] ?? null;
 
@@ -129,11 +135,8 @@ export async function pastReads(): Promise<BasicBookItem[]> {
       slug: book?.slug ?? "",
       hardcoverId: item.bookId,
       title: edition?.title ?? book?.title ?? "Untitled",
-      author:
-        book?.contributions?.[0]?.author?.name ??
-        book?.cachedContributors?.[0]?.author?.name ??
-        "Unknown Author",
-      year: Number.isNaN(publicationYear) ? null : publicationYear,
+      author: book?.cachedContributors?.[0]?.author?.name ?? "Unknown Author",
+      year: publicationYear,
       readLog,
       sortDate,
     });

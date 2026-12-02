@@ -1,0 +1,984 @@
+npm notice run aselling-site@0.1.0 check
+npm notice run svelte-kit sync && svelte-check --tsconfig ./tsconfig.json
+Loading svelte-check in workspace: /Users/arjanellingson/Documents/GitHub/aselling.us
+Getting Svelte diagnostics...
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:1:37
+Error: Cannot find module 'astro:content' or its corresponding type declarations. 
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:2:22
+Error: Cannot find module 'astro/loaders' or its corresponding type declarations. 
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:12:20
+Error: Binding element 'entry' implicitly has an 'any' type. 
+    base: "./src/content/blog",
+    generateId: ({ entry }) =>
+      entry.replace(/^drafts\//, "").replace(/\.md$/, ""),
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:16:14
+Error: Binding element 'image' implicitly has an 'any' type. 
+
+  schema: ({ image }) =>
+    z.object({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:36:14
+Error: Binding element 'image' implicitly has an 'any' type. 
+
+  schema: ({ image }) =>
+    z
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:47:16
+Error: Parameter 'p' implicitly has an 'any' type. 
+      })
+      .refine((p) => p.location || p.coords, {
+        message:
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:60:14
+Error: Binding element 'image' implicitly has an 'any' type. 
+
+  schema: ({ image }) =>
+    z.object({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:87:14
+Error: Binding element 'image' implicitly has an 'any' type. 
+
+  schema: ({ image }) =>
+    z
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:96:16
+Error: Parameter 'n' implicitly has an 'any' type. 
+      })
+      .refine((n) => n.startDate || n.endDate, {
+        message: "A note needs a `startDate`, an `endDate`, or both.",
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/content.config.ts:117:14
+Error: Binding element 'image' implicitly has an 'any' type. 
+
+  schema: ({ image }) =>
+    z.object({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/components/PostEditor.svelte:21:7
+Warn: `postForm` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update (svelte)
+
+  let postForm!: HTMLFormElement;
+  let diffDialog!: HTMLDialogElement;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/components/PostEditor.svelte:22:7
+Warn: `diffDialog` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update (svelte)
+  let postForm!: HTMLFormElement;
+  let diffDialog!: HTMLDialogElement;
+  let diffHtml = $state("");
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/components/PostEditor.svelte:124:7
+Warn: `bodyInput` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update (svelte)
+
+  let bodyInput!: HTMLTextAreaElement;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/components/PostEditor.svelte:188:7
+Warn: `imageInput` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update (svelte)
+
+  let imageInput!: HTMLInputElement;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/dev-drag-reorder.ts:52:19
+Error: 'container' is declared but its value is never read. 
+    if (!press) return;
+    const { item, container } = press;
+    const rect = item.getBoundingClientRect();
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/components/BookCard.svelte:2:3
+Error: 'Book' is declared but its value is never read. (ts)
+<script lang="ts">
+  import type { Book } from "#lib/server/hardcover";
+  import { type ReadingBookItem } from "#lib/server/hardcover.ts";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/components/BookCard.svelte:2:29
+Error: Cannot find module '#lib/server/hardcover' or its corresponding type declarations. (ts)
+<script lang="ts">
+  import type { Book } from "#lib/server/hardcover";
+  import { type ReadingBookItem } from "#lib/server/hardcover.ts";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:36:20
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+    const match = entries.find((f) => pattern.test(f));
+    return match ? path.join(dir, match) : null;
+  } catch {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:54:17
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+  if (coverFile && coverFile.size > 0) {
+    const ext = path.extname(coverFile.name).slice(1).toLowerCase();
+    if (!COVER_EXTENSIONS.includes(ext as (typeof COVER_EXTENSIONS)[number])) {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:67:21
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+    const buffer = Buffer.from(await coverFile.arrayBuffer());
+    await writeFile(path.join(targetDir, `${newSlug}-cover.${ext}`), buffer);
+    return;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:82:19
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+    if (prevCover) {
+      const ext = path.extname(prevCover);
+      await rename(prevCover, path.join(targetDir, `${newSlug}-cover${ext}`));
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:83:31
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+      const ext = path.extname(prevCover);
+      await rename(prevCover, path.join(targetDir, `${newSlug}-cover${ext}`));
+    }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:122:22
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0)
+      .map((file) => path.basename(file.name)),
+  );
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:126:21
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+  for (const filename of filenames) {
+    const oldPath = path.join(oldDir, filename);
+    const newPath = path.join(targetDir, filename);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:127:21
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+    const oldPath = path.join(oldDir, filename);
+    const newPath = path.join(targetDir, filename);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:168:20
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+
+  const filename = path.basename(image.name);
+  const extension = path.extname(filename).slice(1).toLowerCase();
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:169:21
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+  const filename = path.basename(image.name);
+  const extension = path.extname(filename).slice(1).toLowerCase();
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:178:5
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+  await writeFile(
+    path.join(targetDir, filename),
+    Buffer.from(await image.arrayBuffer()),
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:241:19
+Error: 'error' cannot be used as a value because it was imported using 'import type'. 
+export const createPost: Action = async ({ request }) => {
+  if (!dev) throw error(403, "Forbidden");
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:281:12
+Error: 'fail' cannot be used as a value because it was imported using 'import type'. 
+    console.error("Error writing post:", err);
+    return fail(500, { message: `Failed to write ${slug}.md` });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:281:22
+Error: Expected 0-1 arguments, but got 2. 
+    console.error("Error writing post:", err);
+    return fail(500, { message: `Failed to write ${slug}.md` });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:286:35
+Error: 'error' cannot be used as a value because it was imported using 'import type'. 
+export const updatePost: Action = async ({ request }) => {
+  if (!import.meta.env.DEV) throw error(403, "Forbidden");
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:291:12
+Error: 'fail' cannot be used as a value because it was imported using 'import type'. 
+  if (!originalTitle) {
+    return fail(400, { message: "Original post title is missing." });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:291:22
+Error: Expected 0-1 arguments, but got 2. 
+  if (!originalTitle) {
+    return fail(400, { message: "Original post title is missing." });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:368:12
+Error: 'fail' cannot be used as a value because it was imported using 'import type'. 
+    console.error("Error updating post:", err);
+    return fail(500, { message: `Failed to update ${slug}.md` });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:368:22
+Error: Expected 0-1 arguments, but got 2. 
+    console.error("Error updating post:", err);
+    return fail(500, { message: `Failed to update ${slug}.md` });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:373:19
+Error: 'error' cannot be used as a value because it was imported using 'import type'. 
+export const deletePost: Action = async ({ request }) => {
+  if (!dev) throw error(403, "Forbidden");
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:380:12
+Error: 'fail' cannot be used as a value because it was imported using 'import type'. 
+  if (!originalTitle) {
+    return fail(400, { message: "Original post title is missing." });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:380:22
+Error: Expected 0-1 arguments, but got 2. 
+  if (!originalTitle) {
+    return fail(400, { message: "Original post title is missing." });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:385:22
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+  const dir = originalDraft ? "src/content/blog/drafts" : "src/content/blog";
+  const targetFile = path.join(dir, `${slug}.md`);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:399:40
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+
+      const otherPost = await readFile(path.join(dir, entry), "utf8");
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:407:35
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+    const coverPath = await findCoverFile(dir, slug);
+    if (coverPath) imageNames.add(path.basename(coverPath));
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:415:22
+Error: 'path' cannot be used as a value because it was imported using 'import type'. 
+      try {
+        await unlink(path.join(dir, filename));
+      } catch (err) {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:426:12
+Error: 'fail' cannot be used as a value because it was imported using 'import type'. 
+    console.error("Error deleting post:", err);
+    return fail(500, { message: `Failed to delete ${targetFile}` });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/lib/server/post-actions.ts:426:22
+Error: Expected 0-1 arguments, but got 2. 
+    console.error("Error deleting post:", err);
+    return fail(500, { message: `Failed to delete ${targetFile}` });
+  }
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:11:25
+Error: Parameter 'day' implicitly has an 'any' type. 
+// snapshots store plain `YYYY-MM-DD` days; Atom wants RFC 3339 timestamps
+const dayToTimestamp = (day) => `${day}T00:00:00Z`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:13:31
+Error: Parameter 's' implicitly has an 'any' type. 
+
+const withoutTrailingSlash = (s) => s.replace(/\/$/, '');
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:15:20
+Error: Parameter 'body' implicitly has an 'any' type. 
+
+const firstLine = (body) =>
+  (body ?? '')
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:18:11
+Error: Parameter 'l' implicitly has an 'any' type. 
+    .split('\n')
+    .map((l) => l.trim())
+    .find(Boolean);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:21:22
+Error: Parameter 'a' implicitly has an 'any' type. 
+
+const newestFirst = (a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:21:25
+Error: Parameter 'b' implicitly has an 'any' type. 
+
+const newestFirst = (a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:23:29
+Error: Parameter 'films' implicitly has an 'any' type. 
+
+export function filmEntries(films, { limit = 10 } = {}) {
+  return films
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:25:14
+Error: Parameter 'f' implicitly has an 'any' type. 
+  return films
+    .filter((f) => f.watchedDate)
+    .map((f) => ({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:26:11
+Error: Parameter 'f' implicitly has an 'any' type. 
+    .filter((f) => f.watchedDate)
+    .map((f) => ({
+      id: `${f.link}#${f.watchedDate}`,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:45:31
+Error: Binding element 'current' implicitly has an 'any' type. 
+
+export function bookEntries({ current, read }, { limit = 20 } = {}) {
+  const reading = current.map((b) => ({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:45:40
+Error: Binding element 'read' implicitly has an 'any' type. 
+
+export function bookEntries({ current, read }, { limit = 20 } = {}) {
+  const reading = current.map((b) => ({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:46:32
+Error: Parameter 'b' implicitly has an 'any' type. 
+export function bookEntries({ current, read }, { limit = 20 } = {}) {
+  const reading = current.map((b) => ({
+    id: `${b.link}#reading`,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:56:14
+Error: Parameter 'b' implicitly has an 'any' type. 
+  const finished = read
+    .filter((b) => b.readAt)
+    .map((b) => ({
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:57:11
+Error: Parameter 'b' implicitly has an 'any' type. 
+    .filter((b) => b.readAt)
+    .map((b) => ({
+      id: `${b.link}#read-${b.readAt}`,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:72:30
+Error: Parameter 'places' implicitly has an 'any' type. 
+// the UTC-ms timestamp from parsePlaceDate (src/lib/place-date.ts), or null
+export function recentPlaces(places, { now, limit = 20 }) {
+  return places
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:72:40
+Error: Binding element 'now' implicitly has an 'any' type. 
+// the UTC-ms timestamp from parsePlaceDate (src/lib/place-date.ts), or null
+export function recentPlaces(places, { now, limit = 20 }) {
+  return places
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:74:14
+Error: Parameter 'p' implicitly has an 'any' type. 
+  return places
+    .filter((p) => VISIT_KINDS.includes(p.kind) && p.sortDate != null && p.sortDate <= now)
+    .sort((a, b) => b.sortDate - a.sortDate)
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:75:12
+Error: Parameter 'a' implicitly has an 'any' type. 
+    .filter((p) => VISIT_KINDS.includes(p.kind) && p.sortDate != null && p.sortDate <= now)
+    .sort((a, b) => b.sortDate - a.sortDate)
+    .slice(0, limit);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:75:15
+Error: Parameter 'b' implicitly has an 'any' type. 
+    .filter((p) => VISIT_KINDS.includes(p.kind) && p.sortDate != null && p.sortDate <= now)
+    .sort((a, b) => b.sortDate - a.sortDate)
+    .slice(0, limit);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:79:30
+Error: Parameter 'places' implicitly has an 'any' type. 
+
+export function placeEntries(places, { site, now, limit = 20 }) {
+  const base = withoutTrailingSlash(site);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:79:40
+Error: Binding element 'site' implicitly has an 'any' type. 
+
+export function placeEntries(places, { site, now, limit = 20 }) {
+  const base = withoutTrailingSlash(site);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:79:46
+Error: Binding element 'now' implicitly has an 'any' type. 
+
+export function placeEntries(places, { site, now, limit = 20 }) {
+  const base = withoutTrailingSlash(site);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:81:52
+Error: Parameter 'p' implicitly has an 'any' type. 
+  const base = withoutTrailingSlash(site);
+  return recentPlaces(places, { now, limit }).map((p) => ({
+    id: `${base}/travels#${p.id}`,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:94:35
+Error: Parameter 'posts' implicitly has an 'any' type. 
+// shows the whole post rather than just the description
+export function recentBlogEntries(posts, { limit = 20 } = {}) {
+  return posts
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:96:14
+Error: Parameter 'p' implicitly has an 'any' type. 
+  return posts
+    .filter((p) => !p.draft)
+    .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:97:12
+Error: Parameter 'a' implicitly has an 'any' type. 
+    .filter((p) => !p.draft)
+    .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+    .slice(0, limit);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:97:15
+Error: Parameter 'b' implicitly has an 'any' type. 
+    .filter((p) => !p.draft)
+    .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+    .slice(0, limit);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:101:29
+Error: Parameter 'posts' implicitly has an 'any' type. 
+
+export function blogEntries(posts, { site, limit = 10 }) {
+  const base = withoutTrailingSlash(site);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:101:38
+Error: Binding element 'site' implicitly has an 'any' type. 
+
+export function blogEntries(posts, { site, limit = 10 }) {
+  const base = withoutTrailingSlash(site);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/build-rss-feed.mjs:103:51
+Error: Parameter 'p' implicitly has an 'any' type. 
+  const base = withoutTrailingSlash(site);
+  return recentBlogEntries(posts, { limit }).map((p) => {
+    const link = `${base}/blog/${p.id}`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:1:33
+Error: Cannot find module 'astro' or its corresponding type declarations. 
+import type { APIContext } from "astro";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:2:63
+Error: Cannot find module 'astro/container' or its corresponding type declarations. 
+import type { APIContext } from "astro";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { getCollection, render } from "astro:content";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:3:39
+Error: Cannot find module 'astro:content' or its corresponding type declarations. 
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { getCollection, render } from "astro:content";
+import { remark } from "remark";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:4:24
+Error: Cannot find module 'remark' or its corresponding type declarations. 
+import { getCollection, render } from "astro:content";
+import { remark } from "remark";
+import strip from "strip-markdown";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:5:19
+Error: Cannot find module 'strip-markdown' or its corresponding type declarations. 
+import { remark } from "remark";
+import strip from "strip-markdown";
+import hardcover from "../data/hardcover.json";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:22:55
+Error: Parameter 'entry' implicitly has an 'any' type. 
+
+  const places = (await getCollection("places")).map((entry) => ({
+    id: entry.id,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:39:14
+Error: Parameter 'entry' implicitly has an 'any' type. 
+  const recentPosts = (await getCollection("blog"))
+    .filter((entry) => !entry.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:40:12
+Error: Parameter 'a' implicitly has an 'any' type. 
+    .filter((entry) => !entry.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, LIMIT);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:40:15
+Error: Parameter 'b' implicitly has an 'any' type. 
+    .filter((entry) => !entry.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, LIMIT);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/pages/rss.xml.ts:44:28
+Error: Parameter 'entry' implicitly has an 'any' type. 
+  const posts = await Promise.all(
+    recentPosts.map(async (entry) => {
+      const { Content } = await render(entry);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+layout.server.ts:2:25
+Error: Cannot find module '#lib/server/fetchVersion' or its corresponding type declarations. 
+export const prerender = true;
+import { version } from "#lib/server/fetchVersion";
+import type { LayoutServerLoad } from "./$types";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+layout.svelte:8:19
+Error: 'Moon' is declared but its value is never read. (ts)
+  let { data, children } = $props();
+  import { House, Moon, Icon } from "@lucide/svelte";
+  import { flowerLotus } from "@lucide/lab";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.server.ts:1:33
+Error: Module '"./blog/+page.server"' declares 'Post' locally, but it is not exported. 
+import { load as loadBlog, type Post } from "./blog/+page.server";
+import type { PageServerLoad } from "./$types";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.server.ts:4:29
+Error: Cannot find module '#lib/server/hardcover' or its corresponding type declarations. 
+
+import { dataReading } from "#lib/server/hardcover";
+import { getCareerCollection } from "#lib/server/career";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.server.ts:5:37
+Error: Cannot find module '#lib/server/career' or its corresponding type declarations. 
+import { dataReading } from "#lib/server/hardcover";
+import { getCareerCollection } from "#lib/server/career";
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.server.ts:11:56
+Error: Parameter 'role' implicitly has an 'any' type. 
+// Inside load:
+const currentlyWorking = getCareerCollection().filter((role) => !role.endDate);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.svelte:494:3
+Warn: Unused CSS selector ".film-dir"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .film-dir {
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.svelte:508:3
+Warn: Unused CSS selector ".film-log"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .film-log {
+    display: inline-flex;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.svelte:529:3
+Warn: Unused CSS selector ".log-label"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .log-label {
+    text-transform: uppercase;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.svelte:626:3
+Warn: Unused CSS selector ".tag a:hover"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .tag a:hover {
+    background: var(--color-highlight-bright);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/+page.svelte:19:45
+Error: Parameter 'role' implicitly has an 'any' type. (ts)
+
+  const roles = $derived(data.roles.filter((role) => !role.endDate));
+  // console.log(JSON.stringify(latestPost, null, 2));
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:60:29
+Error: Parameter 'mdFile' implicitly has an 'any' type. 
+// markdown file) to a public URL real subscribers' email clients can fetch.
+export function coverRawUrl(mdFile, coverValue) {
+  if (!coverValue) return undefined;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:60:37
+Error: Parameter 'coverValue' implicitly has an 'any' type. 
+// markdown file) to a public URL real subscribers' email clients can fetch.
+export function coverRawUrl(mdFile, coverValue) {
+  if (!coverValue) return undefined;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:71:30
+Error: Parameter 'mdFile' implicitly has an 'any' type. 
+// pushed, which is the point of a *local* preview.
+export function coverDataUri(mdFile, coverValue) {
+  if (!coverValue) return undefined;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:71:38
+Error: Parameter 'coverValue' implicitly has an 'any' type. 
+// pushed, which is the point of a *local* preview.
+export function coverDataUri(mdFile, coverValue) {
+  if (!coverValue) return undefined;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:75:16
+Error: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ '.jpg': string; '.jpeg': string; '.png': string; '.webp': string; '.gif': string; '.avif': string; }'.
+  No index signature with a parameter of type 'string' was found on type '{ '.jpg': string; '.jpeg': string; '.png': string; '.webp': string; '.gif': string; '.avif': string; }'. 
+  const absPath = path.join(dir, coverValue);
+  const mime = IMAGE_MIME_TYPES[path.extname(absPath).toLowerCase()];
+  if (!mime || !fs.existsSync(absPath)) return undefined;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:99:27
+Error: Parameter 'value' implicitly has an 'any' type. 
+
+export function stripTags(value) {
+  return value.replace(/<[^>]*>/g, '').trim();
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:103:28
+Error: Parameter 'value' implicitly has an 'any' type. 
+
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:112:12
+Error: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ '&': string; '<': string; '>': string; '"': string; "'": string; }'.
+  No index signature with a parameter of type 'string' was found on type '{ '&': string; '<': string; '>': string; '"': string; "'": string; }'. 
+    };
+    return entities[char];
+  });
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:123:16
+Error: 'process.env.SMTP_HOST' is possibly 'undefined'. 
+
+  const host = process.env.SMTP_HOST.trim();
+  if (!/^[a-z0-9.-]+$/i.test(host)) {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:146:27
+Error: Parameter 'value' implicitly has an 'any' type. 
+
+export function maskEmail(value) {
+  const address = addressFromFormatted(value);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:154:38
+Error: Parameter 'value' implicitly has an 'any' type. 
+
+export function addressFromFormatted(value) {
+  const match = String(value ?? '').match(/<([^>]+)>/);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:165:34
+Error: Parameter 'email' implicitly has an 'any' type. 
+// verifying side, or tokens won't match.
+export function unsubscribeToken(email, secret) {
+  return crypto.createHmac('sha256', secret).update(`unsubscribe:${email}`).digest('hex');
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:165:41
+Error: Parameter 'secret' implicitly has an 'any' type. 
+// verifying side, or tokens won't match.
+export function unsubscribeToken(email, secret) {
+  return crypto.createHmac('sha256', secret).update(`unsubscribe:${email}`).digest('hex');
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:182:37
+Error: Parameter 'email' implicitly has an 'any' type. 
+// param before verifying, so an un-normalized token here would never verify.
+export function buildUnsubscribeUrl(email) {
+  const normalized = String(email ?? '').trim().toLowerCase();
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:206:3
+Error: Binding element 'eyebrow' implicitly has an 'any' type. 
+export function renderEmailCard({
+  eyebrow,
+  title,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:207:3
+Error: Binding element 'title' implicitly has an 'any' type. 
+  eyebrow,
+  title,
+  titleHtml,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:208:3
+Error: Binding element 'titleHtml' implicitly has an 'any' type. 
+  title,
+  titleHtml,
+  coverUrl,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:209:3
+Error: Binding element 'coverUrl' implicitly has an 'any' type. 
+  titleHtml,
+  coverUrl,
+  coverAlt,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:210:3
+Error: Binding element 'coverAlt' implicitly has an 'any' type. 
+  coverUrl,
+  coverAlt,
+  coverCaptionHtml,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:211:3
+Error: Binding element 'coverCaptionHtml' implicitly has an 'any' type. 
+  coverAlt,
+  coverCaptionHtml,
+  bodyHtml,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:212:3
+Error: Binding element 'bodyHtml' implicitly has an 'any' type. 
+  coverCaptionHtml,
+  bodyHtml,
+  cta,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:213:3
+Error: Binding element 'cta' implicitly has an 'any' type. 
+  bodyHtml,
+  cta,
+  footerHtml,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:214:3
+Error: Binding element 'footerHtml' implicitly has an 'any' type. 
+  cta,
+  footerHtml,
+  logoSrc = LOGO_URL,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:215:3
+Error: 'logoSrc' is declared but its value is never read. 
+  footerHtml,
+  logoSrc = LOGO_URL,
+}) {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:39
+Error: Binding element 'title' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:46
+Error: Binding element 'url' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:51
+Error: Binding element 'preview' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:60
+Error: Binding element 'unsubscribe' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:73
+Error: Binding element 'coverUrl' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:83
+Error: Binding element 'coverAlt' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:93
+Error: Binding element 'coverCaption' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:271:107
+Error: Binding element 'logoSrc' implicitly has an 'any' type. 
+// subscribers actually get.
+export function renderBlogPostEmail({ title, url, preview, unsubscribe, coverUrl, coverAlt, coverCaption, logoSrc }) {
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:273:26
+Error: Argument of type '{ eyebrow: string; titleHtml: string; coverUrl: any; coverAlt: any; coverCaptionHtml: string | undefined; bodyHtml: string; cta: { href: any; label: string; }; footerHtml: string; logoSrc: any; }' is not assignable to parameter of type '{ eyebrow: any; title: any; titleHtml: any; coverUrl: any; coverAlt: any; coverCaptionHtml: any; bodyHtml: any; cta: any; footerHtml: any; logoSrc?: string | undefined; }'.
+  Property 'title' is missing in type '{ eyebrow: string; titleHtml: string; coverUrl: any; coverAlt: any; coverCaptionHtml: string | undefined; bodyHtml: string; cta: { href: any; label: string; }; footerHtml: string; logoSrc: any; }' but required in type '{ eyebrow: any; title: any; titleHtml: any; coverUrl: any; coverAlt: any; coverCaptionHtml: any; bodyHtml: any; cta: any; footerHtml: any; logoSrc?: string | undefined; }'. 
+  const linkStyle = `color:${EMAIL_THEME.textDim};`;
+  return renderEmailCard({
+    eyebrow: '03 / writing · new post',
+    titleHtml: renderInlineMarkdown(title),
+    coverUrl,
+    coverAlt,
+    coverCaptionHtml: coverUrl && coverCaption ? renderInlineMarkdown(coverCaption) : undefined,
+    bodyHtml: preview
+      ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};">${renderInlineMarkdown(stripTags(preview))}</p>`
+      : '',
+    cta: { href: url, label: 'Read the post →' },
+    footerHtml: `sent to subscribers of ${SITE_DOMAIN} &middot; <a href="${escapeHtml(rssFeedUrl(url))}" style="${linkStyle}">rss</a> &middot; <a href="${escapeHtml(unsubscribe)}" style="${linkStyle}">unsubscribe</a>`,
+    logoSrc,
+  });
+}
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:291:28
+Error: Parameter 'postUrl' implicitly has an 'any' type. 
+// through every caller.
+export function rssFeedUrl(postUrl) {
+  return new URL('/rss.xml', postUrl).href;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:303:3
+Error: Binding element 'title' implicitly has an 'any' type. 
+export function buildBlogPostMailOptions({
+  title,
+  url,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:304:3
+Error: Binding element 'url' implicitly has an 'any' type. 
+  title,
+  url,
+  preview,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:305:3
+Error: Binding element 'preview' implicitly has an 'any' type. 
+  url,
+  preview,
+  unsubscribe,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:306:3
+Error: Binding element 'unsubscribe' implicitly has an 'any' type. 
+  preview,
+  unsubscribe,
+  coverUrl,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:307:3
+Error: Binding element 'coverUrl' implicitly has an 'any' type. 
+  unsubscribe,
+  coverUrl,
+  coverAlt,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:308:3
+Error: Binding element 'coverAlt' implicitly has an 'any' type. 
+  coverUrl,
+  coverAlt,
+  coverCaption,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:309:3
+Error: Binding element 'coverCaption' implicitly has an 'any' type. 
+  coverAlt,
+  coverCaption,
+  to,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:310:3
+Error: Binding element 'to' implicitly has an 'any' type. 
+  coverCaption,
+  to,
+  from,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:311:3
+Error: Binding element 'from' implicitly has an 'any' type. 
+  to,
+  from,
+  replyTo,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:312:3
+Error: Binding element 'replyTo' implicitly has an 'any' type. 
+  from,
+  replyTo,
+  subjectPrefix = '',
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:314:3
+Error: Binding element 'attachments' implicitly has an 'any' type. 
+  subjectPrefix = '',
+  attachments,
+  logoSrc,
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:315:3
+Error: Binding element 'logoSrc' implicitly has an 'any' type. 
+  attachments,
+  logoSrc,
+}) {
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:354:47
+Error: Binding element 'name' implicitly has an 'any' type. 
+// request looks like.
+export function renderReferenceRequestEmail({ name, email, message, logoSrc = LOGO_URL }) {
+  const who = name ? `${name} <${email}>` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:354:53
+Error: Binding element 'email' implicitly has an 'any' type. 
+// request looks like.
+export function renderReferenceRequestEmail({ name, email, message, logoSrc = LOGO_URL }) {
+  const who = name ? `${name} <${email}>` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:354:60
+Error: Binding element 'message' implicitly has an 'any' type. 
+// request looks like.
+export function renderReferenceRequestEmail({ name, email, message, logoSrc = LOGO_URL }) {
+  const who = name ? `${name} <${email}>` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:356:26
+Error: Argument of type '{ eyebrow: string; title: string; bodyHtml: string; cta: { href: string; label: string; }; footerHtml: string; logoSrc: string; }' is not assignable to parameter of type '{ eyebrow: any; title: any; titleHtml: any; coverUrl: any; coverAlt: any; coverCaptionHtml: any; bodyHtml: any; cta: any; footerHtml: any; logoSrc?: string | undefined; }'.
+  Type '{ eyebrow: string; title: string; bodyHtml: string; cta: { href: string; label: string; }; footerHtml: string; logoSrc: string; }' is missing the following properties from type '{ eyebrow: any; title: any; titleHtml: any; coverUrl: any; coverAlt: any; coverCaptionHtml: any; bodyHtml: any; cta: any; footerHtml: any; logoSrc?: string | undefined; }': titleHtml, coverUrl, coverAlt, coverCaptionHtml 
+  const who = name ? `${name} <${email}>` : email;
+  return renderEmailCard({
+    eyebrow: '01 / working · reference request',
+    title: 'New reference request',
+    bodyHtml: [
+      `<p style="margin:0 0 12px;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.text};">${escapeHtml(who)} asked for your professional references from the career page.</p>`,
+      message
+        ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};white-space:pre-wrap;">${escapeHtml(message)}</p>`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    cta: { href: `mailto:${email}`, label: 'Reply to them →' },
+    footerHtml: `sent from the "request professional references" form on ${SITE_DOMAIN}/working`,
+    logoSrc,
+  });
+}
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:52
+Error: Binding element 'name' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:58
+Error: Binding element 'email' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:65
+Error: Binding element 'message' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:74
+Error: Binding element 'to' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:78
+Error: Binding element 'from' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:104
+Error: Binding element 'attachments' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:381:117
+Error: Binding element 'logoSrc' implicitly has an 'any' type. 
+// button.
+export function buildReferenceRequestMailOptions({ name, email, message, to, from, subjectPrefix = '', attachments, logoSrc }) {
+  const who = name ? `${name} (${email})` : email;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/scripts/lib/mail-theme.mjs:407:42
+Error: Parameter 'bodyHtml' implicitly has an 'any' type. 
+// charset in the MIME headers itself. This is preview-only.
+export function wrapEmailPreviewDocument(bodyHtml, { title = 'Email preview' } = {}) {
+  return `<!doctype html>
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/blog/+page.svelte:325:3
+Warn: Unused CSS selector ".tag a:hover"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .tag a:hover {
+    background: var(--color-highlight-bright);
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/blog/[slug]/+page.svelte:31:3
+Error: `</span>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag (svelte)
+    {post.minutes}
+  </span>
+  <h1 class="h1writing">{@html marked.parseInline(post.title)}</h1>
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/blog/[slug]/+page.svelte:31:3
+Error: `</span>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag (ts)
+    {post.minutes}
+  </span>
+  <h1 class="h1writing">{@html marked.parseInline(post.title)}</h1>
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/blog/draft/[slug]/+page.svelte:196:3
+Warn: Unused CSS selector ".tag-list"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .tag-list {
+    list-style: none;
+
+/Users/arjanellingson/Documents/GitHub/aselling.us/src/routes/blog/draft/[slug]/+page.svelte:203:3
+Warn: Unused CSS selector ".tag a"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .tag a {
+    display: inline-block;
+
+====================================
+svelte-check found 148 errors and 11 warnings in 15 files

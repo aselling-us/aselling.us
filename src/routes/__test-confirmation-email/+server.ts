@@ -1,6 +1,11 @@
 import { error, json } from "@sveltejs/kit";
 import {
-  SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_FROM,
+  SMTP_HOST,
+  SMTP_PORT,
+  SMTP_SECURE,
+  SMTP_USER,
+  SMTP_PASS,
+  MAIL_FROM,
 } from "$app/env/private";
 import { DOMAIN_ROOT } from "$app/env/public";
 import type { RequestHandler } from "./$types";
@@ -16,7 +21,11 @@ export const POST: RequestHandler = async ({ request }) => {
   try {
     // mail-theme.mjs reads process.env when it loads, so fill it in first
     Object.assign(process.env, {
-      DOMAIN_ROOT, SMTP_HOST, SMTP_USER, SMTP_PASS, MAIL_FROM,
+      DOMAIN_ROOT,
+      SMTP_HOST,
+      SMTP_USER,
+      SMTP_PASS,
+      MAIL_FROM,
       SMTP_PORT: String(SMTP_PORT),
       SMTP_SECURE: String(SMTP_SECURE),
     });
@@ -31,7 +40,10 @@ export const POST: RequestHandler = async ({ request }) => {
       title: "Confirm your subscription",
       bodyHtml: `<p style="margin:0;font-family:${t.fontBody};font-size:15px;line-height:1.6;color:${t.textDim};">Click below to start getting new posts from ${mail.escapeHtml(mail.SITE_DOMAIN)} by email. If you didn't sign up, ignore this message.</p>`,
       // placeholder link: confirms nothing
-      cta: { href: `https://${mail.SITE_DOMAIN}/`, label: "Confirm subscription →" },
+      cta: {
+        href: `https://${mail.SITE_DOMAIN}/`,
+        label: "Confirm subscription →",
+      },
       footerHtml: `sent because this address was entered on ${mail.escapeHtml(mail.SITE_DOMAIN)}`,
     });
 
