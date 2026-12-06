@@ -271,12 +271,12 @@
     line-height: 1.5;
   }
 
-  ul.minimal-list li::before {
+  /* ul.minimal-list li::before {
     content: "·";
     position: absolute;
     left: 0;
     color: #888;
-  }
+  } */
 
   .poster-link {
     display: inline-block;

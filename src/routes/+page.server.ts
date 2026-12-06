@@ -1,6 +1,6 @@
 import { getCareerCollection } from "#lib/server/career.js";
 import { dataReading } from "#lib/server/hardcover.js";
-import type { Post } from "#lib/types.ts";
+import type { PostWithMinutes } from "#lib/types.ts";
 import type { PageServerLoad } from "./$types";
 import { load as loadBlog } from "./blog/+page.server";
 
@@ -12,7 +12,7 @@ const currentlyWorking = getCareerCollection().filter((role) => !role.endDate);
 
 export const load: PageServerLoad = async (event) => {
   const result = await loadBlog(event as any);
-  const { posts } = result as { posts: Post[] };
+  const { posts } = result as { posts: PostWithMinutes[] };
   return {
     posts: posts.slice(0, 3).map(({ body, ...rest }) => rest),
     reading: await dataReading(),

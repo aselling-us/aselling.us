@@ -3,6 +3,7 @@
   import Quote from "#lib/Quote.svelte";
   import me from "#lib/assets/me.jpg";
   import BookCard from "#lib/components/BookCard.svelte";
+  import { dev } from "$app/env";
   import { Heart } from "@lucide/svelte";
   import { marked } from "marked";
   import type { PageData } from "./$types";
@@ -10,8 +11,9 @@
 
   let { data }: { data: PageData } = $props();
   // const posts = $derived(data.posts.filter((post) => !post.draft));
-  const posts = $derived(data.posts);
-  const latestPost = $derived(posts[0]);
+  // const posts = $derived(data.posts);
+  // const latestPost = $derived(posts[0]);
+  const latestPost = $derived(data.posts[0]);
   const reading = $derived(data.reading);
   const films = $derived(data.recentFilms);
   const artists = $derived(data.recentArtists);
@@ -31,25 +33,27 @@
     class="me-img"
   />
 </figure>
-<p style="color: var(--color-text-dim); max-width: 60ch;">
+<p class="about-me" style="color: var(--color-text-dim); max-width: 60ch;">
   By trade, I'm a software engineer. By necessity, I am an innovator and
   designer. By passion, I am a cinephile and art aesthete.
 </p>
-<p style="color: var(--color-text-dim); max-width: 60ch;">
+<p class="about-me" style="color: var(--color-text-dim); max-width: 60ch;">
   These distinct but meaningful aspects of my life have shaped me into who I am
   today. After 13 years at a Classical Educational School in Minnetonka,
   Minnesota, I committed to continuing my education at California Polytechnic
   State University in San Luis Obispo, CA. My central coast endeavors have left
   me passionate about education, automation, and technological ethics.
 </p>
-<p style="color: var(--color-text-dim); max-width: 60ch;">
+<p class="about-me" style="color: var(--color-text-dim); max-width: 60ch;">
   Presently, I am committed to graduating from Cal Poly with a B.S. in Software
   Engineering in only 3 years. Outside of the classroom, I am often at coffee
   shops, searching for new <a
     href="https://en.wikipedia.org/wiki/Third_place"
     target="_blank"
-    rel="noopener noreferrer">third spaces</a
-  >, playing billiards, or watching obscure films no one has heard of.
+    rel="noopener noreferrer"
+  >
+    third spaces
+  </a>, playing billiards, or watching obscure films no one has heard of.
 </p>
 
 <Quote cite="— Friedrich Nietzsche">
@@ -66,10 +70,26 @@
 
     <div class="post-row">
       <div class="post-main">
-        <a href="/blog/{latestPost.slug}">{latestPost.title}</a>
-
+        <a
+          href={dev && latestPost.draft
+            ? `/blog/draft/${latestPost.slug}`
+            : `/blog/${latestPost.slug}`}
+        >
+          {latestPost.title}
+        </a>
+        <span class="mono-label post-date">
+          {new Date(latestPost.date).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          })}
+          {" · "}
+          {latestPost.minutes}
+        </span>
         {#if latestPost.description}
-          <p>{latestPost.description}</p>
+          <p class="post-desc">
+            {@html marked.parseInline(latestPost.description)}
+          </p>
         {/if}
 
         {#if latestPost.tags}
@@ -89,7 +109,7 @@
           />
 
           {#if latestPost.coverCaption}
-            <figcaption class="h1writing">
+            <figcaption class="cover-caption">
               {@html marked.parseInline(latestPost.coverCaption)}
             </figcaption>
           {/if}
@@ -355,6 +375,10 @@
     letter-spacing: 0.04em;
   }
 
+  .cover-caption {
+    font-family: var(--font-writing);
+  }
+
   @media (max-width: 640px) {
     .post-cover {
       width: 100%;
@@ -392,6 +416,14 @@
     flex-shrink: 0;
     width: 240px;
     margin: 0;
+  }
+
+  .about-me,
+  .post-desc {
+    color: var(--color-text-dim);
+    margin-top: var(--space-3);
+    font-family: var(--font-prose);
+    font-size: var(--text-prose);
   }
   .currently-grid {
     display: grid;
@@ -490,7 +522,6 @@
     font-weight: 500;
     line-height: 1.3;
   }
-
 
   .film-release-year {
     font-family: var(--font-sans, system-ui, -apple-system, sans-serif);

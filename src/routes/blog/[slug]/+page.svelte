@@ -21,7 +21,7 @@
 </svelte:head>
 
 <article class="post">
-  <span>
+  <span class="mono-label reading-time">
     {post.date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
@@ -83,6 +83,11 @@
     max-width: 68ch;
     margin: 0 auto;
   }
+  @media (min-width: 1024px) {
+    .post {
+      max-width: 85ch;
+    } /* ~ 800px+ */
+  }
 
   .post-cover {
     margin: var(--space-3) 0 0;
@@ -101,8 +106,8 @@
 
   .prose {
     margin-top: var(--space-3);
-    font-family: "Cloister Old Style", Georgia, serif;
-    font-size: 1.2rem;
+    font-family: var(--font-prose);
+    font-size: var(--text-prose);
   }
   .prose :global(p) {
     color: var(--color-text);

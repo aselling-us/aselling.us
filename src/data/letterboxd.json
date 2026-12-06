@@ -1,7 +1,47 @@
 {
-  "fetchedAt": "11:56:42 PM",
+  "fetchedAt": "2:06:18 AM",
   "username": "aselling",
   "films": [
+    {
+      "title": "Blade Runner",
+      "year": 1982,
+      "link": "https://letterboxd.com/aselling/film/blade-runner/",
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/85/io/38/dz/vfzE3pjE5G7G7kcZWrA3fnbZo7V-0-600-0-900-crop.jpg?v=0d5de70f0d",
+      "liked": true,
+      "rewatch": false,
+      "watchedDate": "2026-12-05",
+      "id": 78,
+      "directors": [
+        "Ridley Scott"
+      ]
+    },
+    {
+      "title": "Three Billboards Outside Ebbing, Missouri",
+      "year": 2017,
+      "link": "https://letterboxd.com/aselling/film/three-billboards-outside-ebbing-missouri/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/2/9/1/6/1/0/291610-three-billboards-outside-ebbing-missouri-0-600-0-900-crop.jpg?v=26123017e3",
+      "liked": true,
+      "rewatch": false,
+      "watchedDate": "2026-12-04",
+      "id": 359940,
+      "directors": [
+        "Martin McDonagh"
+      ]
+    },
+    {
+      "title": "The 5 Seconds of Summer Show",
+      "year": 2021,
+      "link": "https://letterboxd.com/aselling/film/the-5-seconds-of-summer-show/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/1/7/7/2/4/817724-the-5-seconds-of-summer-show-0-600-0-900-crop.jpg?v=d7ced448f7",
+      "liked": true,
+      "rewatch": true,
+      "watchedDate": "2026-12-03",
+      "id": 911415,
+      "directors": [
+        "Jason Lester",
+        "Nick Lopez"
+      ]
+    },
     {
       "title": "Bitter Christmas",
       "year": 2026,
@@ -11,7 +51,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-28",
       "id": 1088548,
-      "directors": ["Pedro Almodóvar"]
+      "directors": [
+        "Pedro Almodóvar"
+      ]
     },
     {
       "title": "The Hunger Games: Sunrise on the Reaping",
@@ -22,7 +64,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-27",
       "id": 1300968,
-      "directors": ["Francis Lawrence"]
+      "directors": [
+        "Francis Lawrence"
+      ]
     },
     {
       "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
@@ -33,7 +77,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-26",
       "id": 695721,
-      "directors": ["Francis Lawrence"]
+      "directors": [
+        "Francis Lawrence"
+      ]
     },
     {
       "title": "The Hunger Games: Mockingjay – Part 2",
@@ -44,7 +90,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-25",
       "id": 131634,
-      "directors": ["Francis Lawrence"]
+      "directors": [
+        "Francis Lawrence"
+      ]
     },
     {
       "title": "The Hunger Games: Mockingjay – Part 1",
@@ -55,7 +103,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-25",
       "id": 131631,
-      "directors": ["Francis Lawrence"]
+      "directors": [
+        "Francis Lawrence"
+      ]
     },
     {
       "title": "The Hunger Games: Catching Fire",
@@ -66,7 +116,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-24",
       "id": 101299,
-      "directors": ["Francis Lawrence"]
+      "directors": [
+        "Francis Lawrence"
+      ]
     },
     {
       "title": "The Invite",
@@ -77,7 +129,9 @@
       "rewatch": true,
       "watchedDate": "2026-11-23",
       "id": 950028,
-      "directors": ["Olivia Wilde"]
+      "directors": [
+        "Olivia Wilde"
+      ]
     },
     {
       "title": "The Hunger Games",
@@ -88,7 +142,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-22",
       "id": 70160,
-      "directors": ["Gary Ross"]
+      "directors": [
+        "Gary Ross"
+      ]
     },
     {
       "title": "Less Than Zero",
@@ -99,7 +155,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-21",
       "id": 13703,
-      "directors": ["Marek Kanievska"]
+      "directors": [
+        "Marek Kanievska"
+      ]
     },
     {
       "title": "Suspiria",
@@ -110,7 +168,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-21",
       "id": 11906,
-      "directors": ["Dario Argento"]
+      "directors": [
+        "Dario Argento"
+      ]
     },
     {
       "title": "Dead Poets Society",
@@ -121,7 +181,9 @@
       "rewatch": true,
       "watchedDate": "2026-11-16",
       "id": 207,
-      "directors": ["Peter Weir"]
+      "directors": [
+        "Peter Weir"
+      ]
     },
     {
       "title": "Parthenope",
@@ -132,7 +194,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-11",
       "id": 1109255,
-      "directors": ["Paolo Sorrentino"]
+      "directors": [
+        "Paolo Sorrentino"
+      ]
     },
     {
       "title": "Portrait of a Lady on Fire",
@@ -143,7 +207,9 @@
       "rewatch": true,
       "watchedDate": "2026-11-08",
       "id": 531428,
-      "directors": ["Céline Sciamma"]
+      "directors": [
+        "Céline Sciamma"
+      ]
     },
     {
       "title": "You Can See Everything",
@@ -154,7 +220,10 @@
       "rewatch": false,
       "watchedDate": "2026-11-08",
       "id": 1765072,
-      "directors": ["Nathan Fielder", "Lance Oppenheim"]
+      "directors": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ]
     },
     {
       "title": "The Godfather",
@@ -165,7 +234,9 @@
       "rewatch": false,
       "watchedDate": "2026-11-06",
       "id": 238,
-      "directors": ["Francis Ford Coppola"]
+      "directors": [
+        "Francis Ford Coppola"
+      ]
     },
     {
       "title": "The Substance",
@@ -176,7 +247,9 @@
       "rewatch": true,
       "watchedDate": "2026-10-31",
       "id": 933260,
-      "directors": ["Coralie Fargeat"]
+      "directors": [
+        "Coralie Fargeat"
+      ]
     },
     {
       "title": "Hocus Pocus",
@@ -187,7 +260,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-28",
       "id": 10439,
-      "directors": ["Kenny Ortega"]
+      "directors": [
+        "Kenny Ortega"
+      ]
     },
     {
       "title": "Solo Mio",
@@ -198,7 +273,10 @@
       "rewatch": false,
       "watchedDate": "2026-10-25",
       "id": 1291335,
-      "directors": ["Charles Kinnane", "Daniel Kinnane"]
+      "directors": [
+        "Charles Kinnane",
+        "Daniel Kinnane"
+      ]
     },
     {
       "title": "Videodrome",
@@ -209,7 +287,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-23",
       "id": 837,
-      "directors": ["David Cronenberg"]
+      "directors": [
+        "David Cronenberg"
+      ]
     },
     {
       "title": "Magnolia",
@@ -220,7 +300,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-22",
       "id": 334,
-      "directors": ["Paul Thomas Anderson"]
+      "directors": [
+        "Paul Thomas Anderson"
+      ]
     },
     {
       "title": "The Lost Boys",
@@ -231,7 +313,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-18",
       "id": 1547,
-      "directors": ["Joel Schumacher"]
+      "directors": [
+        "Joel Schumacher"
+      ]
     },
     {
       "title": "Carrie",
@@ -253,7 +337,10 @@
       "rewatch": true,
       "watchedDate": "2026-10-16",
       "id": 115,
-      "directors": ["Joel Coen", "Ethan Coen"]
+      "directors": [
+        "Joel Coen",
+        "Ethan Coen"
+      ]
     },
     {
       "title": "Burn After Reading",
@@ -264,7 +351,10 @@
       "rewatch": true,
       "watchedDate": "2026-10-16",
       "id": 4944,
-      "directors": ["Ethan Coen", "Joel Coen"]
+      "directors": [
+        "Ethan Coen",
+        "Joel Coen"
+      ]
     },
     {
       "title": "Resident Evil",
@@ -275,7 +365,9 @@
       "rewatch": true,
       "watchedDate": "2026-10-13",
       "id": 1423191,
-      "directors": ["Zach Cregger"]
+      "directors": [
+        "Zach Cregger"
+      ]
     },
     {
       "title": "The Shining",
@@ -286,7 +378,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-03",
       "id": 694,
-      "directors": ["Stanley Kubrick"]
+      "directors": [
+        "Stanley Kubrick"
+      ]
     },
     {
       "title": "The Revenant",
@@ -297,7 +391,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-03",
       "id": 281957,
-      "directors": ["Alejandro G. Iñárritu"]
+      "directors": [
+        "Alejandro G. Iñárritu"
+      ]
     },
     {
       "title": "O Brother, Where Art Thou?",
@@ -308,7 +404,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-03",
       "id": 134,
-      "directors": ["Joel Coen"]
+      "directors": [
+        "Joel Coen"
+      ]
     },
     {
       "title": "American Beauty",
@@ -319,7 +417,9 @@
       "rewatch": false,
       "watchedDate": "2026-10-01",
       "id": 14,
-      "directors": ["Sam Mendes"]
+      "directors": [
+        "Sam Mendes"
+      ]
     },
     {
       "title": "Primetime",
@@ -330,7 +430,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-27",
       "id": 1375441,
-      "directors": ["Lance Oppenheim"]
+      "directors": [
+        "Lance Oppenheim"
+      ]
     },
     {
       "title": "Resident Evil",
@@ -341,7 +443,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-25",
       "id": 1423191,
-      "directors": ["Zach Cregger"]
+      "directors": [
+        "Zach Cregger"
+      ]
     },
     {
       "title": "The Craft",
@@ -352,7 +456,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-24",
       "id": 9100,
-      "directors": ["Andrew Fleming"]
+      "directors": [
+        "Andrew Fleming"
+      ]
     },
     {
       "title": "The World, the Flesh and the Devil",
@@ -363,7 +469,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-22",
       "id": 4928,
-      "directors": ["Ranald MacDougall"]
+      "directors": [
+        "Ranald MacDougall"
+      ]
     },
     {
       "title": "Romeo + Juliet",
@@ -374,7 +482,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-16",
       "id": 454,
-      "directors": ["Baz Luhrmann"]
+      "directors": [
+        "Baz Luhrmann"
+      ]
     },
     {
       "title": "The Exorcist",
@@ -385,7 +495,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-11",
       "id": 9552,
-      "directors": ["William Friedkin"]
+      "directors": [
+        "William Friedkin"
+      ]
     },
     {
       "title": "Beetlejuice",
@@ -396,7 +508,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-09",
       "id": 4011,
-      "directors": ["Tim Burton"]
+      "directors": [
+        "Tim Burton"
+      ]
     },
     {
       "title": "After Hours",
@@ -407,7 +521,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-07",
       "id": 10843,
-      "directors": ["Martin Scorsese"]
+      "directors": [
+        "Martin Scorsese"
+      ]
     },
     {
       "title": "Eyes Wide Shut",
@@ -418,7 +534,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-06",
       "id": 345,
-      "directors": ["Stanley Kubrick"]
+      "directors": [
+        "Stanley Kubrick"
+      ]
     },
     {
       "title": "A Clockwork Orange",
@@ -429,7 +547,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-05",
       "id": 185,
-      "directors": ["Stanley Kubrick"]
+      "directors": [
+        "Stanley Kubrick"
+      ]
     },
     {
       "title": "Joker",
@@ -440,7 +560,9 @@
       "rewatch": false,
       "watchedDate": "2026-09-01",
       "id": 475557,
-      "directors": ["Todd Phillips"]
+      "directors": [
+        "Todd Phillips"
+      ]
     },
     {
       "title": "Hall Pass",
@@ -451,7 +573,10 @@
       "rewatch": false,
       "watchedDate": "2026-08-30",
       "id": 48988,
-      "directors": ["Bobby Farrelly", "Peter Farrelly"]
+      "directors": [
+        "Bobby Farrelly",
+        "Peter Farrelly"
+      ]
     },
     {
       "title": "Annabelle: Creation",
@@ -462,7 +587,9 @@
       "rewatch": false,
       "watchedDate": "2026-08-29",
       "id": 396422,
-      "directors": ["David F. Sandberg"]
+      "directors": [
+        "David F. Sandberg"
+      ]
     },
     {
       "title": "Sicario",
@@ -473,7 +600,9 @@
       "rewatch": false,
       "watchedDate": "2026-08-29",
       "id": 273481,
-      "directors": ["Denis Villeneuve"]
+      "directors": [
+        "Denis Villeneuve"
+      ]
     },
     {
       "title": "The Conjuring: Last Rites",
@@ -484,7 +613,9 @@
       "rewatch": false,
       "watchedDate": "2026-08-27",
       "id": 1038392,
-      "directors": ["Michael Chaves"]
+      "directors": [
+        "Michael Chaves"
+      ]
     },
     {
       "title": "The Mummy",
@@ -495,7 +626,9 @@
       "rewatch": false,
       "watchedDate": "2026-08-25",
       "id": 564,
-      "directors": ["Stephen Sommers"]
+      "directors": [
+        "Stephen Sommers"
+      ]
     },
     {
       "title": "The Bling Ring",
@@ -506,7 +639,9 @@
       "rewatch": false,
       "watchedDate": "2026-08-24",
       "id": 96936,
-      "directors": ["Sofia Coppola"]
+      "directors": [
+        "Sofia Coppola"
+      ]
     },
     {
       "title": "The Nun",
@@ -517,40 +652,9 @@
       "rewatch": false,
       "watchedDate": "2026-08-23",
       "id": 439079,
-      "directors": ["Corin Hardy"]
-    },
-    {
-      "title": "The Invite",
-      "year": 2026,
-      "link": "https://letterboxd.com/aselling/film/the-invite-2026/1/",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/8/5/4/8/3/1/p/5eMHGXez6DjtRFPu3Om5I6jq7So-0-600-0-900-crop.jpg?v=10b457b56e",
-      "liked": true,
-      "rewatch": true,
-      "watchedDate": "2026-08-21",
-      "id": 950028,
-      "directors": ["Olivia Wilde"]
-    },
-    {
-      "title": "The Conjuring: The Devil Made Me Do It",
-      "year": 2021,
-      "link": "https://letterboxd.com/aselling/film/the-conjuring-the-devil-made-me-do-it/",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/3/5/6/7/2/3/p/WcL9ZWI8n1hTp6IoKPwM7dpkYJ-0-600-0-900-crop.jpg?v=e2ab3d2623",
-      "liked": false,
-      "rewatch": false,
-      "watchedDate": "2026-08-18",
-      "id": 423108,
-      "directors": ["Michael Chaves"]
-    },
-    {
-      "title": "mid90s",
-      "year": 2018,
-      "link": "https://letterboxd.com/aselling/film/mid90s/",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/3/7/0/4/5/1/p/kC12onatWuaYlsfu490cO6o5lax-0-600-0-900-crop.jpg?v=51951cea3a",
-      "liked": true,
-      "rewatch": false,
-      "watchedDate": "2026-08-17",
-      "id": 437586,
-      "directors": ["Jonah Hill"]
+      "directors": [
+        "Corin Hardy"
+      ]
     }
   ],
   "favorites": [

@@ -1,14 +1,13 @@
 <script lang="ts">
   import Quote from "#lib/Quote.svelte";
   import type { PageData } from "./$types";
-// import { unlink } from "node:fs/promises";
+  // import { unlink } from "node:fs/promises";
 
-  import { readingTimeLabel } from "#lib/reading-time.mjs";
   import type { Post } from "#lib/types.ts";
   import { marked } from "marked";
   import markedFootnote from "marked-footnote";
   import PostEditor from "../../components/PostEditor.svelte";
-// or '#lib/types' if using your #lib alias
+  // or '#lib/types' if using your #lib alias
   import { dev } from "$app/env";
   import SubscribeForm from "../../components/SubscribeForm.svelte";
   import drafts from "../../data/drafts.json";
@@ -102,8 +101,9 @@
 {#if tags.length > 0}
   <p class="topic-para">
     {#each tags as tag, i (tag)}
-      <a class="tag" href="/topics/{slugify(tag)}">{tag}</a
-      >{#if i < tags.length - 1},
+      <a class="tag" href="/topics/{slugify(tag)}">
+        {tag}
+      </a>{#if i < tags.length - 1},
       {/if}
     {/each}
   </p>{/if}
@@ -139,8 +139,7 @@
               day: "numeric",
             })}
             {" · "}
-            {readingTimeLabel(post.body)}
-            {" · "}
+            {post.minutes}
             {#if post.tags?.length}
               <div class="tag-list">
                 {#each post.tags as tag}
@@ -180,7 +179,7 @@
             width="560"
           />
           {#if post.coverCaption}
-            <figcaption class="h1writing">
+            <figcaption class="cover-caption">
               {@html marked.parseInline(post.coverCaption)}
             </figcaption>
           {/if}
@@ -197,7 +196,7 @@
     )} -->
 
 <style>
-  .h1writing {
+  .h1writing, .cover-caption {
     font-family: var(--font-writing);
   }
   .post-list {
@@ -222,7 +221,9 @@
   }
   .post-desc {
     color: var(--color-text-dim);
-    margin-top: 0.4rem;
+    margin-top: var(--space-3);
+    font-family: var(--font-prose);
+    font-size: var(--text-prose);
   }
   .post-cover {
     flex-shrink: 0;

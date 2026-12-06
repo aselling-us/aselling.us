@@ -11,3 +11,5 @@ export interface Post {
   coverCaption?: string;
   notify?: boolean;
 }
+
+export type PostWithMinutes = Post & { minutes: string };

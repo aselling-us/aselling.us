@@ -9,5 +9,6 @@ export function formatDate(input: Date | string): string {
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }

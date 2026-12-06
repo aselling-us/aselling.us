@@ -11,7 +11,8 @@
    Nav); the default has no data-theme attribute and lives
    directly in :root.
 =========================================================== */
-@import url("https://googleapis.com");
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo+Black&family=Gentium+Book+Plus&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap");
 
 :root {
   /* -- color: ground -- */
@@ -56,6 +57,8 @@
   --font-label: "Gentium Book Plus", Georgia, serif;
   --font-footer: "BBH Bogle", sans-serif;
   --font-writing: "Sacramento", cursive;
+  --font-prose: "Cloister Old Style", Georgia, serif;
+  --text-prose: 1.2rem;
   /* keep lowercase styling local to handwritten text only */
   /* -- layout -- */
   --content-width: 780px;
@@ -135,10 +138,9 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-prose);
+  font-size: var(--text-prose);
+  line-height: 1.4;
 }
 
 h1,
@@ -270,6 +272,11 @@ button:focus-visible {
   max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 var(--space-3);
+}
+@media (min-width: 1024px) {
+  .wrap.wide {
+    max-width: 960px;
+  }
 }
 
 .wrap-wide {

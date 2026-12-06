@@ -74,8 +74,8 @@ export const load: PageServerLoad = ({ params }) => {
   return {
     post: {
       ...rest,
-      html: marked.parse(body, { async: false }),
-      minutes: readingTimeLabel(post.body),
+      bodyHtml: marked.parse(body, { async: false }),
+      minutes: readingTimeLabel(body),
     },
     related: getRelatedPosts(params.slug),
   };

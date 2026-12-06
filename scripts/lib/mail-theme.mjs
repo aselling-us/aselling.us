@@ -303,7 +303,7 @@ export function renderBlogPostEmail({
       ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};">${renderInlineMarkdown(stripTags(preview))}</p>`
       : "",
     cta: { href: url, label: "Read the post →" },
-    footerHtml: `sent to subscribers of ${SITE_DOMAIN} &middot; <a href="${escapeHtml(rssFeedUrl(url))}" style="${linkStyle}">rss</a> &middot; <a href="${escapeHtml(unsubscribe)}" style="${linkStyle}">unsubscribe</a>`,
+    footerHtml: `sent to subscribers of ${SITE_DOMAIN} &middot; <a href="${escapeHtml(rssFeedUrl(url))}" style="${linkStyle}">rss</a> &middot; <a href="${escapeHtml(unsubscribe)}" style="${linkStyle}">unsubscribe</a><br><span style="display:inline-block;margin-top:6px;opacity:0.85;">your email is only used for blog updates and is never shared.</span>`,
     logoSrc,
   });
 }

@@ -1,19 +1,21 @@
+import { readingTimeLabel } from "#lib/reading-time.mjs";
 import {
   createPost,
   deletePost,
   updatePost,
 } from "#lib/server/post-actions.ts";
 import { getPosts } from "#lib/server/posts.js";
-import type { Post } from "#lib/types.ts";
 import { dev } from "$app/env";
 import type { Actions, PageServerLoad } from "./$types";
 export const prerender = !dev;
 
-export const load: PageServerLoad = async (): Promise<{ posts: Post[] }> => {
-  const posts: Post[] = await getPosts(); // remove `await` if getPosts() is synchronous
-
+export const load: PageServerLoad = async () => {
+  const posts = await getPosts();
   return {
-    posts: dev ? posts : posts.filter((post) => !post.draft),
+    posts: (dev ? posts : posts.filter((p) => !p.draft)).map((p) => ({
+      ...p,
+      minutes: readingTimeLabel(p.body),
+    })),
   };
 };
 
