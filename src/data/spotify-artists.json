@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "Mon Nov 30 2026",
+  "fetchedAt": "Mon Dec 07 2026",
   "topArtists": [
     {
       "id": "5Rl15oVamLq7FbSb0NNBNy",
@@ -50,6 +50,54 @@
       }
     },
     {
+      "id": "3xc0dLvxU2nAYefEJdDVBw",
+      "name": "Never Ending Fall",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebb0b8b81cad3e1744d981231f",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174b0b8b81cad3e1744d981231f",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178b0b8b81cad3e1744d981231f",
+          "width": 160
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3xc0dLvxU2nAYefEJdDVBw"
+      }
+    },
+    {
+      "id": "6d4jrmreCmsenscuieJERc",
+      "name": "The Band CAMINO",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebb0fe71e2abf292bd597297f7",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174b0fe71e2abf292bd597297f7",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178b0fe71e2abf292bd597297f7",
+          "width": 160
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/6d4jrmreCmsenscuieJERc"
+      }
+    },
+    {
       "id": "42FzVuyJH8YbkhzWSR2n8E",
       "name": "almost monday",
       "images": [
@@ -95,54 +143,6 @@
       ],
       "external_urls": {
         "spotify": "https://open.spotify.com/artist/4iJLPqClelZOBCBifm8Fzv"
-      }
-    },
-    {
-      "id": "6d4jrmreCmsenscuieJERc",
-      "name": "The Band CAMINO",
-      "images": [
-        {
-          "height": 640,
-          "url": "https://i.scdn.co/image/ab6761610000e5ebb0fe71e2abf292bd597297f7",
-          "width": 640
-        },
-        {
-          "height": 320,
-          "url": "https://i.scdn.co/image/ab67616100005174b0fe71e2abf292bd597297f7",
-          "width": 320
-        },
-        {
-          "height": 160,
-          "url": "https://i.scdn.co/image/ab6761610000f178b0fe71e2abf292bd597297f7",
-          "width": 160
-        }
-      ],
-      "external_urls": {
-        "spotify": "https://open.spotify.com/artist/6d4jrmreCmsenscuieJERc"
-      }
-    },
-    {
-      "id": "3xc0dLvxU2nAYefEJdDVBw",
-      "name": "Never Ending Fall",
-      "images": [
-        {
-          "height": 640,
-          "url": "https://i.scdn.co/image/ab6761610000e5ebb0b8b81cad3e1744d981231f",
-          "width": 640
-        },
-        {
-          "height": 320,
-          "url": "https://i.scdn.co/image/ab67616100005174b0b8b81cad3e1744d981231f",
-          "width": 320
-        },
-        {
-          "height": 160,
-          "url": "https://i.scdn.co/image/ab6761610000f178b0b8b81cad3e1744d981231f",
-          "width": 160
-        }
-      ],
-      "external_urls": {
-        "spotify": "https://open.spotify.com/artist/3xc0dLvxU2nAYefEJdDVBw"
       }
     },
     {
