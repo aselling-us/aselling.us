@@ -7,7 +7,7 @@ import path from "node:path";
 import type { PageServerLoad } from "./$types";
 
 import type { Actions } from "./$types";
-
+export const prerender = false;
 const CAREER_DIR = "src/content/career";
 const LOGO_EXTENSIONS = ["png", "jpg", "jpeg", "webp", "avif", "svg"];
 

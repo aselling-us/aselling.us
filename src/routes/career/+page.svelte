@@ -287,16 +287,16 @@
           <label>Location <input name="location" /></label>
         </div>
         <div class="row">
-          <label class="date-label"
-            >Start <input name="startDate" type="date" required /></label
-          >
-          <label class="date-label"
-            >End (blank = current) <input name="endDate" type="date" /></label
-          >
+          <label class="date-label">
+            Start <input name="startDate" type="date" required />
+          </label>
+          <label class="date-label">
+            End (blank = current) <input name="endDate" type="date" />
+          </label>
         </div>
-        <label class="tags-label"
-          >Tags (comma-separated) <input name="tags" /></label
-        >
+        <label class="tags-label">
+          Tags (comma-separated) <input name="tags" />
+        </label>
         <label class="logo-label">
           Logo
           <input
@@ -305,10 +305,9 @@
             accept=".png,.jpg,.jpeg,.webp,.avif,.svg,image/*"
           />
         </label>
-        <label
-          >Description (Markdown) <textarea name="body" rows="8"
-          ></textarea></label
-        >
+        <label>
+          Description (Markdown) <textarea name="body" rows="8"></textarea>
+        </label>
 
         <div class="row">
           <button
@@ -328,7 +327,7 @@
   {#if data.roles.length}
     <ul class="history-list">
       {#each data.roles as role (role.slug)}
-        <li class="history-item">
+        <li class="history-item" class:current={!role.endDate}>
           {#if role.logo}
             <img
               class="history-logo"
@@ -468,13 +467,62 @@
     list-style: none;
     padding: 0;
     margin-top: var(--space-3);
+    position: relative;
   }
+
   .history-item {
     display: flex;
+    /* opacity: 0.55; */
+
     gap: var(--space-3);
     align-items: flex-start;
     padding: 1.75rem 0;
-    border-bottom: 1px solid var(--color-hairline);
+    /* border-bottom: 1px solid var(--color-hairline); */
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .history-item.current {
+    opacity: 1;
+  }
+  /* Dotted line */
+  .history-list::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2rem;
+    bottom: 2rem;
+    border-left: 1.5px groove var(--color-highlight-bright);
+  }
+  .history-item.current::before {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 2px 0 var(--color-highlight-bright);
+    }
+    50% {
+      box-shadow: 0 0 12px 4px var(--color-highlight-bright);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .history-item.current::before {
+      animation: none;
+      box-shadow: 0 0 8px 2px var(--color-highlight-bright);
+    }
+  }
+  /* Dot for each experience */
+  .history-item::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 3.1rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-highlight-bright);
   }
   .history-logo {
     flex-shrink: 0;
@@ -798,5 +846,28 @@
   :global(.career-editor #career-cancel:hover) {
     color: var(--color-highlight-bright);
     border-color: var(--color-highlight);
+  }
+  /* Keep role text at full opacity */
+  .history-item {
+    opacity: 1;
+  }
+
+  /* Fade the connecting line */
+  .history-list::before {
+    opacity: 0.3;
+  }
+
+  /* Hollow, faded dots for past roles */
+  .history-item::before {
+    box-sizing: border-box;
+    background: transparent;
+    border: 2px solid var(--color-highlight-bright);
+    opacity: 0.4;
+  }
+
+  /* Filled, glowing dots for current roles */
+  .history-item.current::before {
+    background: var(--color-highlight-bright);
+    opacity: 1;
   }
 </style>

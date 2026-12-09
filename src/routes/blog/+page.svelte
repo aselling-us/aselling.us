@@ -75,6 +75,11 @@
   A collection of critiques, thoughts, and journaling. Often pulled straight
   from my obsidian vault.
 </h3>
+<p style="color: var(--color-text-dim);">
+  Created as an outlet for my constant stream of thoughts, ideas, and downfalls,
+  and an expression of my appreciation for the beautiful things in life. If I'm
+  not creating... what am I really doing?
+</p>
 
 <!-- ===== NEW POST BUTTON -->
 {#if dev}
@@ -196,7 +201,8 @@
     )} -->
 
 <style>
-  .h1writing, .cover-caption {
+  .h1writing,
+  .cover-caption {
     font-family: var(--font-writing);
   }
   .post-list {
