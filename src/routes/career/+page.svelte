@@ -338,43 +338,41 @@
             />
           {/if}
           <div class="history-main">
-            <div class="history-main">
-              <div class="history-head">
-                <h3 class="history-role">{role.role}</h3>
-                <span class="history-company">
-                  {#if role.companyUrl}
-                    <a
-                      href={role.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {role.company}
-                    </a>
-                  {:else}
+            <div class="history-head">
+              <h3 class="history-role">{role.role}</h3>
+              <span class="history-company">
+                {#if role.companyUrl}
+                  <a
+                    href={role.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {role.company}
-                  {/if}
-                </span>
-              </div>
-
-              <div class="history-meta mono-label">
-                <span>
-                  {fmt(role.startDate)} – {role.endDate
-                    ? fmt(role.endDate)
-                    : "Present"}
-                </span>
-                {#if role.location}<span>{role.location}</span>{/if}
-              </div>
-
-              <div class="prose">{@html role.html}</div>
-
-              {#if role.tags.length}
-                <div class="tag-list">
-                  {#each role.tags as tag}
-                    <span class="tag">{tag}</span>
-                  {/each}
-                </div>
-              {/if}
+                  </a>
+                {:else}
+                  {role.company}
+                {/if}
+              </span>
             </div>
+
+            <div class="history-meta mono-label">
+              <span>
+                {fmt(role.startDate)} – {role.endDate
+                  ? fmt(role.endDate)
+                  : "Present"}
+              </span>
+              {#if role.location}<span>{role.location}</span>{/if}
+            </div>
+
+            <div class="prose">{@html role.html}</div>
+
+            {#if role.tags.length}
+              <div class="tag-list">
+                {#each role.tags as tag}
+                  <span class="tag">{tag}</span>
+                {/each}
+              </div>
+            {/if}
           </div>
         </li>
       {/each}
@@ -522,7 +520,8 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--color-highlight-bright);
+    /* background: var(--color-highlight-bright); */
+    background: var(--color-bg);
   }
   .history-logo {
     flex-shrink: 0;
