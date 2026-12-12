@@ -94,6 +94,9 @@
   }
 </script>
 
+<svelte:head>
+  <title>career | aselling.us</title>
+</svelte:head>
 <h1 class="h1writing">Working</h1>
 <p class="lede">A résumé, a bit about me, and a brief history.</p>
 

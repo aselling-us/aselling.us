@@ -22,7 +22,9 @@
   // console.log(JSON.stringify(latestPost, null, 2));
   // can be used like {lastestPost}
 </script>
-
+<svelte:head>
+  <title>home | aselling.us</title>
+</svelte:head>
 <!-- HTML -->
 <h1>Hi, I'm Arjan.</h1>
 <figure class="me-figure">
