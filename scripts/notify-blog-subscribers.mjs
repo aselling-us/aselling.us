@@ -2,17 +2,16 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  SITE_DOMAIN,
-  stripMarkdown,
+  buildBlogPostMailOptions,
+  buildUnsubscribeUrl,
+  coverDataUri,
   createTransporter,
+  logoDataUri,
   maskEmail,
   renderBlogPostEmail,
+  SITE_DOMAIN,
+  stripMarkdown,
   wrapEmailPreviewDocument,
-  coverRawUrl,
-  coverDataUri,
-  buildUnsubscribeUrl,
-  buildBlogPostMailOptions,
-  logoDataUri,
 } from "./lib/mail-theme.mjs";
 
 const BLOG_DIR = "src/content/blog";
@@ -269,7 +268,17 @@ function mailForPost(post, recipient) {
   const unsubscribe = buildUnsubscribeUrl(recipient);
   const preview =
     post.description || `A new post is live on ${new URL(post.url).hostname}.`;
-  const coverUrl = coverRawUrl(post.file, post.cover);
+  const coverUrl = post.cover ? "cid:blog-cover" : undefined;
+
+  const attachments = post.cover
+    ? [
+        {
+          filename: path.basename(post.cover),
+          path: path.resolve(path.dirname(post.file), post.cover),
+          cid: "blog-cover",
+        },
+      ]
+    : [];
 
   return buildBlogPostMailOptions({
     title: post.title,
@@ -282,6 +291,7 @@ function mailForPost(post, recipient) {
     to: recipient,
     from: process.env.MAIL_FROM,
     replyTo: process.env.MAIL_REPLY_TO || undefined,
+    attachments,
   });
 }
 
