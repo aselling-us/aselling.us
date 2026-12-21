@@ -1,7 +1,33 @@
 {
-  "fetchedAt": "10:46:56 PM",
+  "fetchedAt": "10:05:35 PM",
   "username": "aselling",
   "films": [
+    {
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "link": "https://letterboxd.com/aselling/film/dune-part-two/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/6/1/7/4/4/3/p/dmgyg2TxIXkfpiaOh1MPrJKN8n2-0-600-0-900-crop.jpg?v=29c6f56dfc",
+      "liked": true,
+      "rewatch": true,
+      "watchedDate": "2026-12-20",
+      "id": 693134,
+      "directors": [
+        "Denis Villeneuve"
+      ]
+    },
+    {
+      "title": "Dune",
+      "year": 2021,
+      "link": "https://letterboxd.com/aselling/film/dune-2021/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/3/7/1/3/7/8/p/qUwTE4X3710TdUk6eT1FxpMvhUC-0-600-0-900-crop.jpg?v=3deebce11f",
+      "liked": true,
+      "rewatch": true,
+      "watchedDate": "2026-12-20",
+      "id": 438631,
+      "directors": [
+        "Denis Villeneuve"
+      ]
+    },
     {
       "title": "Three Colours: White",
       "year": 1994,
