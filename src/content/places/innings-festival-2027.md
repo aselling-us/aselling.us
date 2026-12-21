@@ -1,7 +1,16 @@
 ---
-name: "Innings Festival 2027"
-kind: event
-coords: [33.42944, -111.96178]
-date: "26 February 2027 - 28 February 2027"
-detail: "Tempe Beach & Arts Park, Tempe, AZ"
+name: Innings Festival 2027
+kind: concert
+location: Tempe Beach & Arts Park
+coords:
+  - 33.4309227
+  - -111.9418067
+date: '2027-02-25'
+id: f8fb4a3b-6cf8-4576-8fd6-f684cea78971
+images:
+  - ./f8fb4a3b-6cf8-4576-8fd6-f684cea78971/images/01-innings.png
+detail: >-
+  5 Seconds of Summer, Pierce The Veil. Alanis Morissette, The Strokes, The
+  Neighbourhood
 ---
+

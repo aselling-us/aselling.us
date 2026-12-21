@@ -1,38 +1,22 @@
-import {
-  getMonthLabel,
-  type DiaryFilm,
-  type LetterboxdData,
-} from "#lib/server/letterboxd.js";
+import type { DiaryFilm, LetterboxdData } from "#lib/server/letterboxd.js";
 import letterboxd from "../../data/letterboxd.json";
 import type { PageServerLoad } from "./$types";
-// /**
-//  * transforms the month number to Month short
-//  */
-// const formatter = new Intl.DateTimeFormat("en-US", {
-//   month: "short",
-//   timeZone: "UTC",
-// });
-
-// /**
-//  * concerts the month short back to number
-//  */
-// function monthNameToNumber(month: string): number {
-//   return new Date(`${month} 1, 2000`).getMonth() + 1;
-// }
 
 export const load: PageServerLoad = async () => {
   const data = letterboxd as LetterboxdData;
   const filmsByMonth: Record<string, DiaryFilm[]> = {};
 
   for (const film of data.films) {
-    const month = getMonthLabel(film.watchedDate);
+    const month = /^\d{4}-(?:0[1-9]|1[0-2])-\d{2}$/.test(film.watchedDate)
+      ? film.watchedDate.slice(0, 7)
+      : "";
     if (!month) continue;
     (filmsByMonth[month] ??= []).push(film);
   }
 
   return {
     letterboxd: data,
-    uniqueMonths: Object.keys(filmsByMonth),
+    uniqueMonths: Object.keys(filmsByMonth).sort().reverse(),
     filmsByMonth,
   };
 };

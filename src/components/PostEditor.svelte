@@ -13,6 +13,7 @@
   } from "@lucide/svelte";
   import { tick } from "svelte";
 
+  import { formatDateForInput } from "#lib/date-helper.ts";
   import { slugify } from "#lib/slugify.ts";
   import { createTwoFilesPatch } from "diff";
   import { html } from "diff2html";
@@ -110,9 +111,7 @@
     editingPost = $bindable<Post | null>(null),
   } = $props();
 
-  function formatDateForInput(date: string | Date): string {
-    return new Date(date).toISOString().split("T")[0];
-  }
+ 
 
   let content = $state("");
   let removeCover = $state(false);

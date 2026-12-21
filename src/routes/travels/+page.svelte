@@ -1,275 +1,248 @@
-<!-- <script>
-  // @ts-nocheck
+<script lang="ts">
+  import { dev } from "$app/env";
+  import { CircleArrowLeft, CircleArrowRight } from "@lucide/svelte";
+  import { flushSync, mount, onMount, unmount, untrack } from "svelte";
+  import PlaceCard from "../../components/PlaceCard.svelte";
+  import PlaceEditor from "../../components/PlaceEditor.svelte";
+  import { placeColors, type Place } from "../../lib/types";
 
-  import { navItems } from "#lib/nav-items.ts";
+  let { data } = $props();
+  let map = $state.raw<import("leaflet").Map>();
+  let leaflet = $state.raw<typeof import("leaflet")>();
 
-  import { onMount } from "svelte";
-  import {LeafletMap, TileLayer, Marker, Circle, Polygon} from 'leaflet';
-  import "leaflet/dist/leaflet.css";
+  let popover = $state<HTMLElement | null>(null);
+  let imageIndexes = $state<Record<string, number>>({});
+  let lightboxDialog = $state<HTMLDialogElement>();
+  let lightboxSlug = $state<string | null>(null);
+  const lightboxPlace = $derived(data.places.find((place) => place.slug === lightboxSlug));
 
-  let mapElement;
+  function openLightbox(place: Place) {
+    lightboxSlug = place.slug;
+    lightboxDialog?.showModal();
+  }
+
+  function handleLightboxKey(event: KeyboardEvent) {
+    if (!lightboxDialog?.open || !lightboxPlace?.images?.length) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      moveImage(lightboxPlace.slug, lightboxPlace.images.length, event.key === "ArrowLeft" ? -1 : 1);
+    }
+  }
+
+  function getIndex(slug: string) {
+    return imageIndexes[slug] ?? 0;
+  }
+
+  function moveImage(slug: string, count: number, step: number) {
+    imageIndexes[slug] = ((imageIndexes[slug] ?? 0) + step + count) % count;
+  }
+
+  let editingPlace = $state<Place | null>(null);
+  let editorPlaceId = $state("");
+
+  function openNewPlace() {
+    editorPlaceId = crypto.randomUUID();
+    editingPlace = null;
+    popover?.showPopover();
+  }
+
+  function openEditPlace(place: Place) {
+    editorPlaceId = place.id || crypto.randomUUID();
+    editingPlace = place;
+    popover?.showPopover();
+  }
+  function countdown(date: string, kind: Place["kind"]): string | null {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    if (!match || !now) return null;
+
+    const [, year, month, day] = match;
+
+    // Match Astro's 7 p.m. assumption for events and concerts.
+    const hour = kind === "event" || kind === "concert" ? 19 : 0;
+    const target = new Date(
+      Number(year),
+      Number(month) - 1,
+      Number(day),
+      hour,
+    ).getTime();
+
+    const remaining = target - now;
+    if (remaining <= 0) return null;
+
+    const totalSeconds = Math.floor(remaining / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+
+    if (days >= 30) return `in ${days} days`;
+
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = (value: number) => String(value).padStart(2, "0");
+
+    return `${pad(days)}:${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  }
+  let now = $state(0);
 
   onMount(() => {
-    let map;
+    now = Date.now();
+
+    const timer = setInterval(() => {
+      now = Date.now();
+    }, 1000);
+
     let destroyed = false;
 
-    async function initMap() {
-      const L = await import("leaflet");
+    import("leaflet").then((L) => {
       if (destroyed) return;
 
-      map = L.map(mapElement).setView([44.9778, -93.265], 12);
+      map = L.map("map").setView([44.0582, -121.3153], 5);
 
-      const marker = new Marker([44.9778, -93.265]).addTo(map);
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles © Esri" },
+      ).addTo(map);
 
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      }).addTo(map);
-    }
-
-    initMap();
+      leaflet = L;
+    });
 
     return () => {
       destroyed = true;
       map?.remove();
+      clearInterval(timer);
+    };
+  });
+
+  $effect(() => {
+    if (!map || !leaflet) return;
+    const L = leaflet;
+    const markers = L.layerGroup().addTo(map);
+    const mountedCards: ReturnType<typeof mount>[] = [];
+    for (const place of data.places) {
+      if (!place.mapCoords) continue;
+      const popup = document.createElement("div");
+      const marker = L.circleMarker(place.mapCoords, { color: placeColors[place.kind],   radius: 6  })
+        .addTo(markers)
+        .bindPopup(popup, { maxWidth: 340, minWidth: 260, maxHeight: 480, className: "place-map-popup" });
+      let mounted = false;
+      marker.on("popupopen", () => {
+        if (mounted) return;
+        mounted = true;
+        mountedCards.push(untrack(() => mount(PlaceCard, {
+          target: popup,
+          props: { place, getIndex, getCountdown: countdown, onMove: moveImage, onView: openLightbox, onEdit: openEditPlace, popup: true },
+        })));
+        // Leaflet initially measures an empty container. Recalculate once the
+        // Svelte card is rendered so the popup is positioned and panned into view.
+        flushSync();
+        marker.getPopup()?.update();
+      });
+      const element = marker.getElement();
+      if (element) {
+        element.setAttribute("tabindex", "0");
+        element.setAttribute("role", "button");
+        element.setAttribute("aria-label", `View ${place.name}`);
+        element.addEventListener("keydown", (event) => {
+          if (!(event instanceof KeyboardEvent)) return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            marker.openPopup();
+          }
+        });
+      }
+    }
+    return () => {
+      markers.remove();
+      for (const card of mountedCards) void unmount(card);
     };
   });
 </script>
 
+<svelte:window onkeydown={handleLightboxKey} />
+
 <svelte:head>
-  <title>travels · aselling.us</title>
-  <meta name="description" content="This page doesn't exist." />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <title>places | aselling.us</title>
 </svelte:head>
 
-<div class="map" bind:this={mapElement}></div>
+<h1>Places</h1>
+
+{#if dev}
+  <button class="dev-btn mono-label" onclick={openNewPlace}>
+    + New Place
+  </button>
+
+  <PlaceEditor bind:popover bind:editingPlace placeId={editorPlaceId} />
+{/if}
+
+<div id="map"></div>
+
+<ul class="places-list">
+  {#each data.places as place (place.slug)}
+    <li>
+      <PlaceCard {place} {getIndex} getCountdown={countdown} onMove={moveImage} onView={openLightbox} onEdit={openEditPlace} />
+    </li>
+  {/each}
+</ul>
+
+<dialog class="image-viewer" bind:this={lightboxDialog} aria-label="Place image viewer" onclose={() => (lightboxSlug = null)}>
+  <button type="button" class="viewer-close" aria-label="Close image viewer" onclick={() => lightboxDialog?.close()}>×</button>
+  {#if lightboxPlace?.images?.length}
+    {@const viewerIndex = (imageIndexes[lightboxPlace.slug] ?? 0) % lightboxPlace.images.length}
+    <img class="viewer-image" src={lightboxPlace.images[viewerIndex].url} alt={`${lightboxPlace.name}, image ${viewerIndex + 1} of ${lightboxPlace.images.length}`} />
+    <div class="viewer-caption">
+      <span>{lightboxPlace.name}</span>
+      {#if lightboxPlace.images.length > 1}
+        <div class="viewer-controls">
+          <button type="button" aria-label="Previous image" onclick={() => moveImage(lightboxPlace.slug, lightboxPlace.images?.length ?? 0, -1)}><CircleArrowLeft size={28} color="#2589C8" strokeWidth={1.25} aria-hidden="true" /></button>
+          <span aria-live="polite">{viewerIndex + 1} / {lightboxPlace.images.length}</span>
+          <button type="button" aria-label="Next image" onclick={() => moveImage(lightboxPlace.slug, lightboxPlace.images?.length ?? 0, 1)}><CircleArrowRight size={28} color="#2589C8" strokeWidth={1.25} aria-hidden="true" /></button>
+        </div>
+      {/if}
+    </div>
+  {/if}
+</dialog>
 
 <style>
-  .map {
-    height: 500px;
-    width: 100%;
-  }
-  .lede {
-    color: var(--color-text-dim);
-  }
-
-  .section-label {
-    color: var(--color-highlight-bright);
-    border-bottom: 1px solid var(--color-hairline);
-    padding-bottom: var(--space-1);
-    margin: var(--space-5) 0 var(--space-3);
-    font-size: 0.7rem;
-    font-weight: 400;
-    display: block;
-  }
-
-  .nf-hero {
-    position: relative;
-    margin-top: var(--space-3);
-    padding: var(--space-4) 0;
-    border-top: 1px solid var(--color-hairline);
-    border-bottom: 1px solid var(--color-hairline);
-    max-width: 48ch;
-  }
-
-  .nf-stamp {
-    position: absolute;
-    top: var(--space-3);
-    right: 0;
-    color: var(--color-highlight-bright);
-    border: 1px dashed var(--color-highlight-bright);
-    padding: 0.3rem 0.6rem;
-    transform: rotate(6deg);
-    opacity: 0.75;
-  }
-
-  .nf-num {
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 12vw, 6.5rem);
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--color-text-faint);
-    margin: 0 0 var(--space-2);
-  }
-
-  .nf-home {
-    display: inline-block;
-    margin-top: var(--space-3);
-    color: var(--color-highlight-bright);
-    border: 1px solid var(--color-highlight-bright);
-    border-radius: 9999px;
-    padding: 0.35rem 1rem;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
-  }
-  .nf-home:hover {
-    background: var(--color-highlight-bright);
-    color: var(--color-bg);
-  }
-
-  .quick-links {
-    list-style: none;
+  .places-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+    flex-direction: column;
+    gap: 1rem;
     padding: 0;
-    margin: 0;
-  }
-  .quick-link {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    border: 1px solid var(--color-hairline);
-    padding: 0.6rem 1rem;
-    min-width: 10rem;
-    color: var(--color-text);
-    transition:
-      border-color 0.15s ease,
-      color 0.15s ease;
-  }
-  .quick-link:hover {
-    border-color: var(--color-highlight);
-    color: var(--color-highlight-bright);
-  }
-  .quick-link-n {
-    color: var(--color-text-faint);
-  }
-  .quick-link-label {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-  }
-
-  @media (max-width: 640px) {
-    .nf-stamp {
-      position: static;
-      display: inline-block;
-      margin-bottom: var(--space-2);
-      transform: rotate(-2deg);
-    }
-    .quick-link {
-      min-width: 100%;
-    }
-  }
-</style> -->
-
-<script>
-// @ts-nocheck
-
-import { navItems } from "#lib/nav-items.ts";
-</script>
-<svelte:head>
-  <title>Not Found · aselling</title>
-  <meta name="description" content="This page doesn't exist." />
-</svelte:head>
-  <!-- <span class="mono-label">sheet / 404</span> -->
-
-  <div class="nf-hero">
-    <span class="nf-stamp mono-label" aria-hidden="true">not on file</span>
-    <h1 class="nf-num">Coming Soon</h1>
-    <p class="lede">I am rewriting the entire website in Svelte, and in the process, redoing the pages that I do not like. I am working on a better way to display my personal projects; coming soon!</p>
-    <a href="/" class="nf-home mono-label">&larr; back to the index</a>
-  </div>
-
-  <h2 class="mono-label section-label">index</h2>
-  <ul class="quick-links" role="list">
-    {#each navItems as item (item.href)}
-      <li>
-        <a href={item.href} class="quick-link">
-          <span class="mono-label quick-link-n">{item.n}</span>
-          <span class="quick-link-label">{item.label}</span>
-        </a>
-      </li>
-    {/each}
-  </ul>
-
-<style>
-  .lede { color: var(--color-text-dim); }
-
-  .section-label {
-    color: var(--color-highlight-bright);
-    border-bottom: 1px solid var(--color-hairline);
-    padding-bottom: var(--space-1);
-    margin: var(--space-5) 0 var(--space-3);
-    font-size: 0.7rem;
-    font-weight: 400;
-    display: block;
-  }
-
-  .nf-hero {
-    position: relative;
-    margin-top: var(--space-3);
-    padding: var(--space-4) 0;
-    border-top: 1px solid var(--color-hairline);
-    border-bottom: 1px solid var(--color-hairline);
-    max-width: 48ch;
-  }
-
-  .nf-stamp {
-    position: absolute;
-    top: var(--space-3);
-    right: 0;
-    color: var(--color-highlight-bright);
-    border: 1px dashed var(--color-highlight-bright);
-    padding: 0.3rem 0.6rem;
-    transform: rotate(6deg);
-    opacity: 0.75;
-  }
-
-  .nf-num {
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 12vw, 6.5rem);
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--color-text-faint);
-    margin: 0 0 var(--space-2);
-  }
-
-  .nf-home {
-    display: inline-block;
-    margin-top: var(--space-3);
-    color: var(--color-highlight-bright);
-    border: 1px solid var(--color-highlight-bright);
-    border-radius: 9999px;
-    padding: 0.35rem 1rem;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-  .nf-home:hover {
-    background: var(--color-highlight-bright);
-    color: var(--color-bg);
-  }
-
-  .quick-links {
+    margin: 1.5rem 0 0;
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    padding: 0;
-    margin: 0;
-  }
-  .quick-link {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    border: 1px solid var(--color-hairline);
-    padding: 0.6rem 1rem;
-    min-width: 10rem;
-    color: var(--color-text);
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .quick-link:hover {
-    border-color: var(--color-highlight);
-    color: var(--color-highlight-bright);
-  }
-  .quick-link-n { color: var(--color-text-faint); }
-  .quick-link-label {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
   }
 
-  @media (max-width: 640px) {
-    .nf-stamp { position: static; display: inline-block; margin-bottom: var(--space-2); transform: rotate(-2deg); }
-    .quick-link { min-width: 100%; }
+  .image-viewer {
+    position: fixed;
+    inset: 0;
+    width: min(96vw, 1200px);
+    max-width: 96vw;
+    max-height: 96dvh;
+    padding: 3rem 1rem 1rem;
+    overflow: auto;
+    border: 1px solid #777;
+    border-radius: 8px;
+    background: #151515;
+    color: #fff;
   }
+  .image-viewer::backdrop { background: rgba(0, 0, 0, 0.85); }
+  .viewer-image { display: block; max-width: 100%; max-height: 78dvh; width: auto; height: auto; object-fit: contain; margin: 0 auto; }
+  .viewer-close { position: absolute; top: 0.5rem; right: 0.75rem; }
+  .viewer-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; margin-top: 0.75rem; }
+  .viewer-controls { display: flex; align-items: center; gap: 0.5rem; }
+  .viewer-close, .viewer-controls button { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; border: 1px solid #aaa; border-radius: 4px; background: #222; color: #fff; cursor: pointer; font-size: 1.1rem; }
+  .viewer-close:focus-visible, .viewer-controls button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 
-  
+  :global(.place-map-popup .leaflet-popup-content-wrapper) { padding: 0; overflow: hidden; background: var(--color-bg-elevated); color: var(--color-text); }
+  :global(.place-map-popup .leaflet-popup-content) { margin: 0; line-height: normal; }
+  :global(.place-map-popup .leaflet-popup-tip) { background: var(--color-bg-elevated); }
+  :global(.place-map-popup .leaflet-popup-close-button) { z-index: 2; background: rgba(0, 0, 0, 0.7); color: white; border-radius: 0 0 0 5px; }
+
+  #map {
+    height: 480px;
+    border-radius: 8px;
+  }
 </style>

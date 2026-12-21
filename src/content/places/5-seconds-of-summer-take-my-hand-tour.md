@@ -1,0 +1,21 @@
+---
+name: 5 Seconds of Summer — Take My Hand Tour
+kind: concert
+location: 'The Armory, Minneapolis, MN'
+coords:
+  - 44.9752066
+  - -93.2635039
+date: '2022-07-23'
+endDate: null
+id: 2c40a1b9-391c-4413-9367-cd1f15301158
+images:
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/01-pxl-20220723-233937842.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/02-pxl-20220724-012601195.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/03-pxl-20220724-014704694.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/04-pxl-20220724-020811649.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/05-pxl-20220724-022453284.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/06-pxl-20220724-024748716.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/07-pxl-20220724-025209791.jpg
+  - ./2c40a1b9-391c-4413-9367-cd1f15301158/images/08-pxl-20220724-025518385.jpg
+---
+

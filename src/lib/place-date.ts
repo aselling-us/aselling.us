@@ -34,6 +34,16 @@ const MONTHS: Record<string, number> = {
 export function parsePlaceDate(raw: string): number | null {
   const s = raw.trim();
 
+  // The place editor saves ISO calendar dates; don't let the free-form
+  // fallback turn every date in the same year into January 1.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const date = new Date(`${s}T00:00:00.000Z`);
+    return Number.isFinite(date.getTime()) &&
+      date.toISOString().slice(0, 10) === s
+      ? date.getTime()
+      : null;
+  }
+
   // "2024-present" / "2006-2024" / "2024" — a year or year range, use the start
   let m = s.match(/^(\d{4})(?:\s*-\s*(?:\d{4}|present))?$/i);
   if (m) return Date.UTC(Number(m[1]), 0, 1);
@@ -71,6 +81,27 @@ export function parsePlaceDate(raw: string): number | null {
     month ? (MONTHS[month.toLowerCase()] ?? 0) : 0,
     1,
   );
+}
+
+// Sort independently of the current clock so static builds don't become stale.
+export function sortPlacesByDate<T extends { date?: string; name: string }>(
+  places: T[],
+): T[] {
+  return places
+    .map((place) => ({
+      place,
+      timestamp: place.date ? parsePlaceDate(place.date) : null,
+    }))
+    .sort((a, b) => {
+      if (a.timestamp === null && b.timestamp === null)
+        return a.place.name.localeCompare(b.place.name);
+      if (a.timestamp === null) return 1;
+      if (b.timestamp === null) return -1;
+      return (
+        b.timestamp - a.timestamp || a.place.name.localeCompare(b.place.name)
+      );
+    })
+    .map(({ place }) => place);
 }
 
 // `parsePlaceDate` anchors to 00:00 UTC of the day; events actually count down

@@ -1,8 +1,12 @@
 ---
-name: "The Painted Porch Book Shop"
+name: The Painted Porch Book Shop
 kind: want-to-go
-coords: [30.10976, -97.32023]
-detail: "owned by Ryan Holiday"
+location: Ryan Holiday's Locally Owned Bookstore
+coords:
+  - 30.1097624
+  - -97.3202316
+endDate: null
+id: 0cc8a0fe-d32d-465a-8d34-84b7c773ff71
+images: []
 ---
 
-One day in the future, I would love to visit author and podcaster Ryan Holiday's own bookstore in Bastrop, TX. His titles are intricately curated based on depth, writing quality, and best sellers. See https://www.thepaintedporch.com/ for more.

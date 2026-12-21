@@ -5,15 +5,25 @@
   import { Heart, Popcorn, Repeat } from "@lucide/svelte";
   import type { PageData } from "./$types";
 
+  const monthFormatter = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  function monthLabel(bucket: string) {
+    return monthFormatter.format(new Date(`${bucket}-01T00:00:00Z`));
+  }
+
   const profileUrl = "https://letterboxd.com/aselling/diary";
 
   let { data }: { data: PageData } = $props();
   const letterboxd = $derived(data.letterboxd as LetterboxdData);
   const { favorites, films, fetchedAt } = $derived(letterboxd);
 
-  // Svelte ≥ 5.25
-  let selectedMonth = $derived(data.uniqueMonths?.[0] ?? "");
-  const filteredFilms = $derived(data.filmsByMonth[selectedMonth] ?? []);
+  const years = $derived([...new Set(data.uniqueMonths.map((month) => month.slice(0, 4)))].reverse());
+  let selectedYear = $derived(data.uniqueMonths[0]?.slice(0, 4) ?? "");
+  const yearIndex = $derived(Math.max(0, years.indexOf(selectedYear)));
+  const months = $derived(data.uniqueMonths.filter((month) => month.startsWith(`${selectedYear}-`)));
 </script>
 
 <svelte:head>
@@ -71,23 +81,48 @@
     >
   </h2>
 
-  <!-- Month Pagination Controls -->
-  <nav class="month-tabs" aria-label="Filter diary entries by month">
-    {#each data.uniqueMonths as bucket (bucket)}
-      <button
-        type="button"
-        class="month-tab"
-        class:active={bucket === selectedMonth}
-        onclick={() => (selectedMonth = bucket)}
-      >
-        {bucket} 『{data.filmsByMonth[bucket]?.length ?? 0}』
-      </button>
-    {/each}
-  </nav>
+  {#if years.length}
+    <div class="year-selector">
+      <div class="year-heading">
+        <label for="diary-year">Diary year</label>
+        <output for="diary-year">{selectedYear}</output>
+      </div>
+      <div class="year-scroll">
+        <div class="year-track" style:min-width={`${Math.max(100, years.length * 70)}px`}>
+          <input
+            id="diary-year"
+            type="range"
+            min="0"
+            max={years.length - 1}
+            step="1"
+            value={yearIndex}
+            aria-valuetext={selectedYear}
+            oninput={(event) => (selectedYear = years[Number(event.currentTarget.value)])}
+          />
+          <div class="year-labels" aria-label="Choose diary year">
+            {#each years as year (year)}
+              <button
+                type="button"
+                class:active={year === selectedYear}
+                aria-pressed={year === selectedYear}
+                onclick={() => (selectedYear = year)}
+              >{year}</button>
+            {/each}
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <!-- Active Month Film List -->
+    {#key selectedYear}
+      <div class="diary-months">
+        {#each months as bucket, index (bucket)}
+          <details class="diary-month" open={index === 0}>
+            <summary>
+              <span>{monthLabel(bucket)}</span>
+              <span class="month-count">{data.filmsByMonth[bucket].length} {data.filmsByMonth[bucket].length === 1 ? "film" : "films"}</span>
+            </summary>
   <ul class="minimal-list" role="list">
-    {#each filteredFilms as film (film.link + film.watchedDate)}
+    {#each data.filmsByMonth[bucket] as film (film.link + film.watchedDate)}
       <li>
         <a
           href={film.link}
@@ -148,6 +183,13 @@
       </li>
     {/each}
   </ul>
+          </details>
+        {/each}
+      </div>
+    {/key}
+  {:else}
+    <p>No dated diary entries yet.</p>
+  {/if}
 </section>
 
 <style>
@@ -212,43 +254,102 @@
     margin-top: var(--space-4);
   }
 
-  /* Month Tabs (adapted from .year-tabs / .year-tab) */
-  .month-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    width: fit-content;
-    max-width: 100%;
-    margin-inline: auto;
+  .year-selector {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
   }
 
-  .month-tab {
-    font-family: var(
-      --font-mono,
-      ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace
-    );
-    background: transparent;
-    border: 0.5px solid #ccc;
-    border-radius: 4px;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.85rem;
-    color: var(--color-text);
+  .year-heading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-text-dim);
+    margin-bottom: 0.65rem;
+  }
+
+  .year-heading output {
+    color: var(--color-highlight-bright);
+  }
+
+  .year-scroll {
+    overflow-x: auto;
+  }
+
+  .year-track {
+    width: 100%;
+    padding: 0 0.5rem 0.3rem;
+    box-sizing: border-box;
+  }
+
+  .year-track input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    accent-color: var(--color-highlight-bright);
     cursor: pointer;
   }
 
-  .month-tab:hover {
-    border-color: #888;
-    color: var(--color-text);
+  .year-labels {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.25rem -0.5rem 0;
   }
 
-  .month-tab.active {
-    border-color: #f9b923;
-    color: var(--color-text);
-    font-weight: 500;
+  .year-labels button {
+    padding: 0.3rem 0.5rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .year-labels button:hover,
+  .year-labels button.active {
+    color: var(--color-highlight-bright);
+  }
+
+  .year-track input:focus-visible,
+  .year-labels button:focus-visible {
+    outline: 2px solid var(--color-highlight-bright);
+    outline-offset: 3px;
+  }
+
+  .diary-month {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .diary-month summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    cursor: pointer;
+    font-family: var(--font-mono, monospace);
+  }
+
+  .diary-month summary::before {
+    content: "+";
+    color: var(--color-highlight-bright);
+  }
+
+  .diary-month[open] summary::before {
+    content: "−";
+  }
+
+  .diary-month summary span:first-child {
+    margin-right: auto;
+  }
+
+  .month-count {
+    color: var(--color-text-dim);
+    font-size: 0.8rem;
+  }
+
+  .diary-month .minimal-list {
+    padding-block: 0.75rem 1.25rem;
   }
 
   /* Minimal Film List (adapted from .minimal-list & .book-*) */

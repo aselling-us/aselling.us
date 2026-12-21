@@ -12,3 +12,6 @@ export function formatDate(input: Date | string): string {
     timeZone: "UTC",
   });
 }
+export function formatDateForInput(date: string | Date): string {
+  return new Date(date).toISOString().split("T")[0];
+}
