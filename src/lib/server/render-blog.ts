@@ -1,5 +1,5 @@
 import { highlightExtension } from "#lib/highlight-helper.ts";
-import { Marked } from "marked";
+import { Marked, type TokenizerAndRendererExtension } from "marked";
 import markedFootnote from "marked-footnote";
 
 export interface TocEntry {
@@ -14,8 +14,28 @@ export function renderBlogPost(
   draft: boolean,
 ) {
   const toc: TocEntry[] = [];
-  const renderer: Marked = new Marked(markedFootnote(), {
-    extensions: [highlightExtension],
+  const headingIds = new Map<string, string>();
+  const normalizeHeading = (heading: string) => heading.trim().replace(/\s+/g, " ").toLowerCase();
+  const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[character]!);
+  const headingLink: TokenizerAndRendererExtension = {
+    name: "headingWikiLink",
+    level: "inline",
+    start(src) { return src.indexOf("[[#") < 0 ? undefined : src.indexOf("[[#"); },
+    tokenizer(src) {
+      const match = /^\[\[#([^\]\n]+)\]\]/.exec(src);
+      if (match) return { type: "headingWikiLink", raw: match[0], text: match[1] };
+    },
+    renderer(token) {
+      const [target, ...alias] = token.text.split("|");
+      const id = headingIds.get(normalizeHeading(target));
+      return id ? `<a href="#${id}">${escapeHtml(alias.join("|") || target)}</a>` : escapeHtml(token.raw);
+    },
+  };
+  let renderer: Marked;
+  const createRenderer = () => new Marked(markedFootnote(), {
+    extensions: [highlightExtension, headingLink],
     gfm: true,
     breaks: true,
     renderer: {
@@ -65,6 +85,15 @@ export function renderBlogPost(
     },
   });
 
+  // First collect headings so links can point forward without relying on section order.
+  renderer = createRenderer();
+  renderer.parse(body, { async: false });
+  for (const heading of toc) {
+    const key = normalizeHeading(heading.text);
+    if (!headingIds.has(key)) headingIds.set(key, heading.id);
+  }
+  toc.length = 0;
+  renderer = createRenderer();
   const bodyHtml = renderer.parse(body, { async: false });
   return { bodyHtml, toc };
 }

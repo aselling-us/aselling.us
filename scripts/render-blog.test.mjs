@@ -21,6 +21,17 @@ describe("blog table of contents", () => {
     expect(bodyHtml).toContain('<a href="https://example.com">section</a>');
   });
 
+  it("resolves Obsidian heading links, including forward references and aliases", () => {
+    const body = "See [[#1 Quote]] and [[#1 Quote|the quote]].\n\n# Other\n\n# 1 Quote\n\n`[[#1 Quote]]`\n\n[[#Missing]]";
+    for (const draft of [false, true]) {
+      const { bodyHtml } = renderBlogPost(body, {}, draft);
+      expect(bodyHtml).toContain('<a href="#post-section-2">1 Quote</a>');
+      expect(bodyHtml).toContain('<a href="#post-section-2">the quote</a>');
+      expect(bodyHtml).toContain('<code>[[#1 Quote]]</code>');
+      expect(bodyHtml).toContain('[[#Missing]]');
+    }
+  });
+
   it("preserves draft and published image resolution", () => {
     const images = {
       "/src/content/blog/photo.jpg": "/assets/published.jpg",

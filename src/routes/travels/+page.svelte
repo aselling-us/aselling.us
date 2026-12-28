@@ -98,8 +98,10 @@
       map = L.map("map").setView([44.0582, -121.3153], 5);
 
       L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-        { attribution: "Tiles © Esri" },
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+        },
       ).addTo(map);
 
       leaflet = L;

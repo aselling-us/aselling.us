@@ -54,6 +54,7 @@
 // NOTE: loaded once at dev-server startup — restart `npm run dev` after edits.
 import fs from 'node:fs';
 import path from 'node:path';
+import matter from 'gray-matter';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkFootnoteTitles from './remark-footnote-titles.mjs';
 import remarkFlexibleMarkers from 'remark-flexible-markers';
@@ -273,10 +274,29 @@ export function blogEditHandler({ dir = path.resolve('src/content/blog') } = {})
             : `Cover art for ${stripMarkdown(title)}`
           : undefined;
 
+        const postFile = path.join(postDir, `${slug}.md`);
+        const body = p.body != null ? String(p.body) : fs.existsSync(postFile)
+          ? fs.readFileSync(postFile, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+          : undefined;
+
+        let tags = [];
+        if (p.tags != null) {
+          tags = Array.isArray(p.tags) ? p.tags : String(p.tags).split(',').map((tag) => tag.trim()).filter(Boolean);
+        } else if (fs.existsSync(postFile)) {
+          try {
+            const savedTags = matter(fs.readFileSync(postFile, 'utf8')).data.tags;
+            if (Array.isArray(savedTags)) tags = savedTags;
+          } catch {
+            // Omit tags if the saved frontmatter cannot be parsed.
+          }
+        }
+
         const mailOptions = buildBlogPostMailOptions({
           title,
           url: postUrl,
           preview,
+          body,
+          tags,
           unsubscribe,
           coverUrl,
           coverAlt,

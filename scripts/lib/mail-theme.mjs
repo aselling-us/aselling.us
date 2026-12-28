@@ -8,6 +8,8 @@ import {
   stripMarkdown,
 } from "../../src/lib/inline-markdown.mjs";
 
+import { readingTimeLabel } from "../../src/lib/reading-time.mjs";
+
 export { stripMarkdown };
 
 // The site's public domain, as referenced in outbound email copy.
@@ -243,7 +245,7 @@ ${coverCaptionHtml ? `<p data-role="cover-caption" style="margin:6px 0 0;font-fa
 
   const ctaRow = cta
     ? `<tr><td style="padding:0 40px 36px;">
-<a href="${escapeHtml(cta.href)}" style="display:inline-block;padding:12px 24px;border:1px solid ${t.gold};font-family:${t.fontBody};font-size:14px;font-weight:600;letter-spacing:0.02em;color:${t.goldBright};text-decoration:none;">${escapeHtml(cta.label)}</a>
+<a href="${escapeHtml(cta.href)}" style="display:inline-block;padding:12px 24px;border:1px solid ${t.gold};font-family:${t.fontBody};font-size:14px;font-weight:600;letter-spacing:0.02em;color:${t.goldBright};text-decoration:none;">${escapeHtml(cta.label)}</a>${cta.detail ? `<span style="display:inline-block;margin-left:16px;font-family:${t.fontMono};font-size:11px;color:${t.textDim};">${escapeHtml(cta.detail)}</span>` : ""}
 </td></tr>`
     : "";
 
@@ -285,6 +287,8 @@ export function renderBlogPostEmail({
   title,
   url,
   preview,
+  body,
+  tags = [],
   unsubscribe,
   coverUrl,
   coverAlt,
@@ -292,6 +296,7 @@ export function renderBlogPostEmail({
   logoSrc,
 }) {
   const linkStyle = `color:${EMAIL_THEME.textDim};`;
+  const tagLabels = tags.map((tag) => stripMarkdown(String(tag)).trim()).filter(Boolean);
   return renderEmailCard({
     eyebrow: "03 / writing · new post",
     titleHtml: renderInlineMarkdown(title),
@@ -299,10 +304,19 @@ export function renderBlogPostEmail({
     coverAlt,
     coverCaptionHtml:
       coverUrl && coverCaption ? renderInlineMarkdown(coverCaption) : undefined,
-    bodyHtml: preview
-      ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};">${renderInlineMarkdown(stripTags(preview))}</p>`
-      : "",
-    cta: { href: url, label: "Read the post →" },
+    bodyHtml: [
+      preview
+        ? `<p style="margin:0;font-family:${EMAIL_THEME.fontBody};font-size:15px;line-height:1.6;color:${EMAIL_THEME.textDim};">${renderInlineMarkdown(stripTags(preview))}</p>`
+        : "",
+      tagLabels.length
+        ? `<p style="margin:${preview ? "14px" : "0"} 0 0;font-family:${EMAIL_THEME.fontMono};font-size:11px;line-height:1.6;color:${EMAIL_THEME.goldBright};">${tagLabels.map(escapeHtml).join(" &middot; ")}</p>`
+        : "",
+    ].filter(Boolean).join("\n"),
+    cta: {
+      href: url,
+      label: "Read the post →",
+      detail: body == null ? undefined : ` · ${readingTimeLabel(body)}`,
+    },
     footerHtml: `sent to subscribers of ${SITE_DOMAIN} &middot; <a href="${escapeHtml(rssFeedUrl(url))}" style="${linkStyle}">rss</a> &middot; <a href="${escapeHtml(unsubscribe)}" style="${linkStyle}">unsubscribe</a><br><span style="display:inline-block;margin-top:6px;opacity:0.85;">your email is only used for blog updates and is never shared.</span>`,
     logoSrc,
   });
@@ -326,6 +340,8 @@ export function buildBlogPostMailOptions({
   title,
   url,
   preview,
+  body,
+  tags = [],
   unsubscribe,
   coverUrl,
   coverAlt,
@@ -346,6 +362,7 @@ export function buildBlogPostMailOptions({
       stripMarkdown(title),
       "",
       stripMarkdown(stripTags(preview)),
+      ...(tags.length ? ["", `Tags: ${tags.map((tag) => stripMarkdown(String(tag))).join(", ")}`] : []),
       "",
       `Read it here: ${url}`,
       "",
@@ -356,6 +373,8 @@ export function buildBlogPostMailOptions({
       title,
       url,
       preview,
+      body,
+      tags,
       unsubscribe,
       coverUrl,
       coverAlt,

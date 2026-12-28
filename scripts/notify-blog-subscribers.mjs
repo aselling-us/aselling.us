@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import matter from "gray-matter";
 import {
   buildBlogPostMailOptions,
   buildUnsubscribeUrl,
@@ -147,6 +148,12 @@ function parseFrontmatter(raw) {
     data[key] = parseValue(value);
   }
 
+  try {
+    const tags = matter(raw).data.tags;
+    if (Array.isArray(tags)) data.tags = tags;
+  } catch {
+    // Preserve the existing parser’s behavior if unrelated YAML is invalid.
+  }
   return { data, body: match[2].trim() };
 }
 
@@ -173,11 +180,13 @@ function findCover(file) {
   return filename ? `./${filename}` : "";
 }
 
-function toPost(file, data) {
+function toPost(file, data, body) {
   const slug = path.basename(file, ".md");
   const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
   return {
     file,
+    body,
+    tags: Array.isArray(data.tags) ? data.tags : [],
     slug,
     url: `${siteUrl}/blog/${slug}`,
     title: String(data.title),
@@ -201,7 +210,7 @@ function postFromChange(change) {
   const shouldSend = all || explicitFiles.length > 0 || !wasPublishable;
   if (!shouldSend) return undefined;
 
-  return toPost(change.currentPath, current.data);
+  return toPost(change.currentPath, current.data, current.body);
 }
 
 function splitRecipients(value) {
@@ -251,6 +260,8 @@ function renderPostEmailHtml(post, preview, unsubscribe, coverUrl, logoSrc) {
     title: post.title,
     url: post.url,
     preview,
+    body: post.body,
+    tags: post.tags,
     unsubscribe,
     coverUrl,
     coverAlt: coverUrl ? coverAlt(post) : undefined,
@@ -284,6 +295,8 @@ function mailForPost(post, recipient) {
     title: post.title,
     url: post.url,
     preview,
+    body: post.body,
+    tags: post.tags,
     unsubscribe,
     coverUrl,
     coverAlt: coverUrl ? coverAlt(post) : undefined,
@@ -314,7 +327,7 @@ if (previewMode) {
     }
 
     // Deliberately skips isPublishable() — previewing a draft is the point.
-    const post = toPost(file, parsed.data);
+    const post = toPost(file, parsed.data, parsed.body);
     const unsubscribe = buildUnsubscribeUrl("preview@example.com");
     const preview =
       post.description ||

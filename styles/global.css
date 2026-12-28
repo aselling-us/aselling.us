@@ -168,6 +168,11 @@ p i {
   color: var(--color-highlight-bright); /* Replace with your desired color */
 }
 
+ol > li::marker {
+  color: var(--color-highlight-bright);
+  font-family: var(--font-mono);
+}
+
 a {
   color: var(--color-accent-bright);
   text-decoration: none;
@@ -203,6 +208,20 @@ td {
 pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.prose :not(pre) > code {
+  font-family: inherit;
+  font-size: 1em;
+  letter-spacing: inherit;
+  color: var(--color-hairline);
+}
+
+.prose a[href^="/blog/"],
+.prose a[href^="https://aselling.us/blog/"],
+.prose a[href^="https://www.aselling.us/blog/"] {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* keyboard focus visibility -- kept even though nav uses custom states */
