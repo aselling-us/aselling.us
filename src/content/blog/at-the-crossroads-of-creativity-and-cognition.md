@@ -4,7 +4,7 @@ date: 2026-11-06
 coverCaption: "Thomas Cole's *The Consummation*, from the series *The Course of the Empire*, *circa 1836*."
 cover: ./at-the-crossroads-of-creativity-and-cognition-cover.jpg
 description: "Why would a Software Engineer cancel their Claude Code subscription? Can creativity without modernized digital tools create the ability to fall in love with life? Thoughts on these ideas below."
-tags: ["digital-minimalism", "AI", "psychology", "creativity"]
+tags: ["digital minimalism", "AI", "psychology", "creativity"]
 ---
 
 In a fit of fury and rage, in union with some serene overthinking and the reflection, I took an action that seemed a bit crazy, at least within my field of software development. After much deliberation, inner conflicts, and anger at the state of my field, I cancelled my Claude Code subscription.

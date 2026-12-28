@@ -1,7 +1,7 @@
 ---
 title: "On *Slow Technology* and Intentionality"
 date: 2026-07-26
-tags: ["digital-minimalism", "music", "film"]
+tags: ["digital minimalism", "music", "film"]
 coverCaption: "Source: https://www.pinterest.com/pin/385339311872734012/"
 cover: ./on-slow-technology-cover.jpg
 description: "Is New Always Better? Maybe not when it comes to recent technology. Read below for more."

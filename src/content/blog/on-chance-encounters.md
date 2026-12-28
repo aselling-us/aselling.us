@@ -4,7 +4,7 @@ draft: false
 date: 2026-08-23
 coverCaption: "August 23, 2026"
 description: "The book was left half-finished, and in some sense, I have no regrets. Read more for thoughts on conversing with strangers."
-tags: ["life", "humanity and the world around us"]
+tags: ["humanity and the world around us"]
 ---
 
 Today was quite a beautiful Sunday in San Luis Obispo. I had a coffee (Lion's Mane Mocha from the _Tiny Cafe_) and journal in hand ready to work on some individual reflection. Out of spontaneity, I chose to go do a "reading push" on Cal Newport's _A World Without Email_ downtown. In hopes to complete it by the end of August, I located a nice seated spot with bustling people around near some flowing water and a pleasant park.
