@@ -1,7 +1,85 @@
 {
-  "fetchedAt": "10:05:35 PM",
+  "fetchedAt": "7:52:06 PM",
   "username": "aselling",
   "films": [
+    {
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "link": "https://letterboxd.com/aselling/film/dune-part-three/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/0/5/7/4/6/1/p/dT1vhjFtfE1IZTwYK9sUBicXuXd-0-600-0-900-crop.jpg?v=15d0577436",
+      "liked": true,
+      "rewatch": false,
+      "watchedDate": "2026-12-26",
+      "id": 1170608,
+      "directors": [
+        "Denis Villeneuve"
+      ]
+    },
+    {
+      "title": "Punch-Drunk Love",
+      "year": 2002,
+      "link": "https://letterboxd.com/aselling/film/punch-drunk-love/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/4/7/9/1/4/p/4oL7p41uALsm1mNV6ead5ambzDP-0-600-0-900-crop.jpg?v=dbb283978c",
+      "liked": true,
+      "rewatch": false,
+      "watchedDate": "2026-12-25",
+      "id": 8051,
+      "directors": [
+        "Paul Thomas Anderson"
+      ]
+    },
+    {
+      "title": "Verity",
+      "year": 2026,
+      "link": "https://letterboxd.com/aselling/film/verity-2026/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/1/6/7/1/5/1/p/o1d1lbMyObnvzzEwjJUQ5nWdfWU-0-600-0-900-crop.jpg?v=8780b75c5e",
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-12-24",
+      "id": 1283515,
+      "directors": [
+        "Michael Showalter"
+      ]
+    },
+    {
+      "title": "The Perks of Being a Wallflower",
+      "year": 2012,
+      "link": "https://letterboxd.com/aselling/film/the-perks-of-being-a-wallflower/1/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/7/1/3/3/8/p/bGFCavYtMH3kJxLuCYfPSW4AmTB-0-600-0-900-crop.jpg?v=f584a87fae",
+      "liked": true,
+      "rewatch": true,
+      "watchedDate": "2026-12-24",
+      "id": 84892,
+      "directors": [
+        "Stephen Chbosky"
+      ]
+    },
+    {
+      "title": "Good Fortune",
+      "year": 2025,
+      "link": "https://letterboxd.com/aselling/film/good-fortune-2025/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/0/0/5/0/1/8/p/A4PGJ8WRy02rVaBiQKmbb53Bntr-0-600-0-900-crop.jpg?v=c69d757d8a",
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-12-22",
+      "id": 1114967,
+      "directors": [
+        "Aziz Ansari"
+      ]
+    },
+    {
+      "title": "(500) Days of Summer",
+      "year": 2009,
+      "link": "https://letterboxd.com/aselling/film/500-days-of-summer/9/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/3/9/3/5/0/p/tZkDNGHTpZ9EOhmXjgOCsEaIyhG-0-600-0-900-crop.jpg?v=a54f91f624",
+      "liked": true,
+      "rewatch": true,
+      "watchedDate": "2026-12-21",
+      "id": 19913,
+      "directors": [
+        "Marc Webb"
+      ]
+    },
     {
       "title": "Dune: Part Two",
       "year": 2024,
@@ -1214,7 +1292,7 @@
       "title": "The Odyssey",
       "year": 2026,
       "link": "https://boxd.it/fmTxTL",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/2/5/5/3/9/4/p/wzKVPug0hNwTcoZhra9iSjwOc65-0-600-0-900-crop.jpg?v=f5022f0ea9",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c",
       "liked": false,
       "rewatch": true,
       "watchedDate": "2026-07-21",
@@ -1303,7 +1381,7 @@
       "title": "The Odyssey",
       "year": 2026,
       "link": "https://boxd.it/fhc3AD",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/2/5/5/3/9/4/p/kyeasZIPTBiaq7mzZlWvGiSBu9M-0-600-0-900-crop.jpg?v=d7e2bf505c",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c",
       "liked": false,
       "rewatch": false,
       "watchedDate": "2026-07-16",

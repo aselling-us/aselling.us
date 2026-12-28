@@ -12,5 +12,6 @@ images:
 detail: >-
   5 Seconds of Summer, Pierce The Veil. Alanis Morissette, The Strokes, The
   Neighbourhood
+endDate: '2027-03-01'
 ---
 

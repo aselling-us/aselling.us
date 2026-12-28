@@ -1,6 +1,7 @@
 // TODO
 
 import { COVER_EXTENSIONS } from "#lib/server/posts.js";
+import { saveBodyImages } from "#lib/server/body-images.ts";
 import { slugify } from "#lib/slugify.js";
 import { dev } from "$app/env";
 import { error, fail, type Action } from "@sveltejs/kit";
@@ -158,26 +159,6 @@ export async function prepareBodyImageMove(
 
   return copiedPaths;
 }
-export async function saveBodyImage(formData: FormData, targetDir: string) {
-  const image = formData.get("bodyImage");
-
-  if (!(image instanceof File) || image.size === 0) return;
-
-  const filename = path.basename(image.name);
-  const extension = path.extname(filename).slice(1).toLowerCase();
-
-  if (
-    !COVER_EXTENSIONS.includes(extension as (typeof COVER_EXTENSIONS)[number])
-  ) {
-    throw new Error(`Unsupported image extension: .${extension}`);
-  }
-
-  await writeFile(
-    path.join(targetDir, filename),
-    Buffer.from(await image.arrayBuffer()),
-    { flag: "wx" },
-  );
-}
 export function buildMarkdown(data: {
   title: string;
   draft: boolean;
@@ -258,7 +239,7 @@ export const createPost: Action = async ({ request }) => {
 
   try {
     await syncCoverImage({ coverFile, targetDir, newSlug: slug });
-    await saveBodyImage(formData, targetDir);
+    await saveBodyImages(formData, targetDir, COVER_EXTENSIONS);
     await writeFile(
       `${targetDir}/${slug}.md`,
       buildMarkdown({
@@ -317,7 +298,7 @@ export const updatePost: Action = async ({ request }) => {
     const notify = originalDraft
       ? formData.get("notify") === "on"
       : oldPost.data.notify !== false && oldPost.data.email !== false;
-    await saveBodyImage(formData, targetDir);
+    await saveBodyImages(formData, targetDir, COVER_EXTENSIONS);
     const oldImagePaths = await prepareBodyImageMove(
       body,
       oldDir,

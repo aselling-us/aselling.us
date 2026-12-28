@@ -4,8 +4,8 @@ draft: false
 notify: true
 date: 2026-11-28
 coverCaption: "Confetti, finding the order in the chaos! Photo Credit: me. 5 Seconds of Summer's *The 5 Seconds of Summer Show*, 23 August 2023."
-description: 'Abraham Lincoln is famously quoted with the quote, "A house divided against itself, cannot stand... It will become all one thing or all the other." (also derived from biblical texts). Why, then, does this tension between duality exist so prevalently?'
-tags: ["order", "chaos", "life", "humanity-and-the-world-around-us"]
+description: "Abraham Lincoln is famously quoted with the quote, \"A house divided against itself, cannot stand... It will become all one thing or all the other.\" (also derived from biblical texts). Why, then, does this tension between duality exist so prevalently?"
+tags: ["order", "chaos", "life", "humanity and the world around us"]
 ---
 
 There exists a tension within me that incessantly swings akin to a pendulum. There is polarity to one extreme, others, the extreme opposite. We are expected to fit into conformity but, truly, there is no normal. The flow of existence fluctuates from chaos and randomness to order and balance, and, in doing so, reveals a chaos among the order and order among the chaos. Its as if a turmoil exists without explanation, and the calm after the tornado is one of a fractured chasm.

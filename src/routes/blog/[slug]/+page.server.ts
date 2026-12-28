@@ -1,48 +1,18 @@
+import { renderBlogPost } from "#lib/server/render-blog.ts";
 // import type { PageLoad } from "./$types";
 
 // export const load: PageLoad = async () => ({ posts: getPosts() });
 
-import { highlightExtension } from "#lib/highlight-helper.ts";
 import { error } from "@sveltejs/kit";
-import { marked } from "marked";
-import markedFootnote from "marked-footnote";
 
 import { readingTimeLabel } from "#lib/reading-time.mjs";
 import { getPosts } from "#lib/server/posts.ts";
 import { dev } from "$app/env";
 import type { PageServerLoad } from "./$types";
 const blogImages = import.meta.glob<string>(
-  "/src/content/blog/*.{jpg,jpeg,png,webp,gif,svg}",
+  "/src/content/blog/*.{jpg,jpeg,png,webp,gif,svg,JPG,JPEG,PNG,WEBP,GIF,SVG}",
   { eager: true, query: "?url", import: "default" },
 );
-
-marked.use(markedFootnote(), { extensions: [highlightExtension] });
-marked.use({
-  renderer: {
-    image({ href, title, text }) {
-      let src = href;
-      const isExternalOrRoot = /^(https?:|data:|\/)/i.test(href);
-
-      if (!isExternalOrRoot) {
-        const filename = href.replace(/^\.\//, "");
-        const assetUrl = blogImages[`/src/content/blog/${filename}`];
-        if (assetUrl) {
-          src = assetUrl;
-        }
-      }
-      if (title) {
-        return `<figure class="post-figure">
-          <img src="${src}" alt="${text}" />
-          <figcaption>${marked.parseInline(title)}</figcaption>
-        </figure>`;
-      }
-
-      return `<img src="${src}" alt="${text}" />`;
-    },
-  },
-  gfm: true,
-  breaks: true,
-});
 
 // goal: convert current slug to current tags, and then get all posts with same / similar tags. if none match / repeated, pick at random
 function getRelatedPosts(currentSlug: string) {
@@ -74,7 +44,7 @@ export const load: PageServerLoad = ({ params }) => {
   return {
     post: {
       ...rest,
-      bodyHtml: marked.parse(body, { async: false }),
+      ...renderBlogPost(body, blogImages, false),
       minutes: readingTimeLabel(body),
     },
     related: getRelatedPosts(params.slug),

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PostContents from "#lib/components/PostContents.svelte";
   import { renderInlineMarkdown } from "#lib/inline-markdown.mjs";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
   import { slugify } from "#lib/slugify.ts";
@@ -20,6 +21,8 @@
   {/if}
 </svelte:head>
 
+<div class="post-layout" class:has-contents={post.toc.length > 0}>
+  <PostContents entries={post.toc} />
 <article class="post">
   <span class="mono-label reading-time">
     {post.date.toLocaleDateString("en-US", {
@@ -54,6 +57,7 @@
 
   <div class="prose">{@html post.bodyHtml}</div>
 </article>
+</div>
 
 {#if related?.length}
   <section class="related-post">
@@ -79,7 +83,27 @@
 {/if}
 
 <style>
+  .post-layout {
+    max-width: 68ch;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 1024px) {
+    .post-layout {
+      max-width: 85ch;
+    }
+
+    .post-layout.has-contents {
+      max-width: none;
+      display: grid;
+      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
   .post {
+    min-width: 0;
     max-width: 68ch;
     margin: 0 auto;
   }
@@ -126,7 +150,7 @@
     margin: var(--space-3) auto;
   }
   .prose :global(figure img) {
-    margin: 0;
+    margin: 0 auto;
   }
   .prose :global(figcaption) {
     margin-top: 0.4rem;

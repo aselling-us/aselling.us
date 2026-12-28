@@ -23,6 +23,8 @@
   let diffDialog = $state<HTMLDialogElement>(undefined!);
   let bodyInput = $state<HTMLTextAreaElement>(undefined!);
   let imageInput = $state<HTMLInputElement>(undefined!);
+  let pendingImages = $state<File[]>([]);
+  let imageError = $state("");
   let diffHtml = $state("");
   let filenameChange = $state("");
   let metadataChanges = $state<
@@ -120,6 +122,8 @@
     editingPost;
     removeCover = false;
     content = editingPost?.body ?? "";
+    pendingImages = [];
+    imageError = "";
   });
 
   async function makeBold() {
@@ -185,12 +189,31 @@
   }
   
   async function insertImage() {
-    const file = imageInput.files?.[0];
-    if (!file) return;
+    const files = Array.from(imageInput.files ?? []);
+    imageInput.value = "";
+    if (!files.length) return;
+
+    const selected: File[] = [];
+    const duplicates: string[] = [];
+    for (const file of files) {
+      const existing = [...pendingImages, ...selected].find((image) => image.name === file.name);
+      if (existing && (existing.size !== file.size || existing.lastModified !== file.lastModified)) {
+        duplicates.push(file.name);
+      } else {
+        selected.push(file);
+        if (!existing) pendingImages = [...pendingImages, file];
+      }
+    }
+    imageError = duplicates.length
+      ? `Different images cannot share a filename: ${duplicates.join(", ")}`
+      : "";
+    if (!selected.length) return;
 
     const start = bodyInput.selectionStart;
     const end = bodyInput.selectionEnd;
-    const markdown = `![${file.name}](./${encodeURIComponent(file.name)})`;
+    const markdown = selected
+      .map((file) => `![${file.name}](./${encodeURIComponent(file.name)})`)
+      .join("\n\n");
 
     content = content.slice(0, start) + markdown + content.slice(end);
 
@@ -219,6 +242,7 @@
         action={editingPost ? "?/updatePost" : "?/createPost"}
         enctype="multipart/form-data"
         use:enhance={({ formData, submitter }) => {
+          for (const image of pendingImages) formData.append("bodyImage", image);
           // Capture these before editingPost is cleared.
           const wasDraft = editingPost?.draft === true;
           const originalSlug = editingPost?.slug;
@@ -229,6 +253,8 @@
 
           return async ({ result, update }) => {
             if (result.type === "success") {
+              pendingImages = [];
+              imageError = "";
               popover?.hidePopover();
               editingPost = null;
 
@@ -422,12 +448,18 @@
           <input
             bind:this={imageInput}
             type="file"
-            name="bodyImage"
             accept="image/*"
+            multiple
             hidden
             onchange={insertImage}
           />
         </div>
+
+        {#if imageError}
+          <p role="alert">{imageError}</p>
+        {/if}
+
+        <small>Set an image width in pixels with <code>![Alt text|300](./image.png)</code>.</small>
 
         <label class="required-label form-body">
           <textarea

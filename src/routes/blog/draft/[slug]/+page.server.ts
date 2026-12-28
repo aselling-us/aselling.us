@@ -1,23 +1,21 @@
+import { renderBlogPost } from "#lib/server/render-blog.ts";
 // import type { PageLoad } from "./$types";
 
 // export const load: PageLoad = async () => ({ posts: getPosts() });
 
-import { highlightExtension } from "#lib/highlight-helper.ts";
 import { readingTimeLabel } from "#lib/reading-time.mjs";
 import { deletePost, updatePost } from "#lib/server/post-actions.ts";
 import { getPosts } from "#lib/server/posts.ts";
 import { dev } from "$app/env";
 import { error } from "@sveltejs/kit";
-import { marked } from "marked";
-import markedFootnote from "marked-footnote";
 import type { Actions, PageServerLoad } from "./$types";
 
 export const prerender = false;
 
 const blogImages = import.meta.glob<string>(
   [
-    "/src/content/blog/*.{jpg,jpeg,png,webp,gif,svg}",
-    "/src/content/blog/drafts/*.{jpg,jpeg,png,webp,gif,svg}",
+    "/src/content/blog/*.{jpg,jpeg,png,webp,gif,svg,JPG,JPEG,PNG,WEBP,GIF,SVG}",
+    "/src/content/blog/drafts/*.{jpg,jpeg,png,webp,gif,svg,JPG,JPEG,PNG,WEBP,GIF,SVG}",
   ],
   { eager: true, query: "?url", import: "default" },
 );
@@ -42,36 +40,6 @@ function getRelatedPosts(currentSlug: string) {
   return relatedPosts;
 }
 
-marked.use(markedFootnote(), { extensions: [highlightExtension] });
-marked.use({
-  renderer: {
-    image({ href, title, text }) {
-      let src = href;
-      const isExternalOrRoot = /^(https?:|data:|\/)/i.test(href);
-
-      if (!isExternalOrRoot) {
-        const filename = href.replace(/^\.\//, "");
-        const assetUrl =
-          blogImages[`/src/content/blog/drafts/${filename}`] ??
-          blogImages[`/src/content/blog/${filename}`];
-        if (assetUrl) {
-          src = assetUrl;
-        }
-      }
-      if (title) {
-        return `<figure class="post-figure">
-          <img src="${src}" alt="${text}" />
-          <figcaption>${marked.parseInline(title)}</figcaption>
-        </figure>`;
-      }
-
-      return `<img src="${src}" alt="${text}" />`;
-    },
-  },
-  gfm: true,
-  breaks: true,
-});
-
 export const load: PageServerLoad = ({ params }) => {
   if (!dev) error(404, "Not found");
 
@@ -83,7 +51,7 @@ export const load: PageServerLoad = ({ params }) => {
     post: {
       ...rest,
       body,
-      bodyHtml: marked.parse(body, { async: false }),
+      ...renderBlogPost(body, blogImages, true),
       minutes: readingTimeLabel(body),
     },
     related: getRelatedPosts(params.slug),
