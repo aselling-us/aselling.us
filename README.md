@@ -15,11 +15,17 @@ Personal site built with [Astro](https://astro.build), deployed to GitHub Pages.
 - `npm run preview` — serve the built site
 - `npx playwright test` — end-to-end tests (builds the site and serves it before running)
 - `npm run test:unit` — unit tests for `scripts/`; `cd worker && npm test` for the subscribe Worker's own suite
-- `npm run spellcheck` — print out mispelled or unrecognized words
+- `npm run spellcheck` — print out misspelled or unrecognized words
 - `npm run spellecheck:add-words` — add all unrecognized words to internal dictionary
 
-To email myself a test blog announcement:
+To email yourself a test announcement for a draft or published post:
 
-MAIL_SUBSCRIBERS="arjan.ellingson@gmail.com" WORKER_URL="" \
+```sh
 node --env-file=.env scripts/notify-blog-subscribers.mjs \
-src/content/blog/[SLUG].md
+  --test-to me@gmail.com src/content/blog/drafts/[SLUG].md
+```
+
+Test mode sends only to the address supplied, ignores the subscriber lists,
+and marks the subject `[TEST]`. The email's post link points to the published
+URL, so it will not work until the draft is published. Add `--dry-run` to check
+which post and recipient would be used without sending an email.

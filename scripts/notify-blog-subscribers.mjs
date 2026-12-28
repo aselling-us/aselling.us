@@ -23,6 +23,8 @@ const args = process.argv.slice(2);
 const dryRun = takeFlag("--dry-run");
 const all = takeFlag("--all");
 const previewMode = takeFlag("--preview");
+const testMode = args.includes("--test-to");
+const testRecipient = takeOption("--test-to");
 const since = takeOption("--since");
 const head = takeOption("--head") ?? "HEAD";
 const explicitFiles = args.filter((arg) => !arg.startsWith("-"));
@@ -220,6 +222,19 @@ function splitRecipients(value) {
     .filter(Boolean);
 }
 
+if (testMode) {
+  if (
+    !testRecipient ||
+    !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(testRecipient) ||
+    explicitFiles.length !== 1 ||
+    !explicitFiles[0].endsWith(".md") ||
+    previewMode || all || since
+  ) {
+    console.error("Usage: node scripts/notify-blog-subscribers.mjs --test-to <one-email-address> [--dry-run] <post.md>");
+    process.exit(1);
+  }
+}
+
 // Self-serve signups (via the Cloudflare Worker subscribe form) are additive
 // to the manually-managed MAIL_SUBSCRIBERS secret. If the Worker is
 // unreachable or unconfigured, fall back to just the manual list rather than
@@ -363,7 +378,17 @@ const changes =
       ? allBlogFiles()
       : changedBlogFiles(since, head);
 
-const posts = changes.map(postFromChange).filter(Boolean);
+const posts = testMode
+  ? changes.flatMap((change) => {
+      const post = parseFrontmatter(readCurrent(change.currentPath));
+      if (!post?.data?.title) {
+        console.error(`Cannot read a titled post from ${change.currentPath}.`);
+        process.exitCode = 1;
+        return [];
+      }
+      return [toPost(change.currentPath, post.data, post.body)];
+    })
+  : changes.map(postFromChange).filter(Boolean);
 
 if (posts.length === 0) {
   console.log("No newly published blog posts to email.");
@@ -375,11 +400,15 @@ for (const post of posts) {
   console.log(`- ${post.title} (${post.file})`);
 }
 
-const manualSubscribers = splitRecipients(process.env.MAIL_SUBSCRIBERS);
-const workerSubscribers = await fetchWorkerSubscribers();
-const subscribers = [...new Set([...manualSubscribers, ...workerSubscribers])];
+const manualSubscribers = testMode ? [] : splitRecipients(process.env.MAIL_SUBSCRIBERS);
+const workerSubscribers = testMode ? [] : await fetchWorkerSubscribers();
+const subscribers = testMode
+  ? [testRecipient]
+  : [...new Set([...manualSubscribers, ...workerSubscribers])];
 
-console.log(
+if (testMode) {
+  console.log(`Test mode: sending only to ${maskEmail(testRecipient)}.`);
+} else console.log(
   `Subscribers (${subscribers.length}): ${subscribers.length ? subscribers.map(maskEmail).join(", ") : "(none)"} ` +
     `[${manualSubscribers.length} manual via MAIL_SUBSCRIBERS, ${workerSubscribers.length} self-serve via Worker]`,
 );
@@ -417,7 +446,9 @@ async function sendPostToRecipients(post, recipients) {
     while (nextIndex < recipients.length) {
       const recipient = recipients[nextIndex++];
       try {
-        const info = await transporter.sendMail(mailForPost(post, recipient));
+        const message = mailForPost(post, recipient);
+        if (testMode) message.subject = `[TEST] ${message.subject}`;
+        const info = await transporter.sendMail(message);
         if (info.rejected?.filter(Boolean).length > 0) rejected.push(recipient);
         else accepted.push(recipient);
       } catch (err) {
