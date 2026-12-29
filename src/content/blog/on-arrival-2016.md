@@ -1,11 +1,11 @@
 ---
-title: "On *Arrival (2016)*"
-date: 2026-07-14
-tags: ["film", "linguistics", "existentialism"]
-description: "My thoughts on the sci-fi film and its relevance to our current world"
-coverCaption: "Scene from *Arrival* depicting the orb-like ship. Source: TMDB"
-cover: ./on-arrival-2016-cover.jpg
+title: "On *Arrival* (2016)"
 draft: false
+notify: true
+date: 2026-07-14
+coverCaption: "Scene from *Arrival* depicting the orb-like ship. Source: TMDB"
+description: "My thoughts on the sci-fi film and its relevance to our current world"
+tags: ["film", "linguistics", "existentialism"]
 ---
 
 I had the absolute pleasure of watching a showing of _Arrival (2016, dir. Denis Villeneuve)_ at the Palm Theatre in downtown SLO a few nights ago.
