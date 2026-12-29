@@ -37,6 +37,7 @@ const highlightExtension: TokenizerAndRendererExtension = {
 marked.use({ extensions: [highlightExtension], gfm: true, breaks: true });
 
 export const load: PageServerLoad = () => ({
+  asOf: new Date(),
   roles: getCareerCollection().map((r) => ({
     ...r,
     html: marked.parse(r.content, { async: false }),

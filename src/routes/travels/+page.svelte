@@ -5,10 +5,23 @@
   import PlaceCard from "../../components/PlaceCard.svelte";
   import PlaceEditor from "../../components/PlaceEditor.svelte";
   import { placeColors, type Place } from "../../lib/types";
+  import { groupMapPlaces, ringOffset } from "../../lib/place-map-layout";
 
   let { data } = $props();
   let map = $state.raw<import("leaflet").Map>();
   let leaflet = $state.raw<typeof import("leaflet")>();
+  const markerBySlug = new Map<string, import("leaflet").CircleMarker>();
+
+  function focusPlaceOnMap(place: Place & { mapCoords?: [number, number] }) {
+    const marker = markerBySlug.get(place.slug);
+    if (!map || !marker || !place.mapCoords) return;
+    const mapElement = document.getElementById("map");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    mapElement?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    mapElement?.focus({ preventScroll: true });
+    map.setView(place.mapCoords, Math.max(map.getZoom(), 13), { animate: false });
+    marker.openPopup();
+  }
 
   let popover = $state<HTMLElement | null>(null);
   let imageIndexes = $state<Record<string, number>>({});
@@ -117,14 +130,18 @@
   $effect(() => {
     if (!map || !leaflet) return;
     const L = leaflet;
-    const markers = L.layerGroup().addTo(map);
+    const currentMap = map;
+    const markers = L.layerGroup().addTo(currentMap);
     const mountedCards: ReturnType<typeof mount>[] = [];
+    const mapGroups = groupMapPlaces(data.places as (Place & { mapCoords?: [number, number] })[]);
+    markerBySlug.clear();
     for (const place of data.places) {
       if (!place.mapCoords) continue;
       const popup = document.createElement("div");
       const marker = L.circleMarker(place.mapCoords, { color: placeColors[place.kind],   radius: 6  })
         .addTo(markers)
         .bindPopup(popup, { maxWidth: 340, minWidth: 260, maxHeight: 480, className: "place-map-popup" });
+      markerBySlug.set(place.slug, marker);
       let mounted = false;
       marker.on("popupopen", () => {
         if (mounted) return;
@@ -152,7 +169,22 @@
         });
       }
     }
+    function positionMarkers() {
+      for (const group of mapGroups) {
+        const center = group[0].mapCoords;
+        if (!center) continue;
+        const origin = currentMap.project(center);
+        group.forEach((place, index) => {
+          const [x, y] = ringOffset(index, group.length);
+          markerBySlug.get(place.slug)?.setLatLng(currentMap.unproject(origin.add([x, y])));
+        });
+      }
+    }
+    positionMarkers();
+    currentMap.on("zoomend", positionMarkers);
     return () => {
+      currentMap.off("zoomend", positionMarkers);
+      markerBySlug.clear();
       markers.remove();
       for (const card of mountedCards) void unmount(card);
     };
@@ -179,12 +211,12 @@
   <PlaceEditor bind:popover bind:editingPlace placeId={editorPlaceId} />
 {/if}
 
-<div id="map"></div>
+<div id="map" tabindex="-1" aria-label="Places map"></div>
 
 <ul class="places-list">
   {#each data.places as place (place.slug)}
     <li>
-      <PlaceCard {place} {getIndex} getCountdown={countdown} onMove={moveImage} onView={openLightbox} onEdit={openEditPlace} />
+      <PlaceCard {place} {getIndex} getCountdown={countdown} onMove={moveImage} onView={openLightbox} onEdit={openEditPlace} onLocate={focusPlaceOnMap} mapReady={!!map && !!leaflet} />
     </li>
   {/each}
 </ul>

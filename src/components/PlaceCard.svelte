@@ -2,16 +2,18 @@
   import { formatDate } from "#lib/date-helper.ts";
   import { placeColors, type Place } from "#lib/types.ts";
   import { dev } from "$app/env";
-  import { CircleArrowLeft, CircleArrowRight } from "@lucide/svelte";
+  import { CircleArrowLeft, CircleArrowRight, MapPin } from "@lucide/svelte";
 
-  type CardPlace = Place & { notesPreview: string };
-  let { place, getIndex, getCountdown, onMove, onView, onEdit, popup = false }: {
+  type CardPlace = Place & { notesPreview: string; mapCoords?: [number, number] };
+  let { place, getIndex, getCountdown, onMove, onView, onEdit, onLocate, mapReady = false, popup = false }: {
     place: CardPlace;
     getIndex: (slug: string) => number;
     getCountdown: (date: string, kind: Place["kind"]) => string | null;
     onMove: (slug: string, count: number, step: number) => void;
     onView: (place: Place) => void;
     onEdit: (place: Place) => void;
+    onLocate?: (place: CardPlace) => void;
+    mapReady?: boolean;
     popup?: boolean;
   } = $props();
 </script>
@@ -39,7 +41,14 @@
 
       <div class="place-content">
         <div class="place-meta">
-          <span class="place-kind"><span class="place-dot" aria-hidden="true"></span>{place.kind.replaceAll("-", " ")}</span>
+          <span class="place-kind">
+            <span class="place-dot" aria-hidden="true"></span>{place.kind.replaceAll("-", " ")}
+            {#if !popup && place.mapCoords && onLocate}
+              <button type="button" class="locate-place" aria-label={`Show ${place.name} on the map`} title="Show on map" disabled={!mapReady} onclick={() => onLocate?.(place)}>
+                <MapPin size={20} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            {/if}
+          </span>
           {#if place.date}
             {@const remaining = getCountdown(place.date, place.kind)}
             {#if remaining}<span class="upcoming">Upcoming · {remaining}</span>{/if}
@@ -171,6 +180,9 @@
   }
   :global(html[data-theme="caravaggio"]) .place-kind { color: #cbd5e1; }
   .place-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--place-accent); }
+  .locate-place { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--color-accent-bright); cursor: pointer; }
+  .locate-place:hover { color: var(--color-highlight-bright); }
+  .locate-place:disabled { opacity: 0.5; cursor: default; }
   .upcoming {
     padding: 0.3rem 0.5rem;
     border: 1px solid var(--color-highlight-bright);
@@ -194,7 +206,7 @@
   .place-actions { align-self: flex-end; margin-top: auto; }
   .edit-place { padding: 0.35rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 4px; background: transparent; color: var(--color-text); cursor: pointer; }
   .edit-place:hover { border-color: var(--place-accent); }
-  .slideshow-open:focus-visible, .slideshow-controls button:focus-visible, .edit-place:focus-visible { outline: 2px solid var(--place-accent); outline-offset: 2px; }
+  .slideshow-open:focus-visible, .slideshow-controls button:focus-visible, .edit-place:focus-visible, .locate-place:focus-visible { outline: 2px solid var(--place-accent); outline-offset: 2px; }
 
   .place-card.popup { display: block; border: 0; border-left: 3px solid var(--place-accent); border-radius: 8px; }
   .popup .slideshow { min-height: 0; aspect-ratio: 16 / 10; }

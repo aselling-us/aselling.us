@@ -1,15 +1,25 @@
 <script lang="ts">
   import Quote from "#lib/Quote.svelte";
+  import { formatCareerDuration } from "#lib/career-duration.ts";
   import { WORKER_URL } from "#lib/subscribe-worker.mjs";
   import { dev } from "$app/env";
   import { enhance } from "$app/forms";
+  import { onMount } from "svelte";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
+  let liveAsOf = $state<Date | null>(null);
+  const asOf = $derived(liveAsOf ?? data.asOf);
+
+  onMount(() => {
+    liveAsOf = new Date();
+    const timer = window.setInterval(() => (liveAsOf = new Date()), 60 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  });
 
   let popover = $state<HTMLElement | null>(null);
   const fmt = (d: Date) =>
-    d.toLocaleDateString("en-US", { year: "numeric", month: "short" });
+    d.toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" });
 
   // --- reference request form ---
   // TODO: point this at wherever the old Astro script posted to
@@ -363,6 +373,9 @@
                 {fmt(role.startDate)} – {role.endDate
                   ? fmt(role.endDate)
                   : "Present"}
+                {#if formatCareerDuration(role.startDate, role.endDate ?? asOf)}
+                  · {formatCareerDuration(role.startDate, role.endDate ?? asOf)}
+                {/if}
               </span>
               {#if role.location}<span>{role.location}</span>{/if}
             </div>
