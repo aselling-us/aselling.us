@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatBlogDate } from "#lib/date-helper.ts";
   import PostContents from "#lib/components/PostContents.svelte";
   import { renderInlineMarkdown } from "#lib/inline-markdown.mjs";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
@@ -37,11 +38,7 @@
   <PostContents entries={post.toc} />
 <article class="post">
   <span class="mono-label reading-time">
-    {post.date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    })}{" · "}
+    {formatBlogDate(post.date)}{" · "}
     {post.minutes}
   </span>
   <h1 class="h1writing">{@html marked.parseInline(post.title)}</h1>
@@ -96,11 +93,7 @@
           </span>
         </span>
         <span class="mono-label related-date">
-          {post.date.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
+          {formatBlogDate(post.date)}
         </span>
       </a>
     {/each}

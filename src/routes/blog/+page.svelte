@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatBlogDate } from "#lib/date-helper.ts";
   import Quote from "#lib/Quote.svelte";
   import type { PageData } from "./$types";
   // import { unlink } from "node:fs/promises";
@@ -138,11 +139,7 @@
         >
           <span>{@html marked.parseInline(post.title)}</span>
           <span class="mono-label post-date">
-            {new Date(post.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })}
+            {formatBlogDate(post.date)}
             {" · "}
             {post.minutes}
             {#if post.tags?.length}

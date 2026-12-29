@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatBlogDate } from "#lib/date-helper.ts";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
   import { marked } from "marked";
   import type { PageData } from "./$types";
@@ -24,11 +25,7 @@
         >
           <span>{@html marked.parseInline(post.title)}</span>
           <span class="mono-label post-date">
-            {new Date(post.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })}
+            {formatBlogDate(post.date)}
             {" · "}
             {readingTimeLabel(post.body)}
             {" · "}
