@@ -104,24 +104,56 @@
     }, 1000);
 
     let destroyed = false;
+    let themeObserver: MutationObserver | undefined;
 
     import("leaflet").then((L) => {
       if (destroyed) return;
 
-      map = L.map("map").setView([44.0582, -121.3153], 5);
+      const mapInstance = L.map("map").setView([44.0582, -121.3153], 5);
+      map = mapInstance;
 
-      L.tileLayer(
-        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-        },
-      ).addTo(map);
+      let tileLayer: import("leaflet").TileLayer | undefined;
+      let cityLabels: import("leaflet").TileLayer | undefined;
+      let currentDark: boolean | undefined;
+      function updateMapTheme() {
+        const dark = document.documentElement.dataset.theme === "caravaggio";
+        if (dark === currentDark) return;
+        currentDark = dark;
+        tileLayer?.remove();
+        cityLabels?.remove();
+        cityLabels = undefined;
+        tileLayer = L.tileLayer(
+          dark
+            ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+            : "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          {
+            attribution: dark
+              ? 'Sources: Esri, HERE, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and the GIS User Community'
+              : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+            zIndex: 200,
+          },
+        ).addTo(mapInstance);
+        if (dark) {
+          cityLabels = L.tileLayer(
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+            { maxNativeZoom: 16, zIndex: 201 },
+          ).addTo(mapInstance);
+        }
+      }
+
+      updateMapTheme();
+      themeObserver = new MutationObserver(updateMapTheme);
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
 
       leaflet = L;
     });
 
     return () => {
       destroyed = true;
+      themeObserver?.disconnect();
       map?.remove();
       clearInterval(timer);
     };
