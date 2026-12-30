@@ -662,6 +662,84 @@ function posterLinkKey(link: string): string {
   }
 }
 
+// A key is usable only when it identifies one entry on each side. In
+// particular, do not guess which same-day rewatch owns a custom poster.
+function uniqueIndexes<T>(items: T[], keyFor: (item: T) => string): Map<string, number> {
+  const indexes = new Map<string, number>();
+  const duplicates = new Set<string>();
+  items.forEach((item, index) => {
+    const key = keyFor(item);
+    if (!key || duplicates.has(key)) return;
+    if (indexes.has(key)) {
+      indexes.delete(key);
+      duplicates.add(key);
+    } else {
+      indexes.set(key, index);
+    }
+  });
+  return indexes;
+}
+
+function preservePosterFields<T>(
+  incoming: T[],
+  saved: T[],
+  keys: ((item: T) => string)[],
+  getPoster: (item: T) => string,
+  setPoster: (item: T, poster: string) => T,
+): T[] {
+  const result = [...incoming];
+  const matched = new Set<number>();
+  const usedSaved = new Set<number>();
+  for (const keyFor of keys) {
+    const currentIndexes = uniqueIndexes(incoming, keyFor);
+    const savedIndexes = uniqueIndexes(saved, keyFor);
+    for (const [key, currentIndex] of currentIndexes) {
+      const savedIndex = savedIndexes.get(key);
+      if (savedIndex === undefined || matched.has(currentIndex) || usedSaved.has(savedIndex)) continue;
+      const poster = getPoster(saved[savedIndex]);
+      if (!poster) continue;
+      result[currentIndex] = setPoster(result[currentIndex], poster);
+      matched.add(currentIndex);
+      usedSaved.add(savedIndex);
+    }
+  }
+  return result;
+}
+
+export function preferSavedPosters(
+  films: DiaryFilm[],
+  favorites: FavoriteFilm[],
+  saved: LetterboxdData | null,
+): { films: DiaryFilm[]; favorites: FavoriteFilm[] } {
+  if (!saved) return { films, favorites };
+  return {
+    films: preservePosterFields(
+      films,
+      saved.films ?? [],
+      [
+        (film) => film.watchedDate && posterLinkKey(film.link)
+          ? `${film.watchedDate}:${posterLinkKey(film.link)}` : "",
+        (film) => film.title && film.year && film.watchedDate
+          ? posterDateKey(film.title, film.year, film.watchedDate) : "",
+      ],
+      (film) => film.poster,
+      (film, poster) => ({ ...film, poster }),
+    ),
+    favorites: preservePosterFields(
+      favorites,
+      saved.favorites ?? [],
+      [
+        (film) => posterLinkKey(film.link),
+        (film) => film.slug ? `slug:${film.slug.toLowerCase()}` : "",
+        (film) => film.title && film.year
+          ? posterDateKey(film.title, film.year, "favorite") : "",
+      ],
+      (film) => film.posterUrl,
+      (film, posterUrl) => ({ ...film, posterUrl }),
+    ),
+  };
+}
+
 export async function fetchDiaryPosters(): Promise<Map<string, string>> {
   const browser = await launchBrowser();
   try {
@@ -890,12 +968,17 @@ export async function writeLetterboxdJson() {
       (dateCounts.get(key) === 1 ? posters.get(key) : undefined);
     film.poster = custom || film.poster;
   }
+  // In deployment the checked-in file is the local source of truth for
+  // existing posters; new viewings still use the freshly fetched metadata.
+  const output = process.env.LETTERBOXD_PREFER_SAVED_POSTERS === "1"
+    ? preferSavedPosters(films, favorites, previous)
+    : { films, favorites };
   const nextData: LetterboxdData = {
     fetchedAt: timeNow,
     username: LETTERBOXD_USER,
-    films,
+    films: output.films,
     // Keep previous favorites if a scrape came back empty
-    favorites: favorites.length > 0 ? favorites : (previous?.favorites ?? []),
+    favorites: output.favorites.length > 0 ? output.favorites : (previous?.favorites ?? []),
   };
 
   const unchanged =

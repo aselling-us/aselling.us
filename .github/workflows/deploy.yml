@@ -48,6 +48,7 @@ jobs:
         env:    
           HEADLESS: "1"
           LETTERBOXD_SNAPSHOT_PATH: .cache/letterboxd-snapshot.json
+          LETTERBOXD_PREFER_SAVED_POSTERS: "1"
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
           DOMAIN_ROOT: ${{ secrets.DOMAIN_ROOT }}
           EMAIL: ${{ secrets.EMAIL }}
