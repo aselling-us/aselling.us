@@ -22,6 +22,7 @@
   // console.log(JSON.stringify(latestPost, null, 2));
   // can be used like {lastestPost}
 </script>
+
 <svelte:head>
   <title>home | aselling.us</title>
 </svelte:head>
@@ -447,6 +448,13 @@
   .poster-link {
     position: relative;
     display: inline-block;
+  }
+
+  .post-desc :global(em),
+  .post-desc :global(i),
+  .post-desc :global(strong),
+  .post-desc :global(b) {
+    color: inherit;
   }
 
   .liked-label {
