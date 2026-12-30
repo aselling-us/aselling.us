@@ -1,10 +1,11 @@
 ---
 title: "Experience Yourself"
+draft: false
+notify: true
 date: 2026-08-10
-coverCaption: "By Caspar David Friedrich - https://www.tiqets.com/ja/hamburg-attractions-c64886/tickets-for-hamburger-kunsthalle-skip-the-line-p976728/, Public Domain, https://commons.wikimedia.org/w/index.php?curid=127245432"
-cover: ./experience-yourself-cover.jpg
-tags: ["existentialism", "camus", "book"]
+coverCaption: "*Wanderer above a Sea of Fog* By Caspar David Friedrich - https://www.tiqets.com/ja/hamburg-attractions-c64886/tickets-for-hamburger-kunsthalle-skip-the-line-p976728/, Public Domain, https://commons.wikimedia.org/w/index.php?curid=127245432"
 description: "Camus' *A Happy Death* encompassed a large portion of my reading summer. It tells the story of a man who rejects societal expectations in an effort to find himself through independent and conscious means. True happiness isn't running from who we are supposed to be, but embracing who we actually are with overwhelming acceptance."
+tags: ["existentialism", "camus", "book"]
 ---
 
 French Philosopher Albert Camus famously wrote,

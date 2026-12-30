@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { formatBlogDate } from "#lib/date-helper.ts";
   import PostContents from "#lib/components/PostContents.svelte";
+  import { formatBlogDate } from "#lib/date-helper.ts";
   import { renderInlineMarkdown } from "#lib/inline-markdown.mjs";
   import { readingTimeLabel } from "#lib/reading-time.mjs";
   import { slugify } from "#lib/slugify.js";
@@ -102,34 +102,39 @@
 
 <style>
   .post-layout {
-    max-width: 68ch;
+    max-width: 100ch;
     margin: 0 auto;
   }
 
   @media (min-width: 1024px) {
     .post-layout {
-      max-width: 85ch;
+      max-width: 100ch;
     }
 
     .post-layout.has-contents {
       max-width: none;
+      width: min(calc(100vw - 3rem), calc(100ch + 28rem));
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
       display: grid;
-      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+      grid-template-columns: 12rem minmax(0, 1fr) 12rem;
       gap: 2rem;
       align-items: start;
     }
   }
 
   .post {
+    width: 100%;
     min-width: 0;
-    max-width: 68ch;
+    max-width: 100ch;
     margin: 0 auto;
   }
 
   @media (min-width: 1024px) {
     .post {
-      max-width: 85ch;
-    } /* ~ 800px+ */
+      max-width: 100ch;
+    }
   }
 
   .post-cover {
@@ -267,6 +272,9 @@
     justify-content: space-between;
     gap: var(--space-2);
     flex-wrap: wrap;
+  }
+  .related-link + .related-link {
+    margin-top: var(--space-1);
   }
   .related-title {
     font-family: var(--font-display);

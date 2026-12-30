@@ -29,6 +29,8 @@
   --color-accent-bright: #3f6a86;
   --color-highlight: #2ea582;
   --color-highlight-bright: #3e644d;
+  --color-italic: #17724e;
+  --color-accent-two: #714c86;
 
   /* -- color: text -- */
   --color-text: #3d4d4c;
@@ -90,6 +92,8 @@ html[data-theme="caravaggio"] {
   --color-accent-bright: #45b2ba;
   --color-highlight: #8a170f;
   --color-highlight-bright: #e74438;
+  --color-italic: var(--color-highlight-bright);
+  --color-accent-two: #d1a34a;
 
   /* -- color: text -- */
   --color-text: #ece0dd;
@@ -165,7 +169,12 @@ p {
 
 p em,
 p i {
-  color: var(--color-highlight-bright); /* Replace with your desired color */
+  color: var(--color-italic);
+}
+
+:is(strong, b) :is(em, i),
+:is(em, i) :is(strong, b) {
+  color: var(--color-accent-two);
 }
 
 ol > li::marker {

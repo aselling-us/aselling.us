@@ -90,8 +90,6 @@
 
 <SubscribeForm />
 
-<!-- <p>FIXME tags list</p> -->
-
 <Quote cite="— Oscar Wilde, The Picture of Dorian Gray">
   Behind every exquisite thing that existed, there was something tragic. Worlds
   had to be in travail, that the meanest flower might blow...
@@ -227,6 +225,12 @@
     margin-top: var(--space-3);
     font-family: var(--font-prose);
     font-size: var(--text-prose);
+  }
+  .post-desc :global(em),
+  .post-desc :global(i),
+  .post-desc :global(strong),
+  .post-desc :global(b) {
+    color: inherit;
   }
   .post-cover {
     flex-shrink: 0;

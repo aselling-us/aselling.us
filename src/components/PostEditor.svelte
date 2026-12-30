@@ -8,14 +8,15 @@
     FileXCorner,
     Italic,
     LetterB,
+    LinkIcon,
     Quote,
-    Trash,
+    Trash
   } from "@lucide/svelte";
   import { tick } from "svelte";
 
   import { formatDateForInput } from "#lib/date-helper.ts";
+  import { createBodyReviewPatch } from "#lib/post-body-diff.ts";
   import { slugify } from "#lib/slugify.ts";
-  import { createTwoFilesPatch } from "diff";
   import { html } from "diff2html";
   import "diff2html/bundles/css/diff2html.min.css";
 
@@ -84,22 +85,14 @@
     filenameChange =
       oldFilename !== newFilename ? `${oldFilename} → ${newFilename}` : "";
 
-    if (editingPost.body === content) {
-      diffHtml = "";
-    } else {
-      const patch = createTwoFilesPatch(
-        oldFilename,
-        newFilename,
-        editingPost.body,
-        content,
-      );
-
-      diffHtml = html(patch, {
+    const patch = createBodyReviewPatch(oldFilename, newFilename, editingPost.body, content);
+    diffHtml = patch
+      ? html(patch, {
         outputFormat: "side-by-side",
         drawFileList: false,
         matching: "lines",
-      });
-    }
+      })
+      : "";
 
     diffDialog.showModal();
   }
@@ -137,6 +130,19 @@
     bodyInput.focus();
     bodyInput.setSelectionRange(start + 2, end + 2);
   }
+
+  async function makeLink() {
+    const start = bodyInput.selectionStart;
+    const end = bodyInput.selectionEnd;
+    const selected = content.slice(start, end);
+
+    content = content.slice(0, start) + `[${selected}]()` + content.slice(end);
+
+    await tick();
+    bodyInput.focus();
+    bodyInput.setSelectionRange(end + 3, end + 3);
+  }
+
   async function makeItalics() {
     const start = bodyInput.selectionStart;
     const end = bodyInput.selectionEnd;
@@ -433,6 +439,14 @@
               strokeWidth={2}
             />
           </button>
+          <button type="button" onclick={makeLink} aria-label="Link">
+            <LinkIcon
+              size={24}
+              color="var(--color-accent-bright)"
+              strokeWidth={2}
+            />
+          </button>
+          
           <button
             type="button"
             aria-label="Insert image"
@@ -673,6 +687,47 @@
   dialog :global(.d2h-wrapper) {
     color: #24292f;
     color-scheme: light;
+  }
+
+  dialog :global(.d2h-diff-table) {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  dialog :global(.d2h-file-side-diff) {
+    overflow-x: hidden;
+    vertical-align: top;
+  }
+
+  dialog :global(.d2h-code-side-linenumber) {
+    position: static;
+    display: table-cell;
+    width: 3.5em;
+    vertical-align: top;
+  }
+
+  dialog :global(.d2h-code-side-line) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 0.5em;
+    white-space: normal;
+  }
+
+  dialog :global(.d2h-code-line-ctn) {
+    display: inline;
+    width: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  dialog :global(.d2h-code-line ins),
+  dialog :global(.d2h-code-line del),
+  dialog :global(.d2h-code-side-line ins),
+  dialog :global(.d2h-code-side-line del) {
+    display: inline;
   }
 
   @media (max-width: 600px) {
