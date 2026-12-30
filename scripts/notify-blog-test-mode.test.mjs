@@ -50,3 +50,15 @@ describe("draft test emails", () => {
     }
   });
 });
+
+describe("manual recipient selection", () => {
+  it("skips the Worker subscriber lookup in manual-only dry runs", () => {
+    directory = mkdtempSync(path.join(os.tmpdir(), "manual-email-"));
+    const file = path.join(directory, "post.md");
+    writeFileSync(file, '---\ntitle: "Published post"\n---\n\nBody.\n');
+    const result = run("--manual-only", "--dry-run", file);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("Dry run: would email 1 subscriber(s)");
+    expect(result.stderr).not.toContain("Worker");
+  });
+});

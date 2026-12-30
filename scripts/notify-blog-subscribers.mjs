@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { createMailPacer, sendWithRateLimitRetry } from "./lib/mail-rate-limit.mjs";
 import {
   buildBlogPostMailOptions,
   buildUnsubscribeUrl,
@@ -21,6 +22,7 @@ const ZERO_SHA = /^0+$/;
 
 const args = process.argv.slice(2);
 const dryRun = takeFlag("--dry-run");
+const manualOnly = takeFlag("--manual-only");
 const all = takeFlag("--all");
 const previewMode = takeFlag("--preview");
 const testMode = args.includes("--test-to");
@@ -401,7 +403,7 @@ for (const post of posts) {
 }
 
 const manualSubscribers = testMode ? [] : splitRecipients(process.env.MAIL_SUBSCRIBERS);
-const workerSubscribers = testMode ? [] : await fetchWorkerSubscribers();
+const workerSubscribers = testMode || manualOnly ? [] : await fetchWorkerSubscribers();
 const subscribers = testMode
   ? [testRecipient]
   : [...new Set([...manualSubscribers, ...workerSubscribers])];
@@ -435,6 +437,7 @@ await transporter.verify();
 // exception escaping a plain for-loop would. Mirrors the per-recipient
 // try/catch in send-subscription-confirmations.mjs's run().
 const SEND_CONCURRENCY = 5;
+const waitForTurn = createMailPacer();
 
 async function sendPostToRecipients(post, recipients) {
   const accepted = [];
@@ -448,7 +451,12 @@ async function sendPostToRecipients(post, recipients) {
       try {
         const message = mailForPost(post, recipient);
         if (testMode) message.subject = `[TEST] ${message.subject}`;
-        const info = await transporter.sendMail(message);
+        const info = await sendWithRateLimitRetry(() => transporter.sendMail(message), {
+          waitForTurn,
+          onRetry: ({ attempt, waitMs }) => console.warn(
+            `Rate limit rejected ${post.slug} for ${maskEmail(recipient)}; retry ${attempt} in ${waitMs / 1000}s.`,
+          ),
+        });
         if (info.rejected?.filter(Boolean).length > 0) rejected.push(recipient);
         else accepted.push(recipient);
       } catch (err) {
@@ -498,7 +506,7 @@ for (const post of posts) {
 
 if (anyRejected) {
   console.error(
-    "One or more subscriber addresses were rejected or failed to send. The job succeeded for at least one recipient, so this did not fail the workflow on its own — check the addresses above.",
+    "One or more subscriber addresses were rejected or failed to send. Check the addresses above and retry only those recipients; others may already have received the email.",
   );
   process.exit(1);
 }
