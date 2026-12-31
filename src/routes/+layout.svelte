@@ -127,7 +127,7 @@
   }
 
   .site-footer .mono-label {
-    font-family: "Sacramento", cursive;
+    font-family: var(--font-writing);
     text-transform: lowercase;
     padding-inline: 20px;
   }

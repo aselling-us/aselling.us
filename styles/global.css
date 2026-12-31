@@ -12,7 +12,7 @@
    directly in :root.
 =========================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo+Black&family=Gentium+Book+Plus&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Quintessential&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo+Black&family=Gentium+Book+Plus&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap");
 
 :root {
   /* -- color: ground -- */
@@ -47,7 +47,7 @@
      quote attributions, etc.) and other small annotation text */
   --font-label: "Gentium Book Plus", Georgia, serif;
   --font-footer: "BBH Bogle", sans-serif;
-  --font-writing: "Apple Chancery", "Quintessential", cursive;
+  --font-writing: "Quintessential", cursive;
   --font-prose: "Cloister Old Style", Georgia, serif;
   --text-prose: 1.2rem;
   /* keep lowercase styling local to handwritten text only */
@@ -315,8 +315,8 @@ button:focus-visible {
 }
 
 @font-face {
-  font-family: "Sacramento";
-  src: url("/fonts/Sacramento-Regular.ttf") format("truetype");
+  font-family: "Quintessential";
+  src: url("/fonts/Quintessential-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;

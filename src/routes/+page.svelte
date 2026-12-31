@@ -333,7 +333,7 @@
     padding: 6px;
   }
   .mono-label.section-label {
-    font-family: "Sacramento", cursive;
+    font-family: var(--font-writing);
     text-transform: lowercase;
   }
   .post-row {

@@ -1,7 +1,20 @@
 {
-  "fetchedAt": "7:52:06 PM",
+  "fetchedAt": "12:50:58 PM",
   "username": "aselling",
   "films": [
+    {
+      "title": "Being John Malkovich",
+      "year": 1999,
+      "link": "https://letterboxd.com/aselling/film/being-john-malkovich/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/5/1/6/1/8/p/ehmwRL9AY2C38nJP1r6VJPGNsRR-0-600-0-900-crop.jpg?v=ca0757ae9c",
+      "liked": true,
+      "rewatch": false,
+      "watchedDate": "2026-12-30",
+      "id": 492,
+      "directors": [
+        "Spike Jonze"
+      ]
+    },
     {
       "title": "Dune: Part Three",
       "year": 2026,
@@ -3066,7 +3079,7 @@
       "title": "Sinners",
       "year": 2025,
       "link": "https://boxd.it/dBRqWD",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/1/1/6/6/0/0/p/nFmE5IICihuWrvY4VKqUVNbtqI8-0-600-0-900-crop.jpg?v=51ab89eb20",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/1/6/6/0/0/1116600-sinners-2025-0-600-0-900-crop.jpg?v=5996b7d555",
       "liked": false,
       "rewatch": false,
       "watchedDate": "2026-03-20",
