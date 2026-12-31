@@ -315,6 +315,14 @@ button:focus-visible {
 }
 
 @font-face {
+  font-family: "Sacramento";
+  src: url("/fonts/Sacramento-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Cloister Old Style";
   src: url("/fonts/Cloister Oldstyle Roman.otf") format("opentype");
   font-display: swap;

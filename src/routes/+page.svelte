@@ -6,8 +6,8 @@
   import { dev } from "$app/env";
   import { Heart } from "@lucide/svelte";
   import { marked } from "marked";
+  import { formatBlogDate } from "#lib/date-helper.ts";
   import type { PageData } from "./$types";
-  // import { formatDate } from "#lib/date-helper.ts";
 
   let { data }: { data: PageData } = $props();
   // const posts = $derived(data.posts.filter((post) => !post.draft));
@@ -81,11 +81,7 @@
           {latestPost.title}
         </a>
         <span class="mono-label post-date">
-          {new Date(latestPost.date).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
+          {formatBlogDate(latestPost.date)}
           {" · "}
           {latestPost.minutes}
         </span>
