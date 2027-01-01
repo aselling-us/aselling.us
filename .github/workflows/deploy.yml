@@ -39,15 +39,22 @@ jobs:
       - name: Restore Letterboxd snapshot
         uses: actions/cache/restore@v4
         with:
-          path: .cache/letterboxd-snapshot.json
+          path: |
+            .cache/letterboxd-snapshot.json
+            .cache/letterboxd-favorites-baseline.json
           key: ${{ runner.os }}-letterboxd-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             ${{ runner.os }}-letterboxd-
+      - name: Record checked-in favorites
+        run: |
+          mkdir -p .cache
+          node -e 'const fs = require("fs"); const data = JSON.parse(fs.readFileSync("src/data/letterboxd.json", "utf8")); fs.writeFileSync(".cache/letterboxd-favorites-next.json", JSON.stringify(data.favorites ?? []));'
       - name: Build
         run: npm run build
         env:    
           HEADLESS: "1"
           LETTERBOXD_SNAPSHOT_PATH: .cache/letterboxd-snapshot.json
+          LETTERBOXD_FAVORITES_BASELINE_PATH: .cache/letterboxd-favorites-baseline.json
           LETTERBOXD_PREFER_SAVED_POSTERS: "1"
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
           DOMAIN_ROOT: ${{ secrets.DOMAIN_ROOT }}
@@ -63,11 +70,15 @@ jobs:
 
           UNSUBSCRIBE_SECRET: ${{ secrets.UNSUBSCRIBE_SECRET }}
       - name: Prepare Letterboxd snapshot
-        run: mkdir -p .cache && cp src/data/letterboxd.json .cache/letterboxd-snapshot.json
+        run: |
+          cp src/data/letterboxd.json .cache/letterboxd-snapshot.json
+          cp .cache/letterboxd-favorites-next.json .cache/letterboxd-favorites-baseline.json
       - name: Save Letterboxd snapshot
         uses: actions/cache/save@v4
         with:
-          path: .cache/letterboxd-snapshot.json
+          path: |
+            .cache/letterboxd-snapshot.json
+            .cache/letterboxd-favorites-baseline.json
           key: ${{ runner.os }}-letterboxd-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-pages-artifact@v3
         with:

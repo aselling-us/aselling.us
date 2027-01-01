@@ -47,6 +47,19 @@ export interface LetterboxdData {
   favorites: FavoriteFilm[];
 }
 
+// Detect deliberate changes to checked-in favorites without discarding a
+// newer automated snapshot when the checked-in data has not changed.
+export function selectCachedFavorites(
+  saved: FavoriteFilm[],
+  cached: FavoriteFilm[],
+  savedBaseline: FavoriteFilm[] | null,
+): FavoriteFilm[] {
+  if (!savedBaseline || JSON.stringify(saved) !== JSON.stringify(savedBaseline)) {
+    return saved.length ? saved : cached;
+  }
+  return cached.length ? cached : saved;
+}
+
 // Run with: node --env-file-if-exists=.env --import tsx src/lib/server/letterboxd.ts --enrich-tmdb
 // TMDB_ACCESS_TOKEN is the API Read Access Token, not a Letterboxd credential.
 type TmdbMovie = {
@@ -926,9 +939,19 @@ export async function writeLetterboxdJson() {
   }
   const films = mergeDiary(history, recent);
 
-  let favorites = cachedSnapshot?.favorites?.length
-    ? cachedSnapshot.favorites
-    : (previous?.favorites ?? []);
+  let favoriteBaseline: FavoriteFilm[] | null = null;
+  const baselinePath = process.env.LETTERBOXD_FAVORITES_BASELINE_PATH?.trim();
+  if (baselinePath) {
+    try {
+      const baseline = JSON.parse(await fs.readFile(baselinePath, "utf8"));
+      if (Array.isArray(baseline)) favoriteBaseline = baseline;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    }
+  }
+  let favorites = selectCachedFavorites(
+    previous?.favorites ?? [], cachedSnapshot?.favorites ?? [], favoriteBaseline,
+  );
   let fetchedFavorites = false;
   try {
     const fetched = await fetchFavorites();

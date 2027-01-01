@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeDiary, preferSavedPosters } from "../src/lib/server/letterboxd.ts";
+import { mergeDiary, preferSavedPosters, selectCachedFavorites } from "../src/lib/server/letterboxd.ts";
 
 const film = (overrides = {}) => ({
   title: "Example", year: 2020, link: "https://letterboxd.com/film/example/",
@@ -12,6 +12,28 @@ const favorite = (overrides = {}) => ({
   posterUrl: "local-favorite", id: 7, directors: ["Director"], ...overrides,
 });
 const snapshot = (films, favorites = []) => ({ fetchedAt: "", username: "aselling", films, favorites });
+
+describe("favorite snapshot selection", () => {
+  const saved = [favorite({ title: "Smile 2" })];
+  const cached = [favorite({ title: "The Lost Boys" })];
+
+  it("uses checked-in favorites when migrating an older snapshot without a baseline", () => {
+    expect(selectCachedFavorites(saved, cached, null)).toEqual(saved);
+  });
+
+  it("uses checked-in favorites after an intentional change", () => {
+    expect(selectCachedFavorites(saved, cached, [favorite({ title: "Older" })])).toEqual(saved);
+  });
+
+  it("retains fetched favorites when checked-in favorites are unchanged", () => {
+    expect(selectCachedFavorites(saved, cached, structuredClone(saved))).toEqual(cached);
+  });
+
+  it("uses the available list if the other list is empty", () => {
+    expect(selectCachedFavorites(saved, [], saved)).toEqual(saved);
+    expect(selectCachedFavorites([], cached, null)).toEqual(cached);
+  });
+});
 
 describe("deployment poster precedence", () => {
   it("uses saved posters but keeps fetched entries and updated metadata", () => {
