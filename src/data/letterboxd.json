@@ -1,7 +1,20 @@
 {
-  "fetchedAt": "12:50:58 PM",
+  "fetchedAt": "9:13:05 PM",
   "username": "aselling",
   "films": [
+    {
+      "title": "Smile 2",
+      "year": 2024,
+      "link": "https://letterboxd.com/aselling/film/smile-2-2024/2/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/9/9/2/3/6/0/p/8R2aM7ws7EKGfBJ6UD3HgYKWNFK-0-600-0-900-crop.jpg?v=6b52c5840a",
+      "liked": true,
+      "rewatch": true,
+      "watchedDate": "2026-12-31",
+      "id": 1100782,
+      "directors": [
+        "Parker Finn"
+      ]
+    },
     {
       "title": "Being John Malkovich",
       "year": 1999,
@@ -5494,7 +5507,7 @@
       "title": "Smile 2",
       "year": 2024,
       "link": "https://boxd.it/bvx38Z",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/9/9/2/3/6/0/p/dSuQYrNjnyRclcy6gWkd67SRGsU-0-600-0-900-crop.jpg?v=3ba3002caf",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/9/9/2/3/6/0/p/8R2aM7ws7EKGfBJ6UD3HgYKWNFK-0-600-0-900-crop.jpg?v=6b52c5840a",
       "liked": false,
       "rewatch": true,
       "watchedDate": "2025-10-26",
@@ -6304,7 +6317,7 @@
       "title": "Smile 2",
       "year": 2024,
       "link": "https://boxd.it/bmOJ6p",
-      "poster": "https://a.ltrbxd.com/resized/alternative-poster/9/9/2/3/6/0/p/dSuQYrNjnyRclcy6gWkd67SRGsU-0-600-0-900-crop.jpg?v=3ba3002caf",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/9/9/2/3/6/0/p/8R2aM7ws7EKGfBJ6UD3HgYKWNFK-0-600-0-900-crop.jpg?v=6b52c5840a",
       "liked": false,
       "rewatch": false,
       "watchedDate": "2025-06-20",
@@ -6814,12 +6827,12 @@
       "directors": null
     },
     {
-      "fullName": "The Lost Boys (1987)",
-      "title": "The Lost Boys",
-      "year": 1987,
-      "link": "https://letterboxd.com/film/the-lost-boys/",
-      "posterUrl": "https://a.ltrbxd.com/resized/alternative-poster/5/0/9/8/7/p/enFBXzn8xs5rdtSMC83AVWQ80FP-0-600-0-900-crop.jpg?v=71b8ca097a",
-      "slug": "the-lost-boys",
+      "fullName": "Smile 2 (2024)",
+      "title": "Smile 2",
+      "year": 2024,
+      "link": "https://letterboxd.com/film/smile-2-2024/",
+      "posterUrl": "https://a.ltrbxd.com/resized/alternative-poster/9/9/2/3/6/0/p/8R2aM7ws7EKGfBJ6UD3HgYKWNFK-0-600-0-900-crop.jpg?v=6b52c5840a",
+      "slug": "smile-2-2024",
       "id": null,
       "directors": null
     }
