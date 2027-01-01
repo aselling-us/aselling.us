@@ -52,4 +52,32 @@ describe("deployment poster precedence", () => {
     expect(result.films[0].poster).toBe("fetched");
     expect(result.favorites[0].posterUrl).toBe("fetched-favorite");
   });
+
+  it("uses updated favorite posters after a successful scrape while preserving diary posters", () => {
+    const saved = snapshot([film()], [favorite()]);
+    const result = preferSavedPosters(
+      [film({ poster: "fresh-diary" })],
+      [favorite({ posterUrl: "fresh-favorite" })],
+      saved,
+      { preferFreshFavorites: true },
+    );
+    expect(result.films[0].poster).toBe("local-poster");
+    expect(result.favorites[0].posterUrl).toBe("fresh-favorite");
+  });
+
+  it("keeps the saved favorite poster if the fresh favorite has no artwork", () => {
+    const result = preferSavedPosters(
+      [], [favorite({ posterUrl: "" })], snapshot([], [favorite()]),
+      { preferFreshFavorites: true },
+    );
+    expect(result.favorites[0].posterUrl).toBe("local-favorite");
+  });
+
+  it("keeps the saved favorite poster when the scrape fails", () => {
+    const result = preferSavedPosters(
+      [], [favorite({ posterUrl: "cached-favorite" })], snapshot([], [favorite()]),
+      { preferFreshFavorites: false },
+    );
+    expect(result.favorites[0].posterUrl).toBe("local-favorite");
+  });
 });

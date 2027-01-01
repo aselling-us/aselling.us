@@ -686,6 +686,7 @@ function preservePosterFields<T>(
   keys: ((item: T) => string)[],
   getPoster: (item: T) => string,
   setPoster: (item: T, poster: string) => T,
+  onlyIfMissing = false,
 ): T[] {
   const result = [...incoming];
   const matched = new Set<number>();
@@ -696,6 +697,7 @@ function preservePosterFields<T>(
     for (const [key, currentIndex] of currentIndexes) {
       const savedIndex = savedIndexes.get(key);
       if (savedIndex === undefined || matched.has(currentIndex) || usedSaved.has(savedIndex)) continue;
+      if (onlyIfMissing && getPoster(result[currentIndex])) continue;
       const poster = getPoster(saved[savedIndex]);
       if (!poster) continue;
       result[currentIndex] = setPoster(result[currentIndex], poster);
@@ -710,6 +712,7 @@ export function preferSavedPosters(
   films: DiaryFilm[],
   favorites: FavoriteFilm[],
   saved: LetterboxdData | null,
+  { preferFreshFavorites = false }: { preferFreshFavorites?: boolean } = {},
 ): { films: DiaryFilm[]; favorites: FavoriteFilm[] } {
   if (!saved) return { films, favorites };
   return {
@@ -736,6 +739,7 @@ export function preferSavedPosters(
       ],
       (film) => film.posterUrl,
       (film, posterUrl) => ({ ...film, posterUrl }),
+      preferFreshFavorites,
     ),
   };
 }
@@ -925,9 +929,11 @@ export async function writeLetterboxdJson() {
   let favorites = cachedSnapshot?.favorites?.length
     ? cachedSnapshot.favorites
     : (previous?.favorites ?? []);
+  let fetchedFavorites = false;
   try {
     const fetched = await fetchFavorites();
     if (fetched.length > 0) {
+      fetchedFavorites = true;
       const cached = new Map(favorites.map((film) => [film.link, film]));
       favorites = fetched.map((film) => ({
         ...film,
@@ -968,10 +974,10 @@ export async function writeLetterboxdJson() {
       (dateCounts.get(key) === 1 ? posters.get(key) : undefined);
     film.poster = custom || film.poster;
   }
-  // In deployment the checked-in file is the local source of truth for
-  // existing posters; new viewings still use the freshly fetched metadata.
+  // Preserve checked-in diary artwork, while allowing a successful favorites
+  // scrape to update the custom posters chosen on Letterboxd.
   const output = process.env.LETTERBOXD_PREFER_SAVED_POSTERS === "1"
-    ? preferSavedPosters(films, favorites, previous)
+    ? preferSavedPosters(films, favorites, previous, { preferFreshFavorites: fetchedFavorites })
     : { films, favorites };
   const nextData: LetterboxdData = {
     fetchedAt: timeNow,
