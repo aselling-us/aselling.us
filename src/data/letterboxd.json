@@ -1,7 +1,33 @@
 {
-  "fetchedAt": "9:13:05 PM",
+  "fetchedAt": "10:28:41 PM",
   "username": "aselling",
   "films": [
+    {
+      "title": "The Debut",
+      "year": 2026,
+      "link": "https://letterboxd.com/aselling/film/the-debut-2026/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/1/2/7/5/4/9/7/p/fyGw87u6ruwANVbJPcgQqwPMPIp-0-600-0-900-crop.jpg?v=d07ba9f51d",
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2027-01-01",
+      "id": 1391239,
+      "directors": [
+        "Jesse Eisenberg"
+      ]
+    },
+    {
+      "title": "Phantom Thread",
+      "year": 2017,
+      "link": "https://letterboxd.com/aselling/film/phantom-thread/",
+      "poster": "https://a.ltrbxd.com/resized/alternative-poster/3/3/5/3/8/4/p/mgeVXLTdqtA5gf0cm0ZVd9GAvsm-0-600-0-900-crop.jpg?v=397f10ec92",
+      "liked": true,
+      "rewatch": false,
+      "watchedDate": "2027-01-01",
+      "id": 400617,
+      "directors": [
+        "Paul Thomas Anderson"
+      ]
+    },
     {
       "title": "Smile 2",
       "year": 2024,
